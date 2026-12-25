@@ -29,6 +29,6 @@
   - `English/大一上/大一上英语期末复习.md`、`English/大一上/大一上英语期末复习.pdf`
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`memory/gotchas.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**　待提交
+- **Git 提交**　`3051091 docs(english): 补入教材内容并按 iPad 横屏问答重排`
 
 ---
