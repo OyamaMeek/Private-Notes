@@ -1,0 +1,3 @@
+# 英语资料
+
+Codex 使用 FFmpeg 分段听录音、macOS Vision 提取课堂照片文字，使用 marked、Chromium 和 pdfplumber 排版检查。中间资料放在已忽略的 .review 目录，原始课堂材料保留在本地。
