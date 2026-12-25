@@ -12,6 +12,6 @@
   - `English/大一上/大一上英语期末复习.pdf`
   - `.gitignore`、`memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`memory/gotchas.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**　待提交
+- **Git 提交**　`cfbb46a docs(english): 整理大一上英语期末复习讲义与自测`
 
 ---
