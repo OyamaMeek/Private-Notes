@@ -46,6 +46,6 @@
   - `工科数分/期末考试要求.md`
   - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**　待提交
+- **Git 提交**　`84a7aab docs(math): 整理工科数分期末考试要求与复习清单`
 
 ---
