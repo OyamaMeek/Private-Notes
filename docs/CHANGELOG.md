@@ -102,6 +102,6 @@
   - `English/大一上/大一上英语期末复习.pdf`
   - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**　待提交
+- **Git 提交**　`436c36f style(english): 按现代学术出版风重写 iPad 英语复习 PDF 排版`
 
 ---
