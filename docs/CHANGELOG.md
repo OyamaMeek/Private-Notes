@@ -64,6 +64,6 @@
   - `English/大一上/大一上英语期末复习.md`、`English/大一上/大一上英语期末复习.pdf`
   - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`memory/gotchas.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**　待提交
+- **Git 提交**　`9fffa9b docs(english): 按考试范围图补齐六篇阅读与 iPad 题答练习`
 
 ---
