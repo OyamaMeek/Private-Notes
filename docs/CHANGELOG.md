@@ -85,3 +85,23 @@
 - **Git 提交**　`c87d19e docs(english): 在复习资料末尾追加两套 iPad 模拟测试卷`
 
 ---
+
+## [2026-12-29 23:17] 重写优化英语复习资料 iPad 4:3 PDF UI
+
+- **需求/问题描述**
+  > 重写优化现有 iPad 4:3 英语期末复习 PDF 的视觉与排版界面，采用现代学术出版风，保留全部 320 页、前题后答、书签与内部链接。
+
+- **实际实现的功能与改动**
+  - 重写排版脚本 `.review/tablet5.cjs` 与 PDF 后处理校验脚本 `.review/check5.py`，保持 `English/大一上/大一上英语期末复习.md` 原文不变，重新生成 `English/大一上/大一上英语期末复习.pdf`（12.5 MB）。
+  - 建立现代学术出版视觉体系：纯白纸底配靛蓝（题目页 `#1D3E78`）与墨绿（答案页 `#17594A`）双色区分，模拟卷 A/B 增加暗红（`#7C2D3B`）卷面标识；英文正文、范文与例句采用 `Charter` 衬线体，页面主标题采用 `Charter` + `Songti SC`，中文解析与界面导航采用 `Avenir Next` + `PingFang SC`。
+  - 去除全大写英文页眉与厚重色块表头，改为顶部 3 px 进度轨、左侧书脊色标、学术三线表（booktabs）、清晰触控按钮式页脚导航、答案页顶部速查条、词汇答案还原整句区与模拟卷计分条；为 19 页阅读理解和 4 页段落匹配构建动态平衡双栏版面（23 个双栏页左右列高差中位数 31 px）。
+  - 扩展 `check5.py` 同步修正 Type0（`STSongti-SC-Bold`，含 `口` 字 `0x05D8` 映射修正）与 Type3 字体的 `ToUnicode` 表，消除全部康熙部首提取异常（共修正 586 处映射）。
+  - 完成全量自动化核验：`tablet5.cjs` 320 页字号收敛于 22–24.5 px、0 溢出与 0 区域碰撞；`check5.py` 逐页核对 320 页 `pdfplumber` 字符 0 差异、89 个书签、1,486 个内部链接（最小点击热区 18.0 × 20.2 pt）；`ab.py`、`content4.py`、`verifyab.py` 及 macOS PDFKit（`reader4`）全部通过。未做 iPad 实机或截图目检。
+
+- **涉及文件**
+  - `English/大一上/大一上英语期末复习.pdf`
+  - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
+
+- **Git 提交**　待提交
+
+---
