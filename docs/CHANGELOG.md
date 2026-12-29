@@ -82,6 +82,6 @@
   - `English/大一上/大一上英语期末复习.md`、`English/大一上/大一上英语期末复习.pdf`
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**　待提交
+- **Git 提交**　`c87d19e docs(english): 在复习资料末尾追加两套 iPad 模拟测试卷`
 
 ---
