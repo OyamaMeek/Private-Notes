@@ -125,6 +125,6 @@
   - `线代/线性代数逐讲题解与笔记-iPad版.pdf`
   - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`848d4b3 feat(linear-algebra): 重写线代排版 UI 并新增 iPad 4:3 题答分离版`
 
 ---
