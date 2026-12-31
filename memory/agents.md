@@ -5,3 +5,7 @@ Codex 使用 FFmpeg 分段听录音、macOS Vision 提取课堂照片文字，�
 # 工科数分
 
 Codex 使用 FFmpeg 分段听取课堂录音，用 marked 检查 Markdown 结构。原始录音保留在本地。
+
+# 线性代数
+
+Antigravity 使用 TeX Live 2025 XeLaTeX（`STIX Two`、`IBM Plex`、`Songti SC` / `Hiragino Sans GB` 及 `Fandol` 回退、`tcolorbox`、`TikZ`）维护 `线代/线性代数逐讲题解与笔记.tex` 单源双版排版，生成 B5 逐讲全解版与 4:3 iPad 题答分离版 PDF，并用 PyMuPDF（`fitz`）、`pypdf` 与 macOS PDFKit 核验页数、边界、链接、书签与文本完整性。

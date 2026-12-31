@@ -1,0 +1,5884 @@
+% !TeX program = xelatex
+% UTF-8，使用 XeLaTeX 连续编译两次。
+% 直接编译本文件输出 B5 竖屏逐讲全解版；编译「线性代数逐讲题解与笔记-iPad版.tex」输出 4:3 iPad 题答分离版。
+\ifdefined\IPADEDITION
+  \documentclass[UTF8,fontset=none,12pt]{ctexart}
+  \usepackage[paperwidth=864bp,paperheight=648bp,left=56bp,right=52bp,
+    top=54bp,bottom=52bp,headheight=24bp,headsep=10bp,footskip=24bp]{geometry}
+\else
+  \documentclass[UTF8,fontset=none,zihao=-4]{ctexart}
+  \usepackage[paperwidth=176mm,paperheight=250mm,left=15.5mm,right=15.5mm,
+    top=18.5mm,bottom=17.5mm,headheight=18pt,headsep=9pt,footskip=19pt]{geometry}
+\fi
+
+\usepackage{amsmath,xcolor,fancyhdr,booktabs,enumitem,multicol,tikz,tcolorbox}
+\usepackage{unicode-math}
+\usetikzlibrary{calc}
+\tcbuselibrary{skins,breakable}
+
+% ── 色彩系统：现代数理专著风 ──
+\definecolor{ink}{HTML}{161E27}
+\definecolor{cobalt}{HTML}{1B3B6F}
+\definecolor{cobaltSoft}{HTML}{EBF0F7}
+\definecolor{pine}{HTML}{0F5C53}
+\definecolor{pineSoft}{HTML}{E7F3F0}
+\definecolor{pineBg}{HTML}{EEF7F5}
+\definecolor{oxide}{HTML}{9A3B26}
+\definecolor{noteBg}{HTML}{FBF6F4}
+\definecolor{nBorder}{HTML}{EADBD5}
+\definecolor{qBg}{HTML}{F5F8FC}
+\definecolor{qBorder}{HTML}{DFE7F0}
+\definecolor{rule}{HTML}{D5DFE9}
+\definecolor{ruleStrong}{HTML}{8FA4B8}
+\definecolor{muted}{HTML}{5B6B7C}
+\definecolor{trackBg}{HTML}{E7EEF5}
+\definecolor{trackAnsBg}{HTML}{E1EFEA}
+\definecolor{dotGrid}{HTML}{DFE8F0}
+\definecolor{pillBg}{HTML}{F2F5F9}
+\definecolor{pillBorder}{HTML}{CFD9E4}
+
+% ── 字体系统：STIX Two + IBM Plex + Songti SC / Hiragino Sans GB（带 Fandol 回退） ──
+\setmainfont{STIXTwoText}[
+  Extension=.otf,
+  UprightFont=*-Regular,
+  BoldFont=*-Bold,
+  ItalicFont=*-Italic,
+  BoldItalicFont=*-BoldItalic
+]
+\setsansfont{IBMPlexSans}[
+  Extension=.otf,
+  UprightFont=*-Regular,
+  BoldFont=*-SemiBold,
+  ItalicFont=*-Italic,
+  BoldItalicFont=*-SemiBoldItalic,
+  Numbers=Lining
+]
+\setmonofont{IBMPlexMono}[
+  Extension=.otf,
+  UprightFont=*-Regular,
+  BoldFont=*-Medium
+]
+\setmathfont{STIXTwoMath-Regular.otf}
+\IfFontExistsTF{Songti SC}{%
+  \setCJKmainfont{Songti SC}[
+    BoldFont=Songti SC Bold,
+    ItalicFont=FandolKai-Regular.otf
+  ]%
+}{%
+  \setCJKmainfont{FandolSong}[
+    Extension=.otf,
+    UprightFont=*-Regular,
+    BoldFont=*-Bold,
+    ItalicFont=FandolKai-Regular
+  ]%
+}
+\IfFontExistsTF{Hiragino Sans GB}{%
+  \setCJKsansfont{Hiragino Sans GB}[
+    UprightFont=* W3,
+    BoldFont=* W6
+  ]%
+  \setCJKmonofont{Hiragino Sans GB}[
+    UprightFont=* W3,
+    BoldFont=* W6
+  ]%
+}{%
+  \setCJKsansfont{FandolHei}[
+    Extension=.otf,
+    UprightFont=*-Regular,
+    BoldFont=*-Bold
+  ]%
+  \setCJKmonofont{FandolHei}[
+    Extension=.otf,
+    UprightFont=*-Regular,
+    BoldFont=*-Bold
+  ]%
+}
+\xeCJKsetup{AllowBreakBetweenPuncts=true}
+
+\usepackage{hyperref}
+\pdfstringdefDisableCommands{\def\quad{\space}}
+\ifdefined\IPADEDITION
+  \hypersetup{unicode,bookmarksnumbered=false,bookmarksopen=false,
+    colorlinks=true,linkcolor=pine,urlcolor=pine,
+    pdftitle={线性代数逐讲题解与笔记（iPad 4:3 题答版）},
+    pdfsubject={宋浩 25考研数学 合集 2086060}}
+\else
+  \hypersetup{unicode,bookmarksnumbered=false,bookmarksopen=false,
+    colorlinks=true,linkcolor=pine,urlcolor=pine,
+    pdftitle={线性代数逐讲题解与笔记},
+    pdfsubject={宋浩 25考研数学 合集 2086060}}
+\fi
+
+% ── 基础版面参数 ──
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\ifdefined\IPADEDITION
+  \setlength{\parskip}{5pt}
+  \linespread{1.20}
+  \setlist[enumerate]{leftmargin=1.8em,itemsep=3pt,topsep=4pt,parsep=0pt}
+\else
+  \setlength{\parskip}{4pt}
+  \linespread{1.16}
+  \setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\fi
+
+% ── 数学记号与高亮结论框 ──
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\dett}[1]{\begin{vmatrix}#1\end{vmatrix}}
+\newcommand{\sm}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\symbf{1}}
+\newcommand{\rangeend}[1]{\ifnum#1<100 0\fi#1}
+\newcommand{\padthree}[1]{\ifnum#1<10 00\else\ifnum#1<100 0\fi\fi\number#1}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\im}{Im}
+
+\makeatletter
+\renewcommand{\boxed}[1]{%
+  \mathchoice
+    {\begingroup\setlength{\fboxsep}{3.4pt}\setlength{\fboxrule}{0.75pt}%
+      \fcolorbox{pine}{pineBg}{$\m@th\displaystyle#1$}\endgroup}%
+    {\begingroup\setlength{\fboxsep}{2.1pt}\setlength{\fboxrule}{0.68pt}%
+      \fcolorbox{pine}{pineBg}{$\m@th\textstyle#1$}\endgroup}%
+    {\begingroup\setlength{\fboxsep}{1.5pt}\setlength{\fboxrule}{0.55pt}%
+      \fcolorbox{pine}{pineBg}{$\m@th\scriptstyle#1$}\endgroup}%
+    {\begingroup\setlength{\fboxsep}{1.1pt}\setlength{\fboxrule}{0.5pt}%
+      \fcolorbox{pine}{pineBg}{$\m@th\scriptscriptstyle#1$}\endgroup}%
+}
+\makeatother
+
+% ── 状态变量 ──
+\gdef\unitname{线性代数}
+\gdef\backpage{001}
+\gdef\curlessonnum{000}
+\gdef\curlessonbv{}
+\gdef\curlessontitle{}
+\gdef\curlessonint{0}
+\newif\ifnewgroup\newgroupfalse
+\newif\ifqboxopen\qboxopenfalse
+\newif\ifnoteboxopen\noteboxopenfalse
+\newif\ifonfrontside\onfrontsidefalse
+\newif\ifistalklesson\istalklessonfalse
+\newif\iftocmulticolopen\tocmulticolopenfalse
+\newcount\tocincol
+\newdimen\laqendY
+\newdimen\lasbotY
+
+% ── 语义视觉组件：题目区 & 笔记区 ──
+\ifdefined\IPADEDITION
+  \newtcolorbox{LAQuestionBox}{
+    enhanced,
+    sharp corners=all,
+    colback=qBg,
+    colframe=qBorder,
+    boxrule=0.5pt,
+    borderline west={3pt}{0pt}{cobalt},
+    left=14pt,right=14pt,top=12pt,bottom=12pt,
+    before skip=8pt,after skip=0pt,
+    parbox=false
+  }
+  \newtcolorbox{LANoteBox}{
+    enhanced,
+    sharp corners=all,
+    colback=noteBg,
+    colframe=nBorder,
+    boxrule=0.5pt,
+    borderline west={2.8pt}{0pt}{oxide},
+    left=12pt,right=12pt,top=6.5pt,bottom=6.5pt,
+    before skip=6.5pt,after skip=3pt,
+    parbox=false
+  }
+\else
+  \newtcolorbox{LAQuestionBox}{
+    enhanced,
+    sharp corners=all,
+    colback=qBg,
+    colframe=qBorder,
+    boxrule=0.45pt,
+    borderline west={2.3pt}{0pt}{cobalt},
+    left=9pt,right=9pt,top=6pt,bottom=6pt,
+    before skip=3.5pt,after skip=6pt,
+    parbox=false
+  }
+  \newtcolorbox{LANoteBox}{
+    enhanced,
+    sharp corners=all,
+    colback=noteBg,
+    colframe=nBorder,
+    boxrule=0.45pt,
+    borderline west={2.2pt}{0pt}{oxide},
+    left=9pt,right=9pt,top=5.5pt,bottom=5.5pt,
+    before skip=6.5pt,after skip=3pt,
+    parbox=false
+  }
+\fi
+
+% ── 徽标、按钮与选项样式 ──
+\newcommand{\inlinebadge}[3]{%
+  \begingroup\setlength{\fboxsep}{2pt}%
+  \colorbox{#1}{\strut\sffamily\bfseries\color{#2}\,#3\,}%
+  \endgroup
+}
+\newcommand{\coveritem}[1]{%
+  \par\smallskip{\sffamily\bfseries\color{cobalt}#1}\enspace\ignorespaces
+}
+\newcommand{\optchip}[1]{%
+  \begingroup\setlength{\fboxsep}{1.5pt}%
+  \colorbox{cobaltSoft}{\makebox[1.2em][c]{\sffamily\bfseries\color{cobalt}#1}}%
+  \endgroup
+}
+\ifdefined\IPADEDITION
+  \newcommand{\opts}[4]{%
+    \par\vspace{5pt}\begingroup\setlength{\parskip}{5pt}%
+    \noindent\makebox[.5\linewidth][l]{\optchip{A}\enspace$#1$}\optchip{B}\enspace$#2$\par
+    \noindent\makebox[.5\linewidth][l]{\optchip{C}\enspace$#3$}\optchip{D}\enspace$#4$\par
+    \endgroup
+  }
+  \newcommand{\opt}[2]{%
+    \par\vspace{2pt}\noindent\hangindent=2.3em\hangafter=1%
+    \makebox[2.3em][l]{\optchip{#1}}#2\par
+  }
+\else
+  \newcommand{\opts}[4]{%
+    \par\vspace{2pt}\begingroup\setlength{\parskip}{3pt}%
+    \noindent\makebox[.5\linewidth][l]{\optchip{A}\enspace$#1$}\optchip{B}\enspace$#2$\par
+    \noindent\makebox[.5\linewidth][l]{\optchip{C}\enspace$#3$}\optchip{D}\enspace$#4$\par
+    \endgroup
+  }
+  \newcommand{\opt}[2]{%
+    \par\vspace{1pt}\noindent\hangindent=2.2em\hangafter=1%
+    \makebox[2.2em][l]{\optchip{#1}}#2\par
+  }
+\fi
+
+% ── 链接与索引胶囊（使用 \XeTeXLinkBox 确保整枚按钮完整可点） ──
+\providecommand{\XeTeXLinkBox}[1]{#1}
+\newcommand{\see}[1]{\hyperlink{lesson.#1}{\textcolor{pine}{\textsf{第\,#1\,讲}}}}
+\ifdefined\IPADEDITION
+  \newcommand{\jump}[1]{%
+    \hyperlink{lesson.#1}{\XeTeXLinkBox{\begingroup\setlength{\fboxsep}{2.4pt}%
+      \colorbox{cobaltSoft}{\strut\sffamily\bfseries\color{cobalt}\,#1\,}\endgroup}}%
+  }
+  \newcommand{\jumpgroup}[2]{%
+    \hyperlink{lesson.#1}{\XeTeXLinkBox{\begingroup\setlength{\fboxsep}{2.4pt}%
+      \colorbox{cobaltSoft}{\strut\sffamily\bfseries\color{cobalt}\,#1\textendash#2\,}\endgroup}}%
+  }
+\else
+  \newcommand{\jump}[1]{%
+    \hyperlink{lesson.#1}{\XeTeXLinkBox{\begingroup\setlength{\fboxsep}{1.8pt}%
+      \colorbox{cobaltSoft}{\sffamily\bfseries\color{cobalt}\,#1\,}\endgroup}}%
+  }
+  \newcommand{\jumpgroup}[2]{%
+    \hyperlink{lesson.#1}{\XeTeXLinkBox{\begingroup\setlength{\fboxsep}{1.8pt}%
+      \colorbox{cobaltSoft}{\sffamily\bfseries\color{cobalt}\,#1\textendash#2\,}\endgroup}}%
+  }
+\fi
+\newcommand{\ipadbtn}[4]{%
+  \XeTeXLinkBox{\begingroup\setlength{\fboxsep}{4.2pt}\setlength{\fboxrule}{0.55pt}%
+  \fcolorbox{#1}{#2}{\strut\sffamily\bfseries\fontsize{10.5}{12}\selectfont\color{#3}\enspace #4\enspace}%
+  \endgroup}%
+}
+\newcommand{\bFiveBtn}[2]{%
+  \XeTeXLinkBox{\begingroup\setlength{\fboxsep}{1.8pt}\setlength{\fboxrule}{0.45pt}%
+  \fcolorbox{pillBorder}{pillBg}{\sffamily\fontsize{8}{9.5}\selectfont\color{#1}\,#2\,}%
+  \endgroup}%
+}
+
+% ── iPad 题目页自适应点阵推演区与解析页标题条 ──
+\ifdefined\IPADEDITION
+\newcommand{\ipaddrawscratch}{%
+  \par\nointerlineskip
+  \begin{tikzpicture}[remember picture, overlay]
+    \coordinate (qend) at (0,0);
+    \coordinate (sbot) at ($(current page.south west)+(56bp,58bp)$);
+    \coordinate (qleft) at ($(current page.south west)+(56bp,0)$);
+    \coordinate (qright) at ($(current page.south west)+(812bp,0)$);
+    \coordinate (qlineL) at (qleft |- qend);
+    \coordinate (qlineR) at (qright |- qend);
+    \pgfextracty{\laqendY}{\pgfpointanchor{qend}{center}}%
+    \pgfextracty{\lasbotY}{\pgfpointanchor{sbot}{center}}%
+    \pgfmathsetmacro{\availpt}{\laqendY - \lasbotY}%
+    \pgfmathtruncatemacro{\availint}{floor(\availpt)}%
+    \ifnum\availint>76\relax
+      \draw[rule, line width=0.45pt]
+        ($(qlineL)+(0,-12pt)$) -- ($(qlineR)+(0,-12pt)$);
+      \node[anchor=north east, font=\sffamily\fontsize{8.5}{10}\selectfont,
+            text=muted!75, inner sep=0pt]
+        at ($(qlineR)+(0,-16pt)$)
+        {手写推演区};
+      \pgfmathtruncatemacro{\nrows}{floor((\availpt - 34)/18)}%
+      \ifnum\nrows>1\relax
+        \foreach \r in {0,...,\nrows}{%
+          \draw[dotGrid, line width=1.1pt, line cap=round, dash pattern=on 0.4pt off 17.6pt]
+            ($(current page.south west)+(62bp,62bp)+(0,\r*18pt)$) -- ++(744bp,0);
+        }%
+      \fi
+    \fi
+  \end{tikzpicture}%
+}
+\newcommand{\ipadanswerheader}{%
+  \noindent{\sffamily\bfseries\fontsize{16}{19}\selectfont\color{pine}\curlessonnum}%
+  \hspace{8pt}{\color{rule}\vrule width 0.9pt height 12.5pt depth 1pt}\hspace{8pt}%
+  {\sffamily\bfseries\fontsize{14.5}{18}\selectfont\color{ink}\curlessontitle}\par
+  \nobreak\vspace{3.5pt}%
+  \noindent\begin{tikzpicture}
+    \fill[pine] (0,0) rectangle (44pt,1.6pt);
+    \fill[rule] (44pt,0.45pt) rectangle (\linewidth,1.05pt);
+  \end{tikzpicture}\par
+  \nobreak\vspace{4pt}%
+  \fontsize{12.8}{18.8}\selectfont
+  \setlength{\abovedisplayskip}{5pt}%
+  \setlength{\belowdisplayskip}{5pt}%
+  \setlength{\abovedisplayshortskip}{2.5pt}%
+  \setlength{\belowdisplayshortskip}{3pt}%
+}
+\fi
+
+% ── 状态机：自动闭合题目框、笔记框与双面切页 ──
+\newcommand{\closeqbox}{%
+  \ifqboxopen\end{LAQuestionBox}\global\qboxopenfalse\fi
+}
+\newcommand{\closenotebox}{%
+  \ifnoteboxopen\end{LANoteBox}\global\noteboxopenfalse\fi
+}
+\newcommand{\closelesson}{%
+  \closeqbox\closenotebox
+}
+\newcommand{\ensureanswerside}{%
+  \closeqbox
+  \closenotebox
+  \ifdefined\IPADEDITION
+    \ifonfrontside
+      \ipaddrawscratch
+      \clearpage
+      \global\onfrontsidefalse
+      \hypertarget{ans.\curlessonnum}{}%
+      \ipadanswerheader
+    \fi
+  \fi
+}
+
+% ── 正文语义宏（与原讲义正文 100% 兼容） ──
+\newcommand{\question}{%
+  \closeqbox\closenotebox
+  \begin{LAQuestionBox}\global\qboxopentrue
+  \ifdefined\IPADEDITION
+    \fontsize{14.8}{23.2}\selectfont
+    \setlength{\abovedisplayskip}{8pt}%
+    \setlength{\belowdisplayskip}{8pt}%
+    {\inlinebadge{cobalt}{white}{题目}}\enspace\ignorespaces
+  \else
+    {\inlinebadge{cobalt}{white}{题目}}\enspace\ignorespaces
+  \fi
+}
+\newcommand{\talk}{%
+  \closeqbox\closenotebox
+  \global\istalklessontrue
+  \begin{LAQuestionBox}\global\qboxopentrue
+  \ifdefined\IPADEDITION
+    \fontsize{14.8}{23.2}\selectfont
+    {\inlinebadge{cobalt}{white}{议题}}\enspace\ignorespaces
+  \else
+    {\inlinebadge{cobalt}{white}{议题}}\enspace\ignorespaces
+  \fi
+}
+\newcommand{\sol}{%
+  \ensureanswerside
+  \par\smallskip
+  {\inlinebadge{pine}{white}{解}}\enspace\ignorespaces
+}
+\newcommand{\method}[1]{%
+  \ensureanswerside
+  \ifdefined\IPADEDITION\par\vspace{4.5pt}\else\par\medskip\fi
+  \noindent{\color{pine}\vrule width 2.2pt height 8.5pt depth 1pt}\hspace{5pt}%
+  {\sffamily\bfseries\color{cobalt}#1}\enspace\ignorespaces
+}
+\newcommand{\ans}{%
+  \ensureanswerside
+  \par\smallskip
+  {\inlinebadge{pineSoft}{pine}{结论}}\enspace\ignorespaces
+}
+\newcommand{\note}{%
+  \ensureanswerside
+  \begin{LANoteBox}\global\noteboxopentrue
+  \ifdefined\IPADEDITION
+    \fontsize{12.0}{18.0}\selectfont
+  \else
+    \small
+  \fi
+  {\inlinebadge{oxide}{white}{笔记}}\enspace\ignorespaces
+}
+
+% ── 页眉页脚系统 ──
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\ifdefined\IPADEDITION
+  % iPad 4:3 正文页眉页脚
+  \fancypagestyle{ipadlesson}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+    \fancyhead[L]{%
+      \begin{tikzpicture}[remember picture, overlay]
+        \pgfmathsetmacro{\progW}{858 * (\curlessonint / 210)}%
+        \ifonfrontside
+          \fill[cobalt] (current page.north west) rectangle ($(current page.south west)+(6bp,0)$);
+          \fill[trackBg] ($(current page.north west)+(6bp,0)$) rectangle ($(current page.north east)+(0,-3bp)$);
+          \fill[cobalt] ($(current page.north west)+(6bp,0)$) rectangle
+            ($(current page.north west)+(6bp + \progW bp, -3bp)$);
+        \else
+          \fill[pine] (current page.north west) rectangle ($(current page.south west)+(6bp,0)$);
+          \fill[trackAnsBg] ($(current page.north west)+(6bp,0)$) rectangle ($(current page.north east)+(0,-3bp)$);
+          \fill[pine] ($(current page.north west)+(6bp,0)$) rectangle
+            ($(current page.north west)+(6bp + \progW bp, -3bp)$);
+        \fi
+        \draw[rule, line width=0.5pt]
+          ($(current page.north west)+(56bp,-43bp)$) -- ($(current page.north east)+(-52bp,-43bp)$);
+        \draw[rule, line width=0.5pt]
+          ($(current page.south west)+(56bp,44bp)$) -- ($(current page.south east)+(-52bp,44bp)$);
+      \end{tikzpicture}%
+      {\sffamily\fontsize{10.5}{12}\selectfont\color{muted}\unitname}%
+    }%
+    \fancyhead[R]{%
+      {\sffamily\fontsize{10}{12}\selectfont\color{muted}第\,\textbf{\curlessonnum}\,/\,210\,讲}\hspace{8pt}%
+      \ifonfrontside
+        \ifistalklesson
+          \inlinebadge{cobalt}{white}{议题}%
+        \else
+          \inlinebadge{cobalt}{white}{题目}%
+        \fi
+      \else
+        \ifistalklesson
+          \inlinebadge{pine}{white}{要点}%
+        \else
+          \inlinebadge{pine}{white}{解析}%
+        \fi
+      \fi
+    }%
+    \fancyfoot[L]{%
+      \hyperlink{list.\backpage}{\ipadbtn{pillBorder}{pillBg}{ink}{目录}}%
+      \ifonfrontside
+        \ifnum\curlessonint>1\relax
+          \hspace{6pt}\hyperlink{lesson.\padthree{\numexpr\curlessonint-1\relax}}{\ipadbtn{pillBorder}{pillBg}{muted}{上一讲}}%
+        \fi
+      \else
+        \hspace{6pt}\hyperlink{lesson.\curlessonnum}{\ipadbtn{cobalt}{cobaltSoft}{cobalt}{返回题目}}%
+      \fi
+    }%
+    \fancyfoot[C]{%
+      \href{https://www.bilibili.com/video/\curlessonbv/}{\XeTeXLinkBox{%
+        \begingroup\setlength{\fboxsep}{4.2pt}\setlength{\fboxrule}{0.55pt}%
+        \fcolorbox{pillBorder}{pillBg}{\strut\sffamily\fontsize{9.5}{11}\selectfont\color{muted}原课\enspace\texttt{\color{pine}\curlessonbv}}%
+        \endgroup}}%
+    }%
+    \fancyfoot[R]{%
+      \ifonfrontside
+        \hyperlink{ans.\curlessonnum}{\ipadbtn{cobalt}{cobalt}{white}{查看解析}}%
+      \else
+        \ifnum\curlessonint<210\relax
+          \hyperlink{lesson.\padthree{\numexpr\curlessonint+1\relax}}{\ipadbtn{pine}{pine}{white}{下一讲}}%
+        \else
+          \hyperlink{list.181}{\ipadbtn{pine}{pine}{white}{返回目录}}%
+        \fi
+      \fi
+    }%
+  }
+  % iPad 4:3 目录页眉页脚
+  \fancypagestyle{ipadtoc}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+    \fancyhead[L]{%
+      \begin{tikzpicture}[remember picture, overlay]
+        \fill[cobalt] (current page.north west) rectangle ($(current page.south west)+(6bp,0)$);
+        \draw[rule, line width=0.5pt]
+          ($(current page.north west)+(56bp,-43bp)$) -- ($(current page.north east)+(-52bp,-43bp)$);
+        \draw[rule, line width=0.5pt]
+          ($(current page.south west)+(56bp,44bp)$) -- ($(current page.south east)+(-52bp,44bp)$);
+      \end{tikzpicture}%
+      {\sffamily\fontsize{10.5}{12}\selectfont\color{muted}宋浩 25 考研数学\enspace 线性代数逐讲题解与笔记}%
+    }%
+    \fancyhead[R]{%
+      {\inlinebadge{cobaltSoft}{cobalt}{iPad 4:3 题答版}}%
+    }%
+    \fancyfoot[L]{%
+      \hyperlink{coverpage}{\ipadbtn{pillBorder}{pillBg}{ink}{封面索引}}%
+    }%
+    \fancyfoot[C]{%
+      {\sffamily\fontsize{9.5}{11}\selectfont\color{muted}点击题名进入题目页\quad 点击右侧「解」直达解析页}%
+    }%
+    \fancyfoot[R]{%
+      {\sffamily\bfseries\fontsize{10.5}{12}\selectfont\color{cobalt}\thepage}%
+    }%
+  }
+\else
+  % B5 竖屏正文页眉页脚
+  \fancypagestyle{b5lesson}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+    \fancyhead[L]{%
+      \begin{tikzpicture}[remember picture, overlay]
+        \pgfmathsetmacro{\progW}{145 * (\curlessonint / 210)}%
+        \fill[trackBg]
+          ($(current page.north west)+(15.5mm,-16.2mm)$) rectangle
+          ($(current page.north east)+(-15.5mm,-16.8mm)$);
+        \fill[cobalt]
+          ($(current page.north west)+(15.5mm,-16.2mm)$) rectangle
+          ($(current page.north west)+(15.5mm + \progW mm,-16.8mm)$);
+        \draw[rule, line width=0.45pt]
+          ($(current page.south west)+(15.5mm,14.5mm)$) --
+          ($(current page.south east)+(-15.5mm,14.5mm)$);
+      \end{tikzpicture}%
+      {\sffamily\bfseries\fontsize{8.5}{10}\selectfont\color{cobalt}\unitname}%
+    }%
+    \fancyhead[R]{%
+      {\sffamily\fontsize{8}{10}\selectfont\color{muted}宋浩 25 考研线性代数}%
+    }%
+    \fancyfoot[L]{%
+      \hyperlink{list.\backpage}{\bFiveBtn{ink}{返回目录}}%
+    }%
+    \fancyfoot[C]{%
+      {\sffamily\bfseries\fontsize{9}{10}\selectfont\color{ink}\thepage}%
+    }%
+    \fancyfoot[R]{%
+      \href{https://www.bilibili.com/video/\curlessonbv/}{\bFiveBtn{pine}{原课\enspace\texttt{\curlessonbv}}}%
+    }%
+  }
+  % B5 目录页眉页脚
+  \fancypagestyle{b5toc}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+    \fancyhead[L]{%
+      \begin{tikzpicture}[remember picture, overlay]
+        \draw[rule, line width=0.5pt]
+          ($(current page.north west)+(15.5mm,-16.2mm)$) --
+          ($(current page.north east)+(-15.5mm,-16.2mm)$);
+        \draw[rule, line width=0.45pt]
+          ($(current page.south west)+(15.5mm,14.5mm)$) --
+          ($(current page.south east)+(-15.5mm,14.5mm)$);
+      \end{tikzpicture}%
+      {\sffamily\bfseries\fontsize{8.5}{10}\selectfont\color{cobalt}线性代数逐讲目录}%
+    }%
+    \fancyhead[R]{%
+      {\sffamily\fontsize{8}{10}\selectfont\color{muted}宋浩 25 考研数学}%
+    }%
+    \fancyfoot[L]{\hyperlink{coverpage}{\bFiveBtn{ink}{使用说明}}}%
+    \fancyfoot[C]{{\sffamily\bfseries\fontsize{9}{10}\selectfont\color{muted}\thepage}}%
+  }
+\fi
+
+% ── 目录页排版（B5 单栏 / iPad 双栏 15+15） ──
+\newcommand{\toctab}[3]{%
+  \ifnum#1=#3\relax
+    \begingroup\setlength{\fboxsep}{3.2pt}%
+    \colorbox{cobalt}{\strut\sffamily\bfseries\fontsize{9.5}{11}\selectfont\color{white}\,#1\textendash#2\,}%
+    \endgroup
+  \else
+    \hyperlink{list.#1}{\XeTeXLinkBox{\begingroup\setlength{\fboxsep}{3.2pt}%
+    \colorbox{pillBg}{\strut\sffamily\fontsize{9.5}{11}\selectfont\color{muted}\,#1\textendash#2\,}%
+    \endgroup}}%
+  \fi
+}
+\ifdefined\IPADEDITION
+  \newcommand{\closeipadtoc}{%
+    \iftocmulticolopen\end{multicols}\global\tocmulticolopenfalse\fi
+  }
+  \newcommand{\listpage}[2]{%
+    \closeipadtoc
+    \ifnum#1>1\clearpage\fi
+    \hypertarget{list.#1}{}%
+    \pdfbookmark[1]{#1 至 \rangeend{#2}}{index.#1}%
+    \noindent{\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}逐讲目录}%
+    \hfill
+    \toctab{001}{030}{#1}\hspace{3pt}\toctab{031}{060}{#1}\hspace{3pt}%
+    \toctab{061}{090}{#1}\hspace{3pt}\toctab{091}{120}{#1}\hspace{3pt}%
+    \toctab{121}{150}{#1}\hspace{3pt}\toctab{151}{180}{#1}\hspace{3pt}%
+    \toctab{181}{210}{#1}\par
+    \vspace{5pt}%
+    \noindent\begin{tikzpicture}
+      \fill[cobalt] (0,0) rectangle (48pt,1.8pt);
+      \fill[rule] (48pt,0.5pt) rectangle (\linewidth,1.1pt);
+    \end{tikzpicture}\par
+    \vspace{2pt}%
+    \setlength{\parskip}{0pt}%
+    \setlength{\columnsep}{28pt}%
+    \setlength{\columnseprule}{0.5pt}%
+    \renewcommand{\columnseprulecolor}{\color{rule}}%
+    \global\tocincol=0\relax
+    \begin{multicols}{2}\global\tocmulticolopentrue
+  }
+  \newcommand{\listitemtwo}[2]{%
+    \global\advance\tocincol by 1\relax
+    \ifnum\tocincol=16\relax\columnbreak\fi
+    \noindent\makebox[\linewidth][s]{%
+      \hyperlink{lesson.#1}{%
+        \makebox[29pt][l]{\strut\sffamily\bfseries\fontsize{11.2}{13.5}\selectfont\color{cobalt}#1}%
+        {\fontsize{11.8}{14}\selectfont\color{ink}#2}%
+      }%
+      \hfill
+      \hyperlink{ans.#1}{\XeTeXLinkBox{%
+        \begingroup\setlength{\fboxsep}{2.6pt}%
+        \colorbox{pineSoft}{\strut\sffamily\bfseries\fontsize{9.5}{11}\selectfont\color{pine}\,解\,}%
+        \endgroup}%
+      }%
+    }\par
+    \vspace{2.4pt}{\color{rule!55}\hrule height 0.35pt}\vspace{4.8pt}%
+  }
+\else
+  \newcommand{\listpage}[2]{%
+    \ifnum#1>1\clearpage\fi
+    \hypertarget{list.#1}{}%
+    \pdfbookmark[1]{#1 至 \rangeend{#2}}{index.#1}%
+    \noindent{\sffamily\bfseries\fontsize{15}{19}\selectfont\color{ink}逐讲目录}%
+    \hfill{\sffamily\bfseries\fontsize{12.5}{15}\selectfont\color{cobalt}#1\textendash\rangeend{#2}}\par
+    \vspace{3pt}%
+    \noindent\begin{tikzpicture}
+      \fill[cobalt] (0,0) rectangle (26mm,1.4pt);
+      \fill[rule] (26mm,0.4pt) rectangle (\linewidth,0.9pt);
+    \end{tikzpicture}\par
+    \vspace{4pt}\setlength{\parskip}{0pt}\small
+  }
+  \newcommand{\listitemtwo}[2]{%
+    \noindent\hyperlink{lesson.#1}{%
+      \makebox[10.5mm][l]{\sffamily\bfseries\color{cobalt}#1}%
+      \textcolor{ink}{#2}%
+    }%
+    \hspace{4pt}{\color{rule}\leaders\hbox to 4pt{\hss.\hss}\hfill}\hspace{4pt}%
+    \hyperlink{lesson.#1}{\makebox[7mm][r]{\sffamily\bfseries\color{muted}\the\numexpr#1\relax}}\par
+    \vskip 2.4pt
+  }
+\fi
+
+% ── 章节与逐讲入口宏 ──
+\newcommand{\groupname}[1]{%
+  \closelesson
+  \clearpage
+  \gdef\unitname{#1}%
+  \global\newgrouptrue
+}
+\newcommand{\lesson}[3]{%
+  \closelesson
+  \clearpage
+  \gdef\curlessonnum{#1}%
+  \gdef\curlessonbv{#2}%
+  \gdef\curlessontitle{#3}%
+  \xdef\curlessonint{\the\numexpr#1\relax}%
+  \global\istalklessonfalse
+  \global\onfrontsidetrue
+  \ifnewgroup
+    \pdfbookmark[0]{#1\space\unitname}{section.#1}%
+    \global\newgroupfalse
+  \fi
+  \hypertarget{lesson.#1}{}%
+  \pdfbookmark[1]{#1\space #3}{bv.#2}%
+  \ifnum\numexpr(#1-1)-30*((#1-1)/30)\relax=0
+    \xdef\backpage{#1}%
+    \addtocontents{toc}{\protect\listpage{#1}{\the\numexpr#1+29\relax}}%
+  \fi
+  \addtocontents{toc}{\protect\listitemtwo{#1}{#3}}%
+  \ifdefined\IPADEDITION
+    \noindent{\sffamily\bfseries\fontsize{26}{29}\selectfont\color{cobalt}#1}%
+    \hspace{11pt}{\color{rule}\vrule width 1pt height 20pt depth 2pt}\hspace{11pt}%
+    {\sffamily\bfseries\fontsize{19}{24}\selectfont\color{ink}#3}\par
+    \nobreak\vspace{6pt}%
+    \noindent\begin{tikzpicture}
+      \fill[cobalt] (0,0) rectangle (56pt,2pt);
+      \fill[rule] (56pt,0.6pt) rectangle (\linewidth,1.2pt);
+    \end{tikzpicture}\par
+    \nobreak\vspace{4pt}%
+  \else
+    \noindent{\sffamily\bfseries\fontsize{20}{22}\selectfont\color{cobalt}#1}%
+    \hspace{8pt}{\color{rule}\vrule width 0.85pt height 15pt depth 1.5pt}\hspace{8pt}%
+    {\sffamily\bfseries\fontsize{14}{18}\selectfont\color{ink}#3}\par
+    \nobreak\vspace{3.5pt}%
+    \noindent\begin{tikzpicture}
+      \fill[cobalt] (0,0) rectangle (28mm,1.5pt);
+      \fill[rule] (28mm,0.45pt) rectangle (\linewidth,0.95pt);
+    \end{tikzpicture}\par
+    \nobreak\vspace{3pt}%
+  \fi
+}
+
+\begin{document}
+\color{ink}
+\ifdefined\IPADEDITION
+  \setlength{\abovedisplayskip}{7pt}
+  \setlength{\belowdisplayskip}{7pt}
+  \setlength{\abovedisplayshortskip}{4pt}
+  \setlength{\belowdisplayshortskip}{4pt}
+\else
+  \setlength{\abovedisplayskip}{5.5pt}
+  \setlength{\belowdisplayskip}{5.5pt}
+  \setlength{\abovedisplayshortskip}{3pt}
+  \setlength{\belowdisplayshortskip}{3.5pt}
+\fi
+
+\pagenumbering{Roman}
+\thispagestyle{empty}
+\hypertarget{coverpage}{}%
+\pdfbookmark[0]{使用说明}{cover}
+
+\ifdefined\IPADEDITION
+% ═══════════════════════════════════════════════
+% iPad 4:3 横屏封面与交互专题索引（第 I 页）
+% ═══════════════════════════════════════════════
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[cobalt] (current page.north west) rectangle ($(current page.south west)+(8bp,0)$);
+  \fill[pine] ($(current page.south west)+(8bp,0)$) rectangle ($(current page.south west)+(8bp,160bp)$);
+  \draw[rule, line width=0.5pt]
+    ($(current page.south west)+(56bp,72bp)$) -- ($(current page.south east)+(-52bp,72bp)$);
+\end{tikzpicture}
+\vspace*{-12pt}
+\noindent
+\begin{minipage}[t]{0.45\linewidth}
+  \vspace{0pt}
+  {\sffamily\bfseries\fontsize{10.5}{13}\selectfont\color{cobalt}宋浩 25 考研数学}%
+  \hspace{8pt}{\inlinebadge{cobaltSoft}{cobalt}{001\textendash 210}}%
+  \hspace{6pt}{\inlinebadge{pineSoft}{pine}{iPad 4:3 题答版}}\par
+  \vspace{16pt}
+  {\sffamily\bfseries\fontsize{36}{42}\selectfont\color{ink}线性代数}\par
+  \vspace{3pt}
+  {\sffamily\fontsize{20}{26}\selectfont\color{muted}逐讲题解与笔记}\par
+  \vspace{10pt}
+  \begin{tikzpicture}
+    \fill[cobalt] (0,0) rectangle (68pt,2.4pt);
+    \fill[pine] (68pt,0) rectangle (110pt,2.4pt);
+    \fill[rule] (110pt,0.7pt) rectangle (\linewidth,1.4pt);
+  \end{tikzpicture}\par
+  \vspace{12pt}
+  {\fontsize{11.6}{18.2}\selectfont
+  \coveritem{题答双面}全册按合集顺序编排 210 讲。奇数页仅呈现题目并保留手写推演区，紧随偶数页给出完整解析与易错笔记。页脚按钮支持在题目、解析、目录与原课间直接跳转。给定链接对应\see{023}。
+  \coveritem{读题说明}题面按课堂内容重新表述，保留题设、分问及选项次序，推导补全板书省略的运算。遇到题设缺条件、笔误或结论有例外时，在相应题下说明。
+  \coveritem{记号约定}$E$ 为相应阶数单位矩阵，$e_i$ 为第 $i$ 个标准列向量，$\one$ 为全 $1$ 列向量。$|A|$ 表示行列式，$A^*$ 表示伴随矩阵，$A_{ij}$ 表示元素 $a_{ij}$ 的代数余子式。$r(A)$、$\tr A$ 分别表示秩和迹，向量默认列向量。$R_i$、$C_j$ 表示第 $i$ 行与第 $j$ 列，箭头右侧使用该步变换之前的量。\par}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.50\linewidth}
+  \vspace{0pt}
+  \begin{tcolorbox}[enhanced,sharp corners=all,colback=qBg,colframe=qBorder,boxrule=0.5pt,
+      borderline north={2.4pt}{0pt}{cobalt},left=13pt,right=13pt,top=11pt,bottom=11pt,parbox=false]
+    {\sffamily\bfseries\fontsize{13.5}{17}\selectfont\color{ink}专题速查索引}%
+    \hfill{\sffamily\fontsize{9.5}{12}\selectfont\color{muted}点击编号直达题目页}\par
+    \vspace{7pt}
+    {\fontsize{11.2}{16}\selectfont
+    \renewcommand{\arraystretch}{1.52}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+      \toprule
+      \sffamily\bfseries\color{muted}专题 & \sffamily\bfseries\color{muted}第一轮 & \sffamily\bfseries\color{muted}第二轮 & \sffamily\bfseries\color{muted}分题冲刺 \\
+      \midrule
+      行列式 & \jumpgroup{001}{012} & \jumpgroup{066}{075} & \jump{177} \\
+      矩阵运算 & \jumpgroup{013}{026} & \jumpgroup{076}{092} & \jumpgroup{178}{186} \\
+      向量与秩 & \jumpgroup{027}{032} & \jumpgroup{093}{099} & \jumpgroup{187}{189} \\
+      线性方程组 & \jumpgroup{033}{042} & \jumpgroup{100}{111} & \jumpgroup{190}{195} \\
+      特征值与相似 & \jumpgroup{043}{053} & \jumpgroup{112}{123} & \jumpgroup{196}{205} \\
+      二次型与正定性 & \jumpgroup{054}{065} & \jumpgroup{124}{130} & \jumpgroup{206}{210} \\
+      \bottomrule
+    \end{tabular*}
+    \par\vspace{9pt}
+    {\sffamily\bfseries\color{cobalt}综合训练}\enspace
+      \jumpgroup{131}{146}\hspace{4pt}\jumpgroup{147}{155}\hspace{4pt}%
+      \jumpgroup{156}{162}\hspace{4pt}\jumpgroup{163}{176}\par
+    \vspace{5pt}
+    {\sffamily\bfseries\color{cobalt}复习建议}\enspace \jump{119}\hspace{4pt}\jump{138}%
+      \hfill\hyperlink{list.001}{\ipadbtn{cobalt}{cobalt}{white}{打开逐讲目录}}\par
+    \vspace{7pt}
+    {\color{nBorder}\hrule height 0.5pt}\vspace{6pt}
+    {\fontsize{10}{15}\selectfont
+      {\sffamily\bfseries\color{oxide}回看提示}\enspace
+      \jump{038} 与 \jump{039} 的视频内容相同，后者另附回代法。题设条件与板书核验见
+      \jump{082} \jump{135} \jump{136} \jump{171} \jump{173} \jump{188} \jump{204}。}\par}
+  \end{tcolorbox}
+\end{minipage}
+\vfill
+\noindent{\sffamily\fontsize{9.5}{12}\selectfont\color{muted}课程来源\enspace
+\href{https://www.bilibili.com/video/BV1kx421Z728/}{\color{pine}哔哩哔哩\enspace 考研数学宋浩\enspace 《25 考研数学》}%
+\hfill 合集编号 \texttt{2086060}\quad 共 210 条视频\quad 时长 20 小时 21 分 32 秒}
+
+\clearpage
+\pagestyle{ipadtoc}
+\pdfbookmark[0]{逐讲目录}{contents}
+\begingroup
+\makeatletter\@starttoc{toc}\makeatother
+\clearpage
+\endgroup
+\pagenumbering{arabic}
+\pagestyle{ipadlesson}
+
+\else
+% ═══════════════════════════════════════════════
+% B5 竖屏封面与专题索引（第 I 页）
+% ═══════════════════════════════════════════════
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[cobalt] (current page.north west) rectangle ($(current page.south west)+(4.5pt,0)$);
+  \fill[pine] ($(current page.south west)+(4.5pt,0)$) rectangle ($(current page.south west)+(4.5pt,52mm)$);
+  \draw[rule, line width=0.5pt]
+    ($(current page.south west)+(15.5mm,28mm)$) -- ($(current page.south east)+(-15.5mm,28mm)$);
+\end{tikzpicture}
+\vspace*{-6mm}
+{\sffamily\bfseries\fontsize{10.5}{13}\selectfont\color{cobalt}宋浩 25 考研数学\hfill{\inlinebadge{cobaltSoft}{cobalt}{001\textendash 210}}}
+\par\vspace{11mm}
+{\sffamily\bfseries\fontsize{34}{40}\selectfont\color{ink}线性代数}\par
+\vspace{2pt}
+{\sffamily\fontsize{19}{25}\selectfont\color{muted}逐讲题解与笔记}\par
+\vspace{5mm}
+\noindent\begin{tikzpicture}
+  \fill[cobalt] (0,0) rectangle (36mm,2.2pt);
+  \fill[pine] (36mm,0) rectangle (58mm,2.2pt);
+  \fill[rule] (58mm,0.65pt) rectangle (\linewidth,1.25pt);
+\end{tikzpicture}
+\par\vspace{5mm}
+\coveritem{查题}正文按合集顺序编号，页码与视频序号一致。目录中的题名可跳至正文，页脚的 BV 号可打开原视频。给定链接对应\see{023}。
+\coveritem{读题}题面按课堂内容重新表述，保留题设、分问及选项次序。推导补全了板书省略的运算。遇到题设缺条件、笔误或结论有例外时，在相应题下说明。
+\coveritem{记号}$E$ 为相应阶数的单位矩阵，$e_i$ 为第 $i$ 个标准列向量，$\one$ 为全 $1$ 列向量。$|A|$ 表示行列式，$A^*$ 表示伴随矩阵，$A_{ij}$ 表示元素 $a_{ij}$ 的代数余子式。$r(A)$、$\tr A$ 分别表示秩和迹，向量默认写成列向量。$R_i$、$C_j$ 分别表示第 $i$ 行、第 $j$ 列，箭头右边使用该步变换之前的量。
+\par\vspace{4.5mm}
+\begin{tcolorbox}[enhanced,sharp corners=all,colback=qBg,colframe=qBorder,boxrule=0.45pt,
+    borderline north={2pt}{0pt}{cobalt},left=9pt,right=9pt,top=7pt,bottom=7pt,parbox=false]
+  \begingroup\small
+  \renewcommand{\arraystretch}{1.26}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+    \sffamily\bfseries\color{ink}专题索引 & \sffamily\bfseries\color{muted}001\textendash 065 & \sffamily\bfseries\color{muted}066\textendash 130 & \sffamily\bfseries\color{muted}177\textendash 210 \\
+    \midrule
+    行列式 & \jumpgroup{001}{012} & \jumpgroup{066}{075} & \jump{177} \\
+    矩阵运算 & \jumpgroup{013}{026} & \jumpgroup{076}{092} & \jumpgroup{178}{186} \\
+    向量与秩 & \jumpgroup{027}{032} & \jumpgroup{093}{099} & \jumpgroup{187}{189} \\
+    线性方程组 & \jumpgroup{033}{042} & \jumpgroup{100}{111} & \jumpgroup{190}{195} \\
+    特征值与相似 & \jumpgroup{043}{053} & \jumpgroup{112}{123} & \jumpgroup{196}{205} \\
+    二次型与正定性 & \jumpgroup{054}{065} & \jumpgroup{124}{130} & \jumpgroup{206}{210} \\
+    \bottomrule
+  \end{tabular*}
+  \par\vspace{5pt}
+  {\sffamily\bfseries\color{cobalt}综合训练}\enspace
+    \jumpgroup{131}{146}\hspace{4pt}\jumpgroup{147}{155}\hspace{4pt}%
+    \jumpgroup{156}{162}\hspace{4pt}\jumpgroup{163}{176}\hfill
+    {\sffamily\bfseries\color{cobalt}复习建议}\enspace \jump{119}\hspace{3pt}\jump{138}\par
+  \vspace{4pt}
+  {\sffamily\bfseries\color{oxide}回看提示}\enspace
+    \jump{038} 和 \jump{039} 的视频内容相同，后者另附回代法。题设条件与板书核验见
+    \jump{082} \jump{135} \jump{136} \jump{171} \jump{173} \jump{188} \jump{204}。\par
+  \endgroup
+\end{tcolorbox}
+\vfill
+{\sffamily\fontsize{8.5}{12}\selectfont\color{muted}课程来源\enspace
+\href{https://www.bilibili.com/video/BV1kx421Z728/}{\color{pine}哔哩哔哩\enspace 考研数学宋浩\enspace 《25 考研数学》}\par
+合集编号 \texttt{2086060}\quad 共 210 条视频\quad 时长 20 小时 21 分 32 秒\par}
+
+\clearpage
+\pagestyle{b5toc}
+\pdfbookmark[0]{逐讲目录}{contents}
+\begingroup
+\makeatletter\@starttoc{toc}\makeatother
+\clearpage
+\endgroup
+\pagenumbering{arabic}
+\pagestyle{b5lesson}
+\fi
+
+\groupname{行列式的计算与证明}
+\lesson{001}{BV1bK4y1q7Hu}{等行和的四阶行列式}
+\question 计算
+\[
+ D_4=\dett{a+x&a&a&a\\a&a+x&a&a\\a&a&a+x&a\\a&a&a&a+x}.
+\]
+\method{解法一\quad 利用行和}把后三列都加到第一列，每个元素均为 $4a+x$。从第一列提出这个因子，再从其余各列分别减去新第一列的 $a$ 倍，得
+\[
+ D_4=(4a+x)\dett{1&0&0&0\\1&x&0&0\\1&0&x&0\\1&0&0&x}
+     =\boxed{x^3(x+4a)}.
+\]
+\method{解法二\quad 先作差}后三行分别减第一行，后三行在首列都为 $-x$，其余部分是 $xE_3$。再把后三列加到第一列，所得上三角阵的对角元为 $4a+x,x,x,x$。全程无须除以 $x$。
+
+\method{解法三\quad 按列拆分}第 $j$ 列为 $a\one+xe_j$。逐列拆出 $2^4$ 项，取两次以上 $a\one$ 的项均有相同列。恰取一次有四项，每项 $ax^3$，一次也不取为 $x^4$。故 $D_4=4ax^3+x^4$。
+
+\method{解法四\quad 特征值}写成 $B+xE$，其中 $B=a\one\one\T$。在 $\one$ 方向上 $B$ 的特征值为 $4a$，在其正交补上为 $0$。加上 $xE$ 后把四个特征值各加 $x$ 再相乘即可。$a=0$ 时也成立。
+
+\note 行列式只对单独的一行或一列具有线性。不能把矩阵的加法直接变成两个行列式的加法。
+
+\lesson{002}{BV1jC4y1C7NG}{交错零元与拉普拉斯展开}
+\question 求下列四阶行列式。
+\[
+ D=\dett{a_1&0&b_1&0\\0&c_1&0&d_1\\
+          b_2&0&a_2&0\\0&d_2&0&c_2}.
+\]
+\method{解法一\quad 重排奇偶行列}交换第二、三行，再交换第二、三列。两次交换的符号相抵，得到分块对角阵。
+\[
+ \begin{aligned}
+ D&=\dett{a_1&b_1&0&0\\b_2&a_2&0&0\\
+           0&0&c_1&d_1\\0&0&d_2&c_2}\\[2pt]
+  &=\dett{a_1&b_1\\b_2&a_2}\dett{c_1&d_1\\d_2&c_2}\\
+  &=\boxed{(a_1a_2-b_1b_2)(c_1c_2-d_1d_2)}.
+ \end{aligned}
+\]
+\method{解法二\quad 固定两行展开}固定第 $1,3$ 行，用拉普拉斯展开。所选两列只要含第 $2$ 或第 $4$ 列，对应的二阶子式就有零列。因此仅有第 $1,3$ 列对应的项可能非零。
+\[
+ D=(-1)^{1+3+1+3}
+ \dett{a_1&b_1\\ b_2&a_2}\dett{c_1&d_1\\d_2&c_2}.
+\]
+\note 先找非零元集中在哪几列。重排时每交换一次两行或两列都要变号。展开时符号指数是所选行号与列号的总和。
+
+\lesson{003}{BV1rV411X7Ar}{带状行列式的逐行消元}
+\question 计算
+\[
+ D=\dett{1&a_1&0&0\\-1&1-a_1&a_2&0\\
+ 0&-1&1-a_2&a_3\\0&0&-1&1-a_3}.
+\]
+\sol 用第一行的 $1$ 消掉第二行的 $-1$。这一步还会把第二行的主元从 $1-a_1$ 变成 $1$，恰好可用于下一步。
+\[
+ D=\dett{1&a_1&0&0\\0&1&a_2&0\\0&-1&1-a_2&a_3\\0&0&-1&1-a_3}.
+\]
+从上到下，依次作 $R_3\gets R_3+R_2$ 和 $R_4\gets R_4+R_3$，得到
+\[
+ D=\dett{1&a_1&0&0\\0&1&a_2&0\\0&0&1&a_3\\0&0&0&1}
+ =\boxed{1}.
+\]
+\method{边消边展开}每消去一个 $-1$，立即沿当前第一列展开。第一次降阶后为
+\[
+ \dett{1&a_2&0\\-1&1-a_2&a_3\\0&-1&1-a_3}
+ =\dett{1&a_3\\-1&1-a_3}=1.
+\]
+\note 每一步要使用已经更新的上一行。如果同时用原矩阵各行相加，从第三行起就无法按上述方式消元。
+
+\lesson{004}{BV1j64y1A7Gu}{首列带系数的多项式行列式}
+\question 求 $n$ 阶行列式
+\[
+ D_n=\dett{a_1&-1&0&\cdots&0\\
+ a_2&x&-1&\ddots&\vdots\\
+ a_3&0&x&\ddots&0\\
+ \vdots&\vdots&\ddots&\ddots&-1\\
+ a_n&0&\cdots&0&x}.
+\]
+\sol 依次令 $R_i\gets R_i+xR_{i-1}$，$i=2,\ldots,n$。上一行的 $-1$ 与本行的 $x$ 相消。第一列则按下列规律累积。
+\[
+ \begin{aligned}
+ b_1&=a_1,\\
+ b_2&=a_2+xa_1,\\
+ b_3&=a_3+xa_2+x^2a_1,\\
+ b_i&=a_i+xb_{i-1}=\sum_{j=1}^i a_jx^{i-j}.
+ \end{aligned}
+\]
+化简后末行只有第一个元素 $b_n$ 可能非零。按末行展开，删除末行和首列后留下一个对角元均为 $-1$ 的 $n-1$ 阶对角阵。所以
+\[
+ D_n=b_n(-1)^{n+1}(-1)^{n-1}
+   =\boxed{a_1x^{n-1}+a_2x^{n-2}+\cdots+a_n}.
+\]
+\note $b_n$ 虽然含 $n$ 项，却只占一个位置。展开时有两个符号，一个由位置 $(n,1)$ 决定，一个由余子式的阶数决定。把 $x=0$ 代回，常数项应为 $a_n$。
+
+\lesson{005}{BV1Bb4y1N7qL}{十阶循环矩阵的特征行列式}
+\question 已知 $A$ 为十阶方阵，$a_{i,i+1}=1$（$1\le i\le9$），$a_{10,1}=10^{10}$，其余元素全为零。$E$ 为十阶单位矩阵，求 $|A-\lambda E|$。
+\[
+ D=\dett{-\lambda&1&&&\\&-\lambda&1&&\\
+ &&\ddots&\ddots&\\&&&-\lambda&1\\10^{10}&&&&-\lambda}.
+\]
+\method{解法一\quad 沿首列展开}首项的余子式为九阶上三角行列式，末项的余子式为九阶下三角行列式。后者的主对角元全为 $1$。
+\[
+ \begin{aligned}
+ D&=(-\lambda)(-\lambda)^9
+   +10^{10}(-1)^{10+1}\cdot 1^9\\
+  &=\boxed{\lambda^{10}-10^{10}}.
+ \end{aligned}
+\]
+\method{解法二\quad 集中到首列}依次把第 $2,\ldots,10$ 列的 $\lambda,\lambda^2,\ldots,\lambda^9$ 倍加到第一列。每一步用 $1$ 消去上方的 $-\lambda^{j-1}$，同时在下一行加上 $-\lambda^j$。最后第一列为
+\[
+ (0,\ldots,0,10^{10}-\lambda^{10})\T.
+\]
+沿首列展开得 $(-1)^{11}(10^{10}-\lambda^{10})$。
+
+\note $A-\lambda E$ 只改动主对角线。一般有 $|\lambda E-A|=(-1)^n|A-\lambda E|$，本题阶数为偶数，两种写法结果相同。
+
+\lesson{006}{BV1rc411e7yy}{含参四阶行列式的两条消元路线}
+\question 计算
+\[
+ D=\dett{a&0&-1&1\\0&a&1&-1\\-1&1&a&0\\1&-1&0&a}.
+\]
+\method{解法一\quad 利用相等的行和}把后三列加到首列，提出 $a$。再把第一列加到第三列，从第四列减去第一列。沿首行展开得
+\[
+ D=a\dett{a&2&-2\\1&1+a&-1\\-1&1&a-1}.
+\]
+第三行加第二行，第一行减第二行的 $a$ 倍，再沿第一列展开。
+\[
+ D=-a\dett{2-a-a^2&a-2\\ a+2&a-2}
+  =\boxed{a^2(a-2)(a+2)}.
+\]
+\method{解法二\quad 取常数作主元}直接用第四行首项 $1$ 消元。作 $R_1\gets R_1-aR_4$，$R_3\gets R_3+R_4$。沿首列展开得
+\[
+ D=-\dett{a&-1&1-a^2\\ a&1&-1\\0&a&a}
+   =-a\dett{2& a^2-2\\a&a}=a^2(a^2-4).
+\]
+\note 一般不能把四个分块的行列式当成四个数，再套用二阶行列式的公式。直接选 $1$ 或 $-1$ 消元还能避免除以可能为零的参数。
+
+\lesson{007}{BV1QT4y1b7vn}{三对角行列式的二阶递推}
+\question 设 $A_n$ 的主对角元均为 $5$，上、下副对角元分别为 $3,2$，其余为零。证明
+\[
+ D_n=\dett{5&3&&&\\2&5&3&&\\&\ddots&\ddots&\ddots&\\
+ &&2&5&3\\&&&2&5}=3^{n+1}-2^{n+1}.
+\]
+\sol $D_1=5=3^2-2^2$，$D_2=25-6=19=3^3-2^3$。
+
+设 $k\ge3$，且小于 $k$ 的各阶结论均成立。沿第一列展开，第二个余子式的第一行只有首项 $3$ 非零，再展开一次便得
+\[
+ D_k=5D_{k-1}-2\cdot3D_{k-2}.
+\]
+代入归纳假设，
+\[
+ \begin{aligned}
+ D_k&=5(3^k-2^k)-6(3^{k-1}-2^{k-1})\\
+    &=(5-2)3^k-(5-3)2^k\\
+    &=3^{k+1}-2^{k+1}.
+ \end{aligned}
+\]
+所以结论对每个正整数 $n$ 都成立。
+
+\note 递推跨两阶，归纳时要验证两个初值。若题目没有给出通项，可由 $t^2-5t+6=(t-3)(t-2)$ 设 $D_n=c_1 3^n+c_2 2^n$，再求出 $c_1=3,c_2=-2$。
+
+\lesson{008}{BV1rg4y127U3}{共用三列的两个四阶矩阵}
+\question 设四阶矩阵
+\[
+ A=(\alpha,\gamma_1,\gamma_2,\gamma_3),\qquad
+ B=(\beta,\gamma_1,\gamma_2,\gamma_3).
+\]
+已知 $|A|=3$，$|B|=-1$，求 $|A+2B|$。
+
+\sol 先按列相加。后三列的系数都是 $1+2=3$，只有第一列的向量不同。
+\[
+ A+2B=(\alpha+2\beta,3\gamma_1,3\gamma_2,3\gamma_3).
+\]
+把后三列中的公因子分别提出后，按第一列的线性展开。
+\[
+ \begin{aligned}
+ |A+2B|&=3^3|\alpha+2\beta,\gamma_1,\gamma_2,\gamma_3|\\
+ &=27\bigl(|\alpha,\gamma_1,\gamma_2,\gamma_3|
+       +2|\beta,\gamma_1,\gamma_2,\gamma_3|\bigr)\\
+ &=27(3-2)=\boxed{27}.
+ \end{aligned}
+\]
+\note 提取倍数时数清有几列含有公因子。这里的 $3$ 要提三次，第一列的 $2$ 只随 $\beta$ 那一项提出一次。直接写 $|A|+2|B|$ 会遗漏共同列的变化。
+
+\lesson{009}{BV1ac411x7EM}{把伴随矩阵化为逆矩阵}
+\question $A$ 为三阶矩阵，$|A|=\frac14$。求
+\[
+ \left|\left(\frac23 A\right)^{-1}-8A^*\right|.
+\]
+\sol 因为 $|A|\ne0$，可以把两项都写成 $A^{-1}$ 的倍数。
+\[
+ \left(\frac23 A\right)^{-1}=\frac32 A^{-1},
+ \qquad A^*=|A|A^{-1}=\frac14 A^{-1}.
+\]
+先在行列式内部合并同类项，再处理三阶矩阵的数乘。
+\[
+ \begin{aligned}
+ \left|\left(\frac23 A\right)^{-1}-8A^*\right|
+ &=\left|\left(\frac32-2\right)A^{-1}\right|\\
+ &=\left(-\frac12\right)^3\frac1{|A|}
+ =\boxed{-\frac12}.
+ \end{aligned}
+\]
+\note 对 $n$ 阶可逆矩阵和非零常数 $k$，有
+\[
+ (kA)^{-1}=k^{-1}A^{-1},\qquad |kA|=k^n|A|.
+\]
+前一个等式描述矩阵，后一个等式描述行列式。由 $AA^*=|A|E$ 还可得 $|A^*|=|A|^{n-1}$。
+
+\lesson{010}{BV1Wb4y1P7ZP}{从伴随矩阵方程求行列式}
+\question 已知
+\[
+ A=\mat{1&1&-1\\-1&1&1\\1&-1&1},\qquad
+ A^*B=A^{-1}+2B.
+\]
+求 $|B|$。
+
+\sol 方程同时含 $A^*$ 和 $A^{-1}$。两边左乘 $A$，利用 $AA^*=|A|E$ 和 $AA^{-1}=E$，有
+\[
+ |A|B=E+2AB,\qquad (|A|E-2A)B=E.
+\]
+将 $A$ 的第二行分别加到第一行和第三行，沿首列展开，得
+\[
+ |A|=\dett{0&2&0\\-1&1&1\\0&0&2}=4.
+\]
+取行列式求得
+\[
+ \begin{aligned}
+ |4E-2A|&=\dett{2&-2&2\\2&2&-2\\-2&2&2}
+ =2^3\dett{1&-1&1\\1&1&-1\\-1&1&1}=32,\\
+ |B|&=\frac1{|4E-2A|}=\boxed{\frac1{32}}.
+ \end{aligned}
+\]
+\note $B$ 在两项中都出现在右侧。提取时先把 $|A|B$ 写成 $(|A|E)B$，才能与 $2AB$ 合并。只求行列式时无需算出 $B$ 的各元素。
+
+\lesson{011}{BV1Fe41177Pi}{零乘积与非零矩阵}
+\question 设 $A,B$ 为 $n$ 阶非零矩阵，且 $AB=O$。证明 $|A|=0$。
+
+\method{证法一\quad 反证}若 $|A|\ne0$，则 $A$ 可逆。给等式左乘 $A^{-1}$ 得
+\[
+ B=A^{-1}(AB)=A^{-1}O=O,
+\]
+这与 $B\ne O$ 矛盾，故 $|A|=0$。
+
+\method{证法二\quad 用秩}由 $AB=O$ 知 $B$ 的列空间包含在 $A$ 的零空间内。因而
+\[
+ r(B)\le n-r(A).
+\]
+又 $B\ne O$，故 $r(B)\ge1$，于是 $r(A)\le n-1$，$A$ 不可逆。
+
+\method{证法三\quad 构造非零解}把 $B$ 写成 $(\beta_1,\ldots,\beta_n)$，则 $A\beta_i=0$ 对所有 $i$ 成立。至少有一列 $\beta_j\ne0$，这给出 $Ax=0$ 的一个非零解。因此 $|A|=0$。
+
+\note 直接取行列式只得到 $|A||B|=0$，不能单靠这一步指定哪个因子为零。非零矩阵只要求至少一个元素非零。证明本题结论时实际用到的是 $B\ne O$。
+
+\lesson{012}{BV1wk4y1f7M1}{对角线与同一行的代数余子式之和}
+\question 已知
+\[
+ A=\mat{1&2&0&0\\3&5&0&0\\0&0&4&-6\\0&0&0&1}.
+\]
+分别求 $S_1=A_{11}+A_{22}+A_{33}+A_{44}$ 和
+$S_2=A_{21}+A_{22}+A_{23}+A_{24}$。
+
+\method{第一问\quad 逐个计算}对角位置的符号 $(-1)^{2i}$ 均为正。删去相应的行和列，由分块三角结构得
+\[
+ \begin{aligned}
+ A_{11}&=5\cdot4\cdot1=20,&A_{22}&=1\cdot4\cdot1=4,\\
+ A_{33}&=\dett{1&2\\3&5}=-1,&A_{44}&=4\dett{1&2\\3&5}=-4.
+ \end{aligned}
+\]
+故 $S_1=20+4-1-4=\boxed{19}$。
+
+\method{第二问\quad 换行再展开}第二行的各代数余子式均与第二行本身无关。把这一行换成系数 $(1,1,1,1)$，再按末行逐次降阶。
+\[
+ S_2=\dett{1&2&0&0\\1&1&1&1\\0&0&4&-6\\0&0&0&1}
+ =4\dett{1&2\\1&1}=\boxed{-4}.
+\]
+\note 替换整行或整列的前提是每个待求代数余子式都删去了这个相同的行或列。对角线上四个位置分属不同行、不同列，不能同时改成 $1$。
+
+\groupname{矩阵运算、逆与初等变换}
+\lesson{013}{BV1sT4y1t751}{用互逆关系证明乘法可交换}
+\question $A,B$ 为同阶方阵，满足 $AB=A+B$。证明 $AB=BA$。
+
+\sol 把三项移到左边，先从含 $A$ 的两项中把 $A$ 提到左边。
+\[
+ AB-A-B=O,\qquad A(B-E)-B=O.
+\]
+两边同加 $E$，使左边也出现第二个 $B-E$。
+\[
+ A(B-E)-(B-E)=E,\qquad (A-E)(B-E)=E.
+\]
+同阶方阵的乘积为单位阵，说明两个因子互逆。因此反过来相乘也有
+\[
+ (B-E)(A-E)=E.
+\]
+展开可得 $BA-B-A=O$，即 $BA=A+B=AB$。
+
+\note 配出 $(A-E)(B-E)$ 只用到分配律。已知的互逆关系属于 $A-E$ 和 $B-E$，不能提前交换 $A$ 与 $B$。若把条件改成两个长方矩阵的乘积为单位阵，反向乘积未必是单位阵。
+
+\lesson{014}{BV1tT4y1t7iE}{秩一矩阵的正整数次幂}
+\question 求下列矩阵的 $n$ 次幂，$n\ge1$。
+\[
+ A=\mat{2&1&-1\\6&3&-3\\-4&-2&2}.
+\]
+\sol 第二、三行分别是第一行的 $3$ 倍和 $-2$ 倍。把每一行的倍数排为列向量，将公共行向量放在右侧。
+\[
+ A=\underbrace{\mat{1\\3\\-2}}_{\alpha}
+    \underbrace{\begin{pmatrix}2&1&-1\end{pmatrix}}_{\beta\T}
+   =\alpha\beta\T.
+\]
+相邻两个因子中间的乘积是一个数，
+\[
+ \beta\T\alpha=2+3+2=7,\qquad A^2=\alpha(\beta\T\alpha)\beta\T=7A.
+\]
+$n$ 个因子中有 $n-1$ 处这样的内积，所以
+\[
+ \boxed{A^n=7^{n-1}\mat{2&1&-1\\6&3&-3\\-4&-2&2}}.
+\]
+\note 也可以用 $\tr A=2+3+2$ 复核内积。求高次幂时先观察行列是否成比例，再考虑相似对角化，或把矩阵写成数量矩阵与幂零矩阵之和。
+
+\lesson{015}{BV1ZC4y167PA}{用二项式展开上三角矩阵的幂}
+\question 求 $A^n$，其中 $n\ge1$，
+\[
+ A=\mat{2&-1&5\\0&2&3\\0&0&2}.
+\]
+\sol 取 $A=2E+B$。去掉主对角线后，严格上三角矩阵的幂很快为零。
+\[
+ B=\mat{0&-1&5\\0&0&3\\0&0&0},\qquad
+ B^2=\mat{0&0&-3\\0&0&0\\0&0&0},\qquad B^3=O.
+\]
+因为 $2E$ 与 $B$ 可交换，二项式展开只剩下三项。
+\[
+ A^n=2^n E+n2^{n-1}B+\binom n2 2^{n-2}B^2.
+\]
+代入整理得
+\[
+ \boxed{A^n=2^n\mat{
+ 1&-\frac n2&\frac{5n}{2}-\frac{3n(n-1)}8\\
+ 0&1&\frac{3n}{2}\\0&0&1}}.
+\]
+\note 右上角同时接收 $B$ 与 $B^2$ 的贡献。取 $n=2$ 时它是 $20-3=17$，可用第一行乘第三列验算。若两部分不可交换，普通二项式公式不适用。
+
+\lesson{016}{BV1rH4y1e7Lz}{分块对角阵的两种幂运算}
+\question 对正整数 $n$，求
+\[
+ A^n,\qquad A=\mat{1&1&0&0\\1&1&0&0\\0&0&1&0\\0&0&1&1}.
+\]
+\sol 写 $A=\diag(B,C)$，则 $A^n=\diag(B^n,C^n)$。
+
+\method{左上块} $B=\sm{1&1\\1&1}=\sm{1\\1}(1,1)$。由 $B^2=2B$ 得
+\[
+ B^n=2^{n-1}B.
+\]
+\method{右下块} $C=\sm{1&0\\1&1}=E+F$，其中 $F=\sm{0&0\\1&0}$ 满足 $F^2=O$。所以 $C^n=E+nF$。
+
+\ans 两块放回原位，有
+\[
+ A^n=\mat{2^{n-1}&2^{n-1}&0&0\\2^{n-1}&2^{n-1}&0&0\\
+          0&0&1&0\\0&0&n&1}.
+\]
+\note 先算 $B^2,B^3$ 以及 $C^2,C^3$ 可以猜出规律。秩一分解与幂零展开分别说明了两个规律为何对任意正整数都成立。
+
+\lesson{017}{BV1JZ421z7Pc}{分块对角阵的伴随矩阵}
+\question $A,B$ 为 $n$ 阶方阵，$C=\diag(A,B)$。下列哪个矩阵等于 $C^*$？
+\opts{\diag(|A|A^*,|B|B^*)}{\diag(|B|B^*,|A|A^*)}
+     {\diag(|A|B^*,|B|A^*)}{\diag(|B|A^*,|A|B^*)}
+\sol 按课堂的代入法，应当有 $CC^*=|C|E_{2n}=|A||B|E_{2n}$。将选项 D 左乘 $C$，
+\[
+ \begin{aligned}
+ C\mat{|B|A^*&O\\O&|A|B^*}
+ &=\mat{|B|AA^*&O\\O&|A|BB^*}\\
+ &=|A||B|E_{2n}.
+ \end{aligned}
+\]
+若 $C$ 可逆，左乘 $C^{-1}$ 即得结论。
+
+\method{奇异时的补证}取左上块中一个元素的代数余子式，删去的行列都在 $A$ 内，剩余行列式还要乘上完整的 $|B|$。右下块同理。跨块删行、删列后，某一组列的非零分量只能落在更少的行内，故其子式为零。再按定义转置，得
+\[
+ \boxed{C^*=\diag(|B|A^*,|A|B^*)}\qquad\text{选 D}.
+\]
+\note 对奇异矩阵，单凭 $CX=O$ 不能断定 $X=C^*$。用代数余子式直接说明可以覆盖这种情形。
+
+\lesson{018}{BV1Am411978c}{伴随矩阵的秩为何只有三种情形}
+\question 设 $A$ 为 $n$ 阶方阵。证明
+\[
+ r(A^*)=\begin{cases}
+ n,&r(A)=n,\\
+ 1,&r(A)=n-1,\\
+ 0,&r(A)<n-1.
+ \end{cases}
+\]
+\method{满秩}此时 $|A|\ne0$。对 $AA^*=|A|E$ 取行列式得
+\[
+ |A|\,|A^*|=|A|^n,\qquad |A^*|=|A|^{n-1}\ne0.
+\]
+因此 $A^*$ 可逆，$r(A^*)=n$。
+
+\method{恰少一秩}至少有一个 $n-1$ 阶子式非零，所以 $A^*\ne O$，$r(A^*)\ge1$。又 $|A|=0$，故 $AA^*=O$。由零乘积的秩不等式，
+\[
+ r(A^*)\le n-r(A)=1.
+\]
+两边合并得 $r(A^*)=1$。
+
+\method{至少少两秩}所有 $n-1$ 阶子式均为零，所以 $A^*=O$，$r(A^*)=0$。
+
+\note 中间情形要分别给出上下界。非零子式给下界，$A^*$ 各列都属于 $\ker A$ 给上界。不能在 $|A|=0$ 时把 $|A|$ 从等式两边约去。
+
+\lesson{019}{BV19U421o7SA}{正交向量构成的秩一扰动}
+\question 三维非零列向量 $\alpha,\beta$ 相互正交。设 $A=E+2\alpha\beta\T$，证明 $A$ 可逆。
+
+\method{证法一\quad 构造逆矩阵}正交给出 $\beta\T\alpha=0$。所以
+\[
+ \begin{aligned}
+ A^2&=E+4\alpha\beta\T+4\alpha(\beta\T\alpha)\beta\T\\
+    &=E+4\alpha\beta\T=2A-E.
+ \end{aligned}
+\]
+于是 $A(2E-A)=E$，即 $\boxed{A^{-1}=2E-A=E-2\alpha\beta\T}$。
+
+\method{证法二\quad 先找幂零部分}令 $B=\alpha\beta\T$，则 $B^2=O$。由 $B=(A-E)/2$ 可知 $(A-E)^2=O$。展开即得同一逆矩阵公式，也可以直接用 $(E+2B)(E-2B)=E$。
+
+\method{证法三\quad 看特征值}由 $B^2=O$ 知 $B$ 的特征值全为 $0$。因此 $A$ 的三个特征值均为 $1$，行列式为 $1$，故可逆。
+
+\note 外积的迹为内积。课堂用 $(1,2,3)\T(-1,1,2)$ 说明这一点，它的对角元为 $-1,2,6$，迹为 $7$。这个示例只用来解释迹的计算。本题的正交条件使迹为零，秩为一的矩阵也可能没有非零特征值。
+
+\lesson{020}{BV1q7421K7bN}{分块下三角矩阵的逆}
+\question $A,B$ 分别为 $m,n$ 阶可逆矩阵，$C$ 为 $n\times m$ 矩阵。证明 $H=\sm{A&O\\C&B}$ 可逆，并求 $H^{-1}$。
+
+\sol 按前 $m$ 行作拉普拉斯展开，右上角为零，只有前 $m$ 列对应的子式可能非零。所选行号和与列号和相同，故
+\[
+ |H|=|A|\,|B|\ne0.
+\]
+令 $H^{-1}=\sm{X&Y\\ Z&W}$，按相同尺寸分块。由 $HH^{-1}=E$ 得
+\[
+ \mat{AX&AY\\CX+BZ&CY+BW}=\mat{E_m&O\\O&E_n}.
+\]
+先解上方两式，得 $X=A^{-1}$，$Y=O$。再由下方两式得
+$BZ=-CA^{-1}$，$BW=E_n$。因此
+\[
+ \boxed{H^{-1}=\mat{A^{-1}&O\\-B^{-1}CA^{-1}&B^{-1}}}.
+\]
+\note 左下块的乘法次序可用尺寸核验。课堂同时回顾了
+\[
+ \diag(A,B)^{-1}=\diag(A^{-1},B^{-1}),\qquad
+ \mat{O&A\\B&O}^{-1}=\mat{O&B^{-1}\\A^{-1}&O}.
+\]
+反对角分块求逆时，两个逆矩阵要互换位置。
+
+\lesson{021}{BV1zv42117bi}{用自逆矩阵求乘积的逆}
+\question 已知 $A$ 可逆，$(A+B)^2=E$。求 $(E+BA^{-1})^{-1}$。
+
+\sol 从平方等于单位阵得到
+\[
+ (A+B)(A+B)=E,\qquad (A+B)^{-1}=A+B.
+\]
+目标式中 $A^{-1}$ 在 $B$ 的右侧。把 $E$ 写成 $AA^{-1}$，即可从右边提取同一因子。
+\[
+ E+BA^{-1}=AA^{-1}+BA^{-1}=(A+B)A^{-1}.
+\]
+两因子都可逆，按相反次序求逆，得
+\[
+ \begin{aligned}
+ (E+BA^{-1})^{-1}
+ &=(A^{-1})^{-1}(A+B)^{-1}\\
+ &=A(A+B)=\boxed{A^2+AB}.
+ \end{aligned}
+\]
+\method{验算}用原式左乘所得矩阵，
+\[
+ (E+BA^{-1})A(A+B)=(A+B)^2=E.
+\]
+\note 逆矩阵的次序与原乘积相反。这里没有 $AB=BA$ 的条件，也不需要 $B$ 单独可逆。
+
+\lesson{022}{BV1Qx4y1k7ju}{行变换后的矩阵右乘原伴随矩阵}
+\question $A=(a_{ij})_{3\times3}$，$|A|=5$。设
+\[
+ A_1=\mat{a_{11}&a_{12}&a_{13}\\
+ 3a_{21}&3a_{22}&3a_{23}\\
+ a_{11}+a_{31}&a_{12}+a_{32}&a_{13}+a_{33}}.
+\]
+求 $A_1A^*$。
+
+\sol 先把 $A$ 的第二行乘 $3$，再将第一行加到第三行。两次行变换分别对应左乘
+\[
+ P_1=\mat{1&0&0\\0&3&0\\0&0&1},\qquad
+ P_2=\mat{1&0&0\\0&1&0\\1&0&1}.
+\]
+于是 $A_1=P_2P_1A$。利用 $AA^*=5E$，有
+\[
+ A_1A^*=P_2P_1AA^*=5P_2P_1
+  =\boxed{\mat{5&0&0\\0&15&0\\5&0&5}}.
+\]
+\method{另一种算法}直接在 $AA^*=5E$ 左边的第一个因子上实施行变换，等效于对整个乘积作相同行变换。对 $5E$ 改第二、三行即可。
+
+\note 算 $P_2P_1$ 时可把右乘 $P_1$ 看成将 $P_2$ 的第二列乘 $3$。本题两步互不干扰，一般有顺序依赖的行变换要把后做的因子写在左侧。
+
+\lesson{023}{BV1kx421Z728}{列变换如何同时作用于二次乘积}
+\question 已知三阶方阵 $A,P$ 满足
+\[
+ P\T AP=S=\mat{1&2&3\\4&5&6\\7&8&9},\quad
+ P=(\alpha_1,\alpha_2,\alpha_3).
+\]
+设 $Q=(\alpha_1,\alpha_2-\alpha_1,2\alpha_3)$，求 $Q\T AQ$。
+
+\method{解法一\quad 分两步作列变换}将第三列乘 $2$，再从第二列减第一列，得 $Q=PM_1M_2$，其中
+\[
+ M_1=\diag(1,1,2),\qquad M_2=\mat{1&-1&0\\0&1&0\\0&0&1}.
+\]
+所以 $Q\T AQ=M_2\T M_1\T S M_1 M_2$。对 $S$ 先作这两步列变换，再作对应的行变换，
+\[
+ S\longrightarrow\mat{1&1&6\\4&1&12\\7&1&18}
+ \longrightarrow\boxed{\mat{1&1&6\\3&0&6\\14&2&36}}.
+\]
+\method{解法二\quad 一次写出系数矩阵}把 $Q$ 的三列分别用 $P$ 的三列表示，系数按列排成
+\[
+ M=\mat{1&-1&0\\0&1&0\\0&0&2}.
+\]
+直接得到 $Q=PM$，从而 $Q\T AQ=M\T(P\T AP)M=M\T SM$。
+
+\note 不需要求 $P^{-1}$。右乘 $M$ 会改变列，左乘 $M\T$ 对应改变行。原矩阵 $S$ 不对称，结果也无须对称。
+
+\lesson{024}{BV1Zr421W7tn}{确定等价参数并给出初等变换}
+\question 设
+\[
+ A=\mat{1&0&1\\-1&-1&1\\0&2&a},\qquad
+ B=\mat{1&0&1\\0&1&2\\0&0&0}.
+\]
+（1）$a$ 为何值时 $A$ 与 $B$ 等价？（2）此时如何用初等变换把 $A$ 化为 $B$？
+
+\method{第一问}同型矩阵等价的充要条件是秩相同。$r(B)=2$，$A$ 左上角的二阶子式为 $-1$，故 $r(A)\ge2$。只需令
+\[
+ |A|=\dett{1&0&1\\0&-1&2\\0&2&a}=-a-4=0.
+\]
+得到 $\boxed{a=-4}$。
+
+\method{第二问}把 $a=-4$ 代回，先作 $R_2\gets R_2+R_1$，再作 $R_3\gets R_3+2R_2$。
+\[
+ A\longrightarrow\mat{1&0&1\\0&-1&2\\0&2&-4}
+ \longrightarrow\mat{1&0&1\\0&-1&2\\0&0&0}.
+\]
+最后将第二列乘 $-1$ 即得 $B$。用初等矩阵表示为
+\[
+ \mat{1&0&0\\0&1&0\\0&2&1}
+ \mat{1&0&0\\1&1&0\\0&0&1} A\diag(1,-1,1)=B.
+\]
+\note 行列式为零只能推出秩小于三。非零二阶子式保证不会降到一阶或零阶。
+
+\lesson{025}{BV15F4m1E7PU}{从两侧提取公因子解矩阵方程}
+\question 已知
+\[
+ A=\mat{2&0&0\\0&0&1\\0&1&1},\qquad
+ B=\mat{1&0&0\\0&0&1\\0&1&0}.
+\]
+求满足 $AXA+XA-AX-X=AB+B$ 的矩阵 $X$。
+
+\sol 先把前两项、后两项分别合并。
+\[
+ (A+E)XA-(A+E)X=(A+E)B.
+\]
+由于
+\[
+ |A+E|=\dett{3&0&0\\0&1&1\\0&1&2}=3\ne0,
+\]
+可以左乘 $(A+E)^{-1}$，得到 $X(A-E)=B$。另一方面，
+\[
+ A-E=\mat{1&0&0\\0&-1&1\\0&1&0},\qquad
+ (A-E)^{-1}=\mat{1&0&0\\0&0&1\\0&1&1}.
+\]
+右乘逆矩阵，得到
+\[
+ \boxed{X=B(A-E)^{-1}=\mat{1&0&0\\0&1&1\\0&0&1}}.
+\]
+\note 消去左侧因子前先验证可逆性。检验结果只需看 $X(A-E)$ 是否等于 $B$，不必重新展开原来的四项。
+
+\lesson{026}{BV1fx421Z7v3}{平方为单位阵时的秩等式}
+\question 设 $A$ 为 $n$ 阶方阵，$A^2=E$。证明
+\[
+ r(A+E)+r(A-E)=n.
+\]
+\method{先证上界}由平方差公式有 $(A+E)(A-E)=O$。由零乘积的秩不等式，
+\[
+ r(A+E)+r(A-E)\le n.
+\]
+\method{再证下界}目标是让两个矩阵的和变为满秩矩阵。因乘非零常数不改变秩，先将 $A-E$ 换成 $E-A$。
+\[
+ \begin{aligned}
+ r(A+E)+r(A-E)
+ &=r(A+E)+r(E-A)\\
+ &\ge r\bigl((A+E)+(E-A)\bigr)\\
+ &=r(2E)=n.
+ \end{aligned}
+\]
+上下界一致，等式成立。
+
+\note 用到三个事实。若 $XY=O$，则 $r(X)+r(Y)$ 不超过公共的内维数。若 $X,Y$ 同型，则 $r(X+Y)\le r(X)+r(Y)$。若 $k\ne0$，则 $r(kX)=r(X)$。本题变号正是为了让含 $A$ 的两项抵消。
+
+\groupname{向量组、秩与正交性}
+\lesson{027}{BV1Yj421Q7Cx}{两个三维向量组何时等价}
+\question 将两组向量分别按列排成 $U=(\alpha_1,\alpha_2,\alpha_3)$ 和 $V=(\beta_1,\beta_2,\beta_3)$，其中
+\[
+ U=\mat{1&1&1\\0&1&-1\\2&3&a+2},
+ \qquad
+ V=\mat{1&2&2\\2&1&1\\a+3&a+6&a+4}.
+\]
+讨论参数 $a$ 取何值时两组向量等价，何时不等价。
+
+\method{解法一\quad 先找一组基}在 $V$ 中将第三列减第二列，得到 $(0,0,-2)\T$，故
+\[
+ |V|=-2\dett{1&2\\2&1}=6.
+\]
+也可把末行拆成 $(a,a,a)+(3,6,4)$，前一项对应的行列式为零，因为前两行之和为 $(3,3,3)$。
+
+第二组总是 $\R^3$ 的一组基。第一组只需同样张成 $\R^3$。将 $U$ 后两列分别减第一列，
+\[
+ |U|=\dett{1&-1\\1&a}=a+1.
+\]
+所以 $\boxed{a\ne-1}$ 时等价。$a=-1$ 时第一组秩为 $2$，不等价。
+
+\method{解法二\quad 合并检验}对增广矩阵 $(U\mid V)$ 作行变换，检查 $r(U)=r(V)=r(U\mid V)$。本题 $V$ 已满秩，合并后的秩必为 $3$，仍只须检查 $U$。
+
+\note 向量组等价指可以相互线性表示。一般仅有 $r(U)=r(V)$ 不够，还要保证合并后秩不增加。
+
+\lesson{028}{BV1Ey42187ny}{首尾相接的差向量与去掉末项的差向量}
+\question 已知 $\alpha_1,\ldots,\alpha_n$ 线性无关，$n\ge2$。证明
+
+（1）$\alpha_1-\alpha_2,\alpha_2-\alpha_3,\ldots,\alpha_n-\alpha_1$ 线性相关。
+
+（2）$\alpha_1-\alpha_2,\ldots,\alpha_{n-1}-\alpha_n$ 线性无关。
+
+\method{第一问}把这 $n$ 个向量全部相加，每个 $\alpha_i$ 正负各出现一次，和为零。全部取系数 $1$ 已给出非平凡线性关系。
+
+按课堂的矩阵法，令 $U=(\alpha_1,\ldots,\alpha_n)$，差向量组成 $UM$，其中
+\[
+ M=(e_1-e_2,\ e_2-e_3,\ \ldots,\ e_n-e_1).
+\]
+因为 $M\one=0$，所以 $UM\one=0$，这与求和相同。
+
+\method{第二问}删去 $M$ 的最后一列，记为 $N$。取它的前 $n-1$ 行，得到主对角线全为 $1$、下副对角线全为 $-1$ 的下三角阵。故
+\[
+ r(N)=n-1,\qquad r(UN)=r(N)=n-1.
+\]
+第二个等号用到 $U$ 列满秩，左乘 $U$ 不会产生新的线性关系。
+
+\note 第一组有 $n$ 项，第二组只有 $n-1$ 项。原向量的维数若大于 $n$，$U$ 不一定是方阵，列满秩已经足够。
+
+\lesson{029}{BV1DH4y1E7Eh}{公共正交向量与一维解空间}
+\question $n$ 维列向量 $\alpha_1,\ldots,\alpha_{n-1}$ 线性无关，且各自都与非零向量 $\beta_1,\beta_2$ 正交。证明
+
+（1）$\beta_1,\beta_2$ 线性相关。
+
+（2）$\alpha_1,\ldots,\alpha_{n-1},\beta_1$ 线性无关。
+
+\method{第二问\quad 先利用正交性}设
+\[
+ k_1\alpha_1+\cdots+k_{n-1}\alpha_{n-1}+k_n\beta_1=0.
+\]
+用 $\beta_1\T$ 左乘，前 $n-1$ 项消去，剩下 $k_n\|\beta_1\|^2=0$。因 $\beta_1\ne0$，故 $k_n=0$。原来的 $n-1$ 个向量无关，其余系数也全为零。
+
+\method{第一问\quad 把正交写成方程}将原向量转置后逐行排列，
+\[
+ A=\mat{\alpha_1\T\\\vdots\\\alpha_{n-1}\T},\qquad
+ A\beta_1=A\beta_2=0.
+\]
+$r(A)=n-1$，所以 $Ax=0$ 的解空间维数是 $n-(n-1)=1$。两个非零解一定成比例，故线性相关。
+
+\note 在三维空间，两条不共线的向量张成一个过原点的平面。所有同时垂直于它们的向量都在同一条法线上。上面的解空间计算把这个直观图景推广到了 $n$ 维。
+
+\lesson{030}{BV1zJ4m1s72u}{用可逆列变换求新向量组的秩}
+\question 已知
+\[
+ \begin{aligned}
+ r(\alpha_1,\alpha_2,\alpha_3)&=3,\\
+ r(\alpha_1,\alpha_2,\alpha_3,\alpha_4)&=3,\\
+ r(\alpha_1,\alpha_2,\alpha_3,\alpha_5)&=4.
+ \end{aligned}
+\]
+求 $r(\alpha_1,\alpha_2,\alpha_3,\alpha_4+\alpha_5)$。
+
+\sol 前三个向量线性无关，加入 $\alpha_4$ 后秩不变。因此存在 $k_1,k_2,k_3$ 使得
+\[
+ \alpha_4=k_1\alpha_1+k_2\alpha_2+k_3\alpha_3.
+\]
+记 $U=(\alpha_1,\alpha_2,\alpha_3,\alpha_5)$。目标向量组可写成
+\[
+ (\alpha_1,\alpha_2,\alpha_3,\alpha_4+\alpha_5)
+ =U\mat{1&0&0&k_1\\0&1&0&k_2\\0&0&1&k_3\\0&0&0&1}.
+\]
+右边的系数矩阵为可逆上三角阵，故所求秩仍为 $\boxed{4}$。
+
+\note 也可从第四列中减去前三列的相应线性组合，直接还原 $\alpha_5$。已有向量张成的空间内的分量不会改变一个新向量能否使秩增加。
+
+\lesson{031}{BV1uF4m1j7hq}{求三个四维向量的公共正交向量}
+\question 求所有与以下三个向量都正交的向量。
+\[
+ (1,1,-1,1)\T,\quad(1,-1,-1,1)\T,\quad(2,1,1,3)\T.
+\]
+\sol 令 $x=(x_1,x_2,x_3,x_4)\T$。各内积等于零，将已知向量转置后放在系数矩阵的各行。
+\[
+ \begin{aligned}
+ \mat{1&1&-1&1\\1&-1&-1&1\\2&1&1&3}
+ &\longrightarrow\mat{1&0&-4&0\\0&1&0&0\\0&0&3&1}\\
+ &\longrightarrow\mat{1&0&0&4/3\\0&1&0&0\\0&0&1&1/3}.
+ \end{aligned}
+\]
+于是 $x_2=0$，$x_3=-x_4/3$，$x_1=4x_3=-4x_4/3$。取 $x_4=3t$ 可消去分母，
+\[
+ \boxed{x=t(-4,0,-1,3)\T,\quad t\in\R}.
+\]
+若要求非零向量，取 $t\ne0$。
+
+\note 从阶梯形直接回代时，第三行是 $3x_3+x_4=0$，移项要变号。代回第三个内积得 $-8-1+9=0$。实对称矩阵不同特征值的特征向量正交，已知部分特征向量时也可这样求剩余方向。
+
+\lesson{032}{BV1kr421s7Eh}{证明沿一个方向反射的矩阵正交}
+\question 设 $\alpha$ 是非零实列向量。证明
+\[
+ A=E-\frac{2}{\alpha\T\alpha}\alpha\alpha\T
+\]
+是正交矩阵。
+
+\sol 记 $s=\alpha\T\alpha=\|\alpha\|^2>0$，$B=\alpha\alpha\T$。先处理转置，
+\[
+ B\T=(\alpha\alpha\T)\T=\alpha\alpha\T=B,
+ \qquad A\T=A.
+\]
+再用结合律将内积移到中间，
+\[
+ B^2=\alpha(\alpha\T\alpha)\alpha\T=sB.
+\]
+因此
+\[
+ \begin{aligned}
+ A\T A=A^2
+ &=\left(E-\frac2sB\right)^2\\
+ &=E-\frac4sB+\frac4{s^2}B^2=E.
+ \end{aligned}
+\]
+故 $A$ 正交。
+
+\note $\alpha\T\alpha$ 是数，$\alpha\alpha\T$ 是矩阵。若 $x\perp\alpha$，则 $Ax=x$，而 $A\alpha=-\alpha$。由此也能看出它保持长度，只把法向分量反向。
+
+\groupname{齐次与非齐次线性方程组}
+\lesson{033}{BV1mt42147GA}{从齐次方程有非零解反求参数}
+\question 设
+\[
+ A=\mat{1&3&2\\-1&2&3\\2&1&a\\-2&-1&1}.
+\]
+已知 $Ax=0$ 有非零解，求参数 $a$ 及方程组的一个基础解系。
+
+\sol 未知量有三个，故 $r(A)<3$。前两行前两列的子式为 $5$，所以 $r(A)=2$。取前三行构成的三阶子式，必有
+\[
+ \dett{1&3&2\\-1&2&3\\2&1&a}=5(a+1)=0.
+\]
+得到 $a=-1$。代入完整矩阵再作行化简，
+\[
+ A\longrightarrow
+ \mat{1&0&-1\\0&1&1\\0&0&0\\0&0&0}.
+\]
+故 $x_1=x_3,\ x_2=-x_3$。令 $x_3=1$，所求基础解系只含一个向量
+\[
+ \boxed{(1,-1,1)\T}.
+\]
+\note $A$ 为 $4\times3$ 矩阵，不能写 $|A|$。只要求一个三阶子式为零得到的是必要条件，代入全部四行验证才能排除遗漏的约束。
+
+\lesson{034}{BV1Dw4m1Z7mP}{两个自由变量与齐次方程的通解}
+\question 求下列齐次线性方程组的通解。
+\[
+ \begin{cases}
+ x_1+3x_2-x_3-2x_4=0,\\
+ 2x_1+9x_2+4x_3+5x_4=0,\\
+ x_1+4x_2+x_3+x_4=0.
+ \end{cases}
+\]
+\sol 分别从第二、三行减去第一行的 $2$ 倍和 $1$ 倍，剩下的两行成比例。消去第二列上方的元素后，
+\[
+ A\longrightarrow\mat{1&0&-7&-11\\0&1&2&3\\0&0&0&0}.
+\]
+所以 $x_1=7x_3+11x_4$，$x_2=-2x_3-3x_4$。
+
+\method{方法一\quad 依次赋值}让 $(x_3,x_4)$ 分别取 $(1,0),(0,1)$，得到两个线性无关的解向量。通解为
+\[
+ \boxed{x=k_1\mat{7\\-2\\1\\0}+k_2\mat{11\\-3\\0\\1}},\qquad
+ k_1,k_2\in\R.
+\]
+\method{方法二\quad 按参数拆列}写出
+$x=(7x_3+11x_4,-2x_3-3x_4,x_3,x_4)\T$，分别收集 $x_3,x_4$ 的系数，立即得到同样的两个向量。
+
+\note 用 $4-r(A)=2$ 核对参数个数。自由变量所在的两行构成二阶单位阵，因此这两个解确实线性无关。
+
+\lesson{035}{BV1yw4m1f7Jv}{从原基础解系构造新基础解系}
+\question $\xi_1,\xi_2,\xi_3$ 是 $Ax=0$ 的一个基础解系。以下哪一组也是基础解系？
+\opt{A}{$\xi_1-\xi_2,\ \xi_2-\xi_3,\ \xi_3-\xi_1$}
+\opt{B}{$\xi_1+\xi_2,\ \xi_2-\xi_3,\ \xi_3+\xi_1$}
+\opt{C}{$\xi_1+\xi_2-\xi_3,\ \xi_1+2\xi_2+\xi_3,\ 2\xi_1+3\xi_2$}
+\opt{D}{$\xi_1+\xi_2,\ \xi_2+\xi_3,\ \xi_3+\xi_1$}
+
+\sol 各组向量均为原解的线性组合，仍在解空间中。设一组中的三个向量依次为 $u,v,w$。只需判断它们是否线性无关。
+
+A 有 $u+v+w=0$，B 有 $u-v-w=0$，C 有 $u+v-w=0$，所以这三组都线性相关。
+
+D 的三个向量按列写成
+\[
+ (u,v,w)=(\xi_1,\xi_2,\xi_3)
+ \mat{1&0&1\\1&1&0\\0&1&1}.
+\]
+系数矩阵的行列式为 $1+1=2\ne0$，故新向量组仍有秩 $3$，选 $\boxed{\mathrm D}$。
+
+\note 齐次方程的解对线性组合封闭。原基础解系有三列，换成另外三个解后，要验证系数矩阵满秩，单看三个向量各自非零不够。
+
+\lesson{036}{BV1Du4m1c7vK}{循环相邻和组成的齐次方程}
+\question 已知 $\alpha_1,\ldots,\alpha_n$ 是 $n$ 维列向量，$\sum_{i=1}^n x_i\alpha_i=0$ 只有零解。令 $\alpha_{n+1}=\alpha_1$，问
+\[
+ \sum_{i=1}^n x_i(\alpha_i+\alpha_{i+1})=0
+\]
+是否有非零解，并求通解。
+
+\sol 令 $U=(\alpha_1,\ldots,\alpha_n)$，则 $U$ 可逆。新方程的系数矩阵为 $UC$，其中 $C$ 的第 $i$ 列是 $e_i+e_{i+1}$，约定 $e_{n+1}=e_1$。对 $n\ge2$，沿第一行展开得
+\[
+ |C|=1+(-1)^{n+1}.
+\]
+若 $n$ 是奇数，$|C|=2$，只有零解。若 $n$ 是偶数，$|C|=0$，但左上角 $n-1$ 阶子式为 $1$，故 $r(C)=n-1$，解空间为一维。
+
+\method{构造解}收集每个 $\alpha_i$ 前面的系数，得到
+\[
+ x_1+x_n=0,\qquad x_{i-1}+x_i=0\quad(2\le i\le n).
+\]
+偶数项与前一项相反，首尾也能相消。故
+\[
+ \boxed{x=\begin{cases}
+ 0,&n\text{ 为奇数},\\
+ t(1,-1,1,-1,\ldots,1,-1)\T,\ t\in\R,&n\text{ 为偶数}.
+ \end{cases}}
+\]
+\note 由秩先确定需要几个独立解，再按交替符号构造即可。$n=1$ 时原式变为 $2x_1\alpha_1=0$，仍只有零解。
+
+\lesson{037}{BV1Cz421R7JG}{由矩阵的秩判断解的存在性}
+\question 设 $A$ 为 $m\times n$ 矩阵，$r(A)=r$，考虑非齐次方程 $Ax=b$。以下哪一条一定正确？
+\opt{A}{$r=m$ 时，$Ax=b$ 必有解。}
+\opt{B}{$r=m$ 时，$Ax=0$ 必有非零解。}
+\opt{C}{$r=n$ 时，$Ax=b$ 必有唯一解。}
+\opt{D}{$r<n$ 时，$Ax=b$ 必有无穷多解。}
+
+\sol 记增广矩阵为 $\bar A=(A\mid b)$。若 $r=m$，有
+\[
+ m=r(A)\le r(\bar A)\le m.
+\]
+故两秩相同，选 $\boxed{\mathrm A}$。
+
+\method{逐项反例}B 中取 $A=E_3$，行满秩，但齐次方程只有零解。
+
+C 中取 $x_1=3,\ x_2=5,\ x_2=7$。系数矩阵和增广矩阵分别为
+\[
+ \mat{1&0\\0&1\\0&1},\qquad
+ \mat{1&0&3\\0&1&5\\0&1&7}.
+\]
+系数矩阵列满秩，增广后秩从 $2$ 变为 $3$，没有解。
+
+D 中取 $x_1+x_2=2,\ x_1+x_2=3$，有 $r=1<2$，仍然无解。
+
+\note 先看增广后秩是否增加。若不增加，再用 $n-r$ 判断自由变量个数。行满秩保证任意右端可解，列满秩保证有解时解唯一。
+
+\lesson{038}{BV1Am411f794}{由三个特解的组合求通解}
+\question $A$ 为四阶矩阵，$r(A)=2$。$\eta_1,\eta_2,\eta_3$ 是 $Ax=b$ 的三个线性无关的解，且
+\[
+ \begin{aligned}
+ \beta_1&=\eta_1+\eta_2=(-1,2,5,1)\T,\\
+ \beta_2&=\eta_2-2\eta_3=(2,1,3,-3)\T,\\
+ \beta_3&=5\eta_3+3\eta_1=(1,-2,1,-1)\T.
+ \end{aligned}
+\]
+求 $Ax=b$ 的通解。
+
+\sol 已知 $A\eta_i=b$，所以 $A\beta_1=2b$，$A\beta_2=-b$，$A\beta_3=8b$。从而
+\[
+ p=\tfrac12\beta_1,\qquad q=-\beta_2,\qquad r=\tfrac18\beta_3
+\]
+都是特解。取特解之差并消去分母，构造两个齐次解，
+\[
+ \begin{aligned}
+ u&=2(p-q)=\beta_1+2\beta_2=(3,4,11,-5)\T,\\
+ v&=8(r-q)=\beta_3+8\beta_2=(17,6,25,-25)\T.
+ \end{aligned}
+\]
+二者不成比例，且 $4-r(A)=2$，所以它们构成基础解系。通解为
+\[
+ \boxed{x=\tfrac12(-1,2,5,1)\T+s u+t v,\qquad s,t\in\R}.
+\]
+\note 若特解的线性组合中系数和为 $1$，它仍为特解。若系数和为 $0$，它就属于齐次解空间。构造两个齐次解后还要检查无关性。
+
+\lesson{039}{BV1gJ4m1e7SC}{同一组特解的回代核验}
+\question 本条视频标题提到公共解，实际音轨和板书与\see{038}相同。仍是四阶矩阵 $r(A)=2$，由三个线性无关特解的组合求 $Ax=b$ 的通解。原课按系数和构造特解，本页补充直接回代的核验方法。
+
+\method{还原已知条件}将三个向量按行排成矩阵 $Y$，
+\[
+ \mat{1&1&0\\0&1&-2\\3&0&5}
+ \underbrace{\mat{\eta_1\T\\\eta_2\T\\\eta_3\T}}_{Y}
+ =\mat{-1&2&5&1\\2&1&3&-3\\1&-2&1&-1}.
+\]
+左侧系数矩阵的行列式为 $-1$。消元得到
+\[
+ Y=\mat{17&-9&-8&-22\\-18&11&13&23\\-10&5&5&13}.
+\]
+\method{另取特解和基础解系}以 $\eta_3$ 为特解，令
+\[
+ \begin{aligned}
+ u'&=\eta_1-\eta_3=(27,-14,-13,-35)\T,\\
+ v'&=\eta_2-\eta_3=(-8,6,8,10)\T.
+ \end{aligned}
+\]
+两向量都映为零，且由 $\eta_1,\eta_2,\eta_3$ 线性无关可知 $u',v'$ 线性无关。故通解也可写为
+\[
+ \boxed{x=\eta_3+c_1u'+c_2v',\quad c_1,c_2\in\R}.
+\]
+\note 特解和基础解系的选取都不唯一。两页通解描写同一个二维仿射平面。求两组方程公共解的例题见\see{110}。
+
+\lesson{040}{BV12w4m1o7sb}{增加一个方程后仍同解的条件}
+\question 给方程组
+\[
+ \begin{cases}
+ x_1+3x_3+5x_4=0,\\
+ x_1-x_2-2x_3+2x_4=0,\\
+ 2x_1-x_2+x_3+3x_4=0
+ \end{cases}
+\]
+添加方程 $ax_1+bx_2+cx_3+dx_4=0$。新旧方程组同解时，$a,b,c,d$ 要满足什么条件？
+
+\sol 新增的方程不能再限制原解集。因此新增行应在原系数矩阵的行空间内，即存在 $k_1,k_2,k_3$ 使
+\[
+ \begin{aligned}
+ (a,b,c,d)={}&k_1(1,0,3,5)+k_2(1,-1,-2,2)\\
+ &+k_3(2,-1,1,3).
+ \end{aligned}
+\]
+\method{化为一个条件}对原方程组作行化简得到
+\[
+ \mat{1&0&3&0\\0&1&5&0\\0&0&0&1}.
+\]
+原通解为 $x=t(-3,-5,1,0)\T$。代入新方程，对所有 $t$ 成立的充要条件是
+\[
+ \boxed{c=3a+5b,\qquad d\text{ 任意}}.
+\]
+\note 例如给 $x_1+x_2+x_3=0,\ x_1-x_2=0$ 添加 $2x_1+x_3=0$，第三式是前两式的和，故解集不变。
+
+\lesson{041}{BV122421M7gw}{两个右端向量共用一次行化简}
+\question 解矩阵方程
+\[
+ \mat{1&3&2\\2&6&5\\-1&-3&1}X
+ =\mat{4&-1\\7&3\\-7&16}.
+\]
+\sol 未知矩阵为 $3\times2$。把 $X$ 的两列分别记为 $x,y$，就得到两个系数矩阵相同的非齐次方程组。把两个右端一起写入增广矩阵。
+\[
+ \left(\begin{array}{ccc|rr}
+ 1&3&2&4&-1\\2&6&5&7&3\\-1&-3&1&-7&16
+ \end{array}\right)
+ \longrightarrow
+ \left(\begin{array}{ccc|rr}
+ 1&3&0&6&-11\\0&0&1&-1&5\\0&0&0&0&0
+ \end{array}\right).
+\]
+第一列满足 $x_1+3x_2=6,\ x_3=-1$。第二列满足 $y_1+3y_2=-11,\ y_3=5$。分别取 $x_2=t$ 和 $y_2=u$，得
+\[
+ \boxed{X=\mat{6-3t&-11-3u\\t&u\\-1&5}},\qquad t,u\in\R.
+\]
+\note 两个右端共享的是行变换，每列的自由变量独立取值。若强制 $t=u$，会漏掉一部分矩阵解。
+
+\lesson{042}{BV1nu4m137Zn}{由通解反求两个齐次方程}
+\question 一个含四个未知量、两个方程的齐次线性方程组的通解为
+\[
+ x=k_1(1,0,2,3)\T+k_2(0,1,-1,1)\T.
+\]
+求一个满足要求的方程组。
+
+\method{解法一\quad 读出自由变量}前两个分量分别为 $x_1=k_1$ 和 $x_2=k_2$。后两个分量为 $x_3=2k_1-k_2$，$x_4=3k_1+k_2$。消去参数即得
+\[
+ \boxed{\begin{cases}
+ -2x_1+x_2+x_3=0,\\
+ -3x_1-x_2+x_4=0.
+ \end{cases}}
+\]
+\method{解法二\quad 反求系数矩阵的行}将两个基础解向量记为 $\xi_1,\xi_2$。由 $A(\xi_1,\xi_2)=O$ 得
+$(\xi_1,\xi_2)\T A\T=O$。因此 $A$ 的每一行转置后都是下列方程的解，
+\[
+ \begin{cases}
+ y_1+2y_3+3y_4=0,\\
+ y_2-y_3+y_4=0.
+ \end{cases}
+\]
+令 $(y_3,y_4)$ 依次取 $(1,0),(0,1)$，恰好得到上面的两行系数。
+
+\note 所求方程组不唯一。选出的两行必须线性无关，才能让解空间恰为给出的二维空间。
+
+\groupname{特征值、特征向量与相似对角化}
+\lesson{043}{BV17Z421a7Sc}{重特征值对应的特征向量}
+\question 求矩阵 $A$ 的特征值和全部特征向量。
+\[
+ A=\mat{-3&1&-1\\-7&5&-1\\-6&6&-2}.
+\]
+\sol 在 $|\lambda E-A|$ 中先把第二列加到第一列，再用第二行减第一行。
+\[
+ \begin{aligned}
+ |\lambda E-A|
+ &=\dett{\lambda+3&-1&1\\7&\lambda-5&1\\6&-6&\lambda+2}\\
+ &=\dett{\lambda+2&-1&1\\0&\lambda-4&0\\0&-6&\lambda+2}
+ =(\lambda-4)(\lambda+2)^2.
+ \end{aligned}
+\]
+\method{当 $\lambda=4$}解 $(4E-A)x=0$ 得 $x_1=0,\ x_2=x_3$。特征向量为 $t(0,1,1)\T$，$t\ne0$。
+
+\method{当 $\lambda=-2$}解 $(-2E-A)x=0$ 得 $x_1=x_2,\ x_3=0$。特征向量为 $s(1,1,0)\T$，$s\ne0$。
+
+\note $-2$ 虽然是二重根，对应的特征空间却只有一维。矩阵一共只能选出两个线性无关的特征向量，因而不能相似对角化。两个特征空间里都要排除零向量。
+
+\lesson{044}{BV1Wx421y7Ce}{从已知特征对推导矩阵多项式的特征对}
+\question 设 $A\alpha=\lambda\alpha$，$\alpha\ne0$。求 $cA,A^2,A^k,f(A)$ 以及可逆时 $A^{-1}$ 对应于 $\alpha$ 的特征值。这里 $f$ 为多项式。
+
+\sol 由数乘与结合律，
+\[
+ (cA)\alpha=c\lambda\alpha,\qquad
+ A^2\alpha=A(\lambda\alpha)=\lambda^2\alpha.
+\]
+归纳得 $A^k\alpha=\lambda^k\alpha$。若 $f(t)=\sum_{j=0}^m c_jt^j$，用 $A^0=E$，逐项相加便得
+\[
+ f(A)\alpha=f(\lambda)\alpha.
+\]
+若 $A$ 可逆，$\lambda\ne0$。在原等式两边左乘 $A^{-1}$ 得 $\alpha=\lambda A^{-1}\alpha$，即 $A^{-1}\alpha=\lambda^{-1}\alpha$。
+
+\method{课堂例子}下列矩阵仍以 $\alpha$ 为特征向量，对应值分别为
+\[
+ \begin{aligned}
+ 2A&\quad\longmapsto\quad2\lambda,\\
+ A^2+\tfrac12A-E&\quad\longmapsto\quad\lambda^2+\tfrac12\lambda-1,\\
+ A^{-1}+A^2+2A+E&\quad\longmapsto\quad
+ \lambda^{-1}+\lambda^2+2\lambda+1.
+ \end{aligned}
+\]
+\note 常数项 $c_0$ 代入矩阵时写成 $c_0E$。这些式子保证原向量仍可用，但不同特征值经过 $f$ 后可能相同，此时新的特征空间可能变大。
+
+\lesson{045}{BV1GW421w7Yw}{用二重根的特征空间维数确定参数}
+\question 矩阵
+\[
+ A=\mat{2&-1&5\\4&-3&a\\0&0&-2}
+\]
+相似于对角阵。求 $a$ 和可逆矩阵 $P$，使 $P^{-1}AP=\Lambda$ 为对角阵。
+
+\sol 由分块上三角结构，
+\[
+ |\lambda E-A|=(\lambda+2)
+ \dett{\lambda-2&1\\-4&\lambda+3}
+ =(\lambda-1)(\lambda+2)^2.
+\]
+二重根 $-2$ 必须有两个线性无关的特征向量，所以
+\[
+ r(A+2E)=r\mat{4&-1&5\\4&-1&a\\0&0&0}=1.
+\]
+两行相减得 $\boxed{a=5}$。求出以下对应向量，
+\[
+ \begin{array}{c|l}
+ \lambda=1&(1,1,0)\T\\
+ \lambda=-2&(1,4,0)\T,\ (0,5,1)\T
+ \end{array}
+\]
+故可取
+\[
+ P=\mat{1&1&0\\1&4&5\\0&0&1},\qquad
+ P^{-1}AP=\diag(1,-2,-2).
+\]
+\note 先用 $3-r(A+2E)=2$ 确定参数，再解特征方程。$P$ 的列与 $\Lambda$ 的对角元要按相同顺序列出。
+
+\lesson{046}{BV1GW421A7AU}{逆矩阵的特征向量中含有未知数}
+\question 设
+\[
+ A=\mat{2&1&1\\1&2&1\\1&1&2},\qquad
+ \alpha=(1,k,1)\T.
+\]
+已知 $\alpha$ 为 $A^{-1}$ 的特征向量，求 $k$ 及所对应的 $A^{-1}$ 的特征值。
+
+\sol 若 $A^{-1}\alpha=\lambda\alpha$，则 $A\alpha=\mu\alpha$，其中 $\mu=1/\lambda$。无需先求逆矩阵。
+\[
+ \mat{k+3\\2k+2\\k+3}=\mu\mat{1\\k\\1}.
+\]
+第一行给出 $\mu=k+3$，第二行给出 $2k+2=k(k+3)$。所以
+\[
+ k^2+k-2=(k-1)(k+2)=0.
+\]
+分别代回，并取特征值的倒数，
+\[
+ \begin{array}{c|c|c|c}
+ k&\alpha&\mu&\lambda\\ \hline
+ 1&(1,1,1)\T&4&1/4\\
+ -2&(1,-2,1)\T&1&1
+ \end{array}
+\]
+\note $A$ 与 $A^{-1}$ 共享特征向量。若先求出的是 $A$ 的特征值，务必按题意取倒数。由 $A=E+\one\one\T$ 也能直接核对这两个方向。
+
+\lesson{047}{BV172421N7Mk}{已知相似关系反求参数和变换矩阵}
+\question 已知
+\[
+ A=\mat{1&-1&1\\2&4&-2\\-3&-3&a},\qquad
+ B=\diag(2,2,b),\qquad A\sim B.
+\]
+求 $a,b$ 和可逆矩阵 $P$，使 $P^{-1}AP=B$。
+
+\sol 相似矩阵具有相同的迹和行列式。由 $\tr A=\tr B$ 得 $5+a=4+b$。在 $|A|$ 中将第二列加到第一列，得
+\[
+ 4b=|A|=\dett{0&-1&1\\6&4&-2\\-6&-3&a}=6a-6.
+\]
+解得 $\boxed{a=5,\ b=6}$。由 $B$ 直接读出 $A$ 的特征值为 $2,2,6$。
+
+解 $(A-2E)x=0$，可取 $(1,-1,0)\T,(1,0,1)\T$。解 $(A-6E)x=0$，可取 $(1,-2,3)\T$。按 $B$ 的对角元顺序排列，
+\[
+ P=\mat{1&1&1\\-1&0&-2\\0&1&3}.
+\]
+直接检验 $|P|=4\ne0$ 且 $AP=PB$，故满足要求。
+
+\note 迹和行列式相同通常只给出必要条件。本题最后写出三个线性无关的特征向量，才完成了对相似关系的验证。
+
+\lesson{048}{BV17J4m1a761}{参数不影响特征值却决定能否对角化}
+\question 设
+\[
+ A=\mat{3&2&-2\\-k&-1&k\\4&2&-3}.
+\]
+求可使 $A$ 相似对角化的 $k$，并求相应的 $P$ 和 $\Lambda=P^{-1}AP$。
+
+\sol 在 $|\lambda E-A|$ 中作 $C_1\gets C_1+C_3$，再作 $R_3\gets R_3-R_1$，得到
+\[
+ \dett{\lambda-1&-2&2\\0&\lambda+1&-k\\0&0&\lambda+1}
+ =(\lambda-1)(\lambda+1)^2.
+\]
+二重根 $-1$ 要有二维特征空间，故必须有
+\[
+ r(-E-A)=r\mat{-4&-2&2\\ k&0&-k\\-4&-2&2}=1.
+\]
+首两行首两列的子式为 $2k$，故 $k=0$。代入后秩确实为 $1$。此时 $-1$ 对应 $(-1,2,0)\T,(0,1,1)\T$，$1$ 对应 $(1,0,1)\T$，所以
+\[
+ \boxed{P=\mat{-1&0&1\\2&1&0\\0&1&1},\qquad
+ \Lambda=\diag(-1,-1,1)}.
+\]
+\note 先求特征多项式确认重数，再以重根对应的秩为条件。若 $k\ne0$，特征值列表不变，但 $-1$ 对应的线性无关特征向量只有一个。
+
+\lesson{049}{BV1S1421D7Bz}{由三个不同特征值和对应向量还原矩阵}
+\question 三阶矩阵 $A$ 的特征值为 $1,2,3$，依次对应特征向量
+\[
+ \alpha_1=(0,0,1)\T,\quad
+ \alpha_2=(0,1,1)\T,\quad
+ \alpha_3=(1,1,1)\T.
+\]
+求 $A$。
+
+\sol 不同特征值对应的特征向量线性无关，故可以用它们作一组基。令
+\[
+ P=(\alpha_1,\alpha_2,\alpha_3)=\mat{0&0&1\\0&1&1\\1&1&1},
+ \qquad \Lambda=\diag(1,2,3).
+\]
+由 $AP=P\Lambda$ 和
+\[
+ P^{-1}=\mat{0&-1&1\\-1&1&0\\1&0&0}
+\]
+得
+\[
+ A=P\Lambda P^{-1}
+ =\mat{0&0&3\\0&2&3\\1&2&3}\mat{0&-1&1\\-1&1&0\\1&0&0}
+ =\boxed{\mat{3&0&0\\1&2&0\\1&1&1}}.
+\]
+\note 也可直接求三列。$e_3=\alpha_1$，$e_2=\alpha_2-\alpha_1$，$e_1=\alpha_3-\alpha_2$。分别用 $A$ 左乘，恰好得到答案的第三、二、一列。
+
+\lesson{050}{BV1FJ4m1876e}{由一个单根方向反求实对称矩阵}
+\question 三阶实对称矩阵 $A$ 的特征值为 $-1,1,1$，其中 $-1$ 对应特征向量 $\alpha_1=(0,1,1)\T$。求 $A$。
+
+\method{解法一\quad 补全特征向量}实对称矩阵的不同特征空间相互正交。特征值 $1$ 对应的二维空间就是 $x_2+x_3=0$。取
+\[
+ \alpha_2=(1,0,0)\T,\qquad\alpha_3=(0,1,-1)\T.
+\]
+令 $P=(\alpha_1,\alpha_2,\alpha_3)$，则
+\[
+ A=P\diag(-1,1,1)P^{-1}
+ =\boxed{\mat{1&0&0\\0&0&-1\\0&-1&0}}.
+\]
+\method{解法二\quad 正交对角化}上面三列已两两正交，只需单位化。取
+\[
+ Q=\frac1{\sqrt2}\mat{0&\sqrt2&0\\1&0&1\\1&0&-1},
+ \quad A=Q\diag(-1,1,1)Q\T.
+\]
+由于只有第一列方向的特征值与 $1$ 不同，还可简写为
+\[
+ A=E-2\frac{\alpha_1\alpha_1\T}{\alpha_1\T\alpha_1}.
+\]
+\note 正交矩阵满足 $Q^{-1}=Q\T$，可以省去求逆。普通特征向量矩阵 $P$ 若没有单位化，不能直接把逆写成转置。
+
+\lesson{051}{BV1Hr421n7yU}{由相似的三角阵确定实对称矩阵}
+\question 已知 $A\sim B$，其中
+\[
+ A=\mat{1&b&0\\b&0&-1\\0&-1&a},\qquad
+ B=\mat{a+1&0&0\\0&1&2\\0&0&a-1}.
+\]
+（1）求 $a,b$。（2）求正交矩阵 $Q$ 使 $Q^{-1}AQ$ 为对角阵。
+
+\method{第一问}由迹相同得 $a+1=2a+1$，故 $a=0$。此时 $|A|=|B|=-1$ 对任意 $b$ 都成立。改用 $B$ 的特征值 $1$，
+\[
+ |E-A|=\dett{0&-b&0\\-b&1&1\\0&1&1}=-b^2=0.
+\]
+故 $\boxed{a=b=0}$。
+
+\method{第二问}由 $B$ 的对角元读得 $1,1,-1$。对应的特征向量可依次取
+\[
+ (1,0,0)\T,\quad(0,-1,1)\T,\quad(0,1,1)\T.
+\]
+三列已正交，单位化得
+\[
+ Q=\mat{1&0&0\\0&-1/\sqrt2&1/\sqrt2\\0&1/\sqrt2&1/\sqrt2},
+ \qquad Q\T AQ=\diag(1,1,-1).
+\]
+\note 迹、行列式可能给出重复信息。将已知特征值代入特征多项式往往能得到缺少的参数条件。
+
+\lesson{052}{BV1Zx421r7dH}{矩阵高次幂与它对向量的作用}
+\question 设
+\[
+ A=\mat{1&0&2\\0&3&0\\2&0&1},\qquad \beta=(-1,3,3)\T.
+\]
+（1）求 $P$ 使 $P^{-1}AP=\Lambda$ 为对角阵。（2）求 $A^n$ 和 $A^{100}\beta$。
+
+\method{第一问}对应 $3,3,-1$ 依次取
+$\alpha_1=(1,0,1)\T,\ \alpha_2=(0,1,0)\T,\ \alpha_3=(-1,0,1)\T$。于是
+\[
+ P=\mat{1&0&-1\\0&1&0\\1&0&1},\qquad \Lambda=\diag(3,3,-1).
+\]
+\method{第二问}令 $s=3^n,\ t=(-1)^n$。相邻的 $P^{-1}P$ 相消，
+\[
+ A^n=P\Lambda^nP^{-1}
+  =\frac12\mat{s+t&0&s-t\\0&2s&0\\s-t&0&s+t}.
+\]
+也可直接把 $\beta$ 分解为 $\alpha_1+3\alpha_2+2\alpha_3$。于是
+\[
+ \begin{aligned}
+ A^{100}\beta&=3^{100}\alpha_1+3^{101}\alpha_2+2\alpha_3\\
+ &=\boxed{(3^{100}-2,\ 3^{101},\ 3^{100}+2)\T}.
+ \end{aligned}
+\]
+\note 若只求 $A^n\beta$，先解 $Pc=\beta$，再让各个分量分别乘 $\lambda_i^n$，常可省去完整的矩阵乘法。
+
+\lesson{053}{BV1Vf421Z7Wt}{幂等矩阵的秩与平移后的行列式}
+\question 设 $A$ 是 $n$ 阶矩阵，$A^2=A$，$r(A)=r$，求 $|A-2E|$。
+
+\method{确定可能的特征值}若 $A\alpha=\lambda\alpha$ 且 $\alpha\ne0$，则 $\lambda^2=\lambda$，因而特征值只能是 $0$ 或 $1$。
+
+\method{确定各自的个数}由 $A(E-A)=O$ 和 $A+(E-A)=E$，分别得到
+\[
+ r(A)+r(E-A)\le n,\qquad r(A)+r(E-A)\ge n.
+\]
+所以 $r(E-A)=n-r$。两个特征空间的维数为
+\[
+ \begin{aligned}
+ \dim\ker A&=n-r,\\
+ \dim\ker(E-A)&=n-(n-r)=r.
+ \end{aligned}
+\]
+两者维数之和恰为 $n$，可选出 $n$ 个线性无关特征向量。于是 $A\sim\diag(E_r,O_{n-r})$。将每个特征值减 $2$ 后相乘，
+\[
+ \boxed{|A-2E|=(-1)^r(-2)^{n-r}=(-1)^n2^{n-r}}.
+\]
+\method{边界核对}若 $r=0$，则 $A=O$，结果为 $(-2)^n$。若 $r=n$，则左乘 $A^{-1}$ 得 $A=E$，结果为 $(-1)^n$。
+
+\note 从 $\lambda^2=\lambda$ 只能确定取值范围。要把 $r$ 解读为特征值 $1$ 的重数，还须证明相应特征空间的维数。
+
+\groupname{二次型、合同与正定性}
+\lesson{054}{BV1LJ4m177Ty}{正交标准形与平移后的惯性指数}
+\question 三元二次型
+\[
+ x\T Ax=3x_1^2+ax_2^2+3x_3^2+2x_1x_2+2x_2x_3
+\]
+的实对称矩阵 $A$ 有特征值 $1$。（1）求 $a$。（2）求正交变换 $x=Qy$ 化为标准形。（3）若 $x\T(A+kE)x$ 的规范形为 $y_1^2-y_2^2-y_3^2$，求 $k$ 的范围。
+
+\method{第一问} $A=\sm{3&1&0\\1&a&1\\0&1&3}$，由 $|A-E|=4a-8=0$ 得 $a=2$。
+
+\method{第二问}特征多项式为 $(\lambda-1)(\lambda-3)(\lambda-4)$。依次取特征向量 $(1,-2,1)\T$、$(-1,0,1)\T$ 和 $(1,1,1)\T$，单位化后按列排成
+\[
+ Q=\mat{1/\sqrt6&-1/\sqrt2&1/\sqrt3\\
+ -2/\sqrt6&0&1/\sqrt3\\1/\sqrt6&1/\sqrt2&1/\sqrt3}.
+\]
+故 $x\T Ax=y_1^2+3y_2^2+4y_3^2$。
+
+\method{第三问}特征值按从小到大排列为 $1+k,3+k,4+k$。要有一正两负，应有 $3+k<0<4+k$，所以 $\boxed{-4<k<-3}$。
+
+\note 规范形只记录正、负平方项个数。平移后的特征值不必恰好等于 $\pm1$。在两个端点上都有一个特征值为零。
+
+\lesson{055}{BV1Jx421k78g}{逐次配方并反解线性变换}
+\question 用配方法将
+\[
+ f=x_1^2+2x_2^2+5x_3^2+2x_1x_2+2x_1x_3+8x_2x_3
+\]
+化为标准形，并写出可逆线性变换。
+
+\sol 先把含 $x_1$ 的三项全部收集，补上再减去 $(x_2+x_3)^2$。剩余部分只含 $x_2,x_3$，继续配方。
+\[
+ \begin{aligned}
+ f&=(x_1+x_2+x_3)^2-(x_2+x_3)^2\\
+   &\qquad +2x_2^2+8x_2x_3+5x_3^2\\
+  &=(x_1+x_2+x_3)^2+x_2^2+6x_2x_3+4x_3^2\\
+  &=(x_1+x_2+x_3)^2+(x_2+3x_3)^2-5x_3^2.
+ \end{aligned}
+\]
+令 $y_1=x_1+x_2+x_3,\ y_2=x_2+3x_3,\ y_3=x_3$，则
+\[
+ \boxed{f=y_1^2+y_2^2-5y_3^2}.
+\]
+从最后一式向上回代，得
+\[
+ x=Cy,\qquad C=\mat{1&-1&2\\0&1&-3\\0&0&1}.
+\]
+\note 配方读出来的是 $y$ 关于 $x$ 的表达式。题目若要求 $x=Cy$，还须反解。这里 $|C|=1$，变换可逆。
+
+\lesson{056}{BV18J4m177ZN}{只有交叉项时先造出平方项}
+\question 用配方法将
+\[
+ f=x_1x_2+2x_1x_3+4x_2x_3
+\]
+化为标准形和规范形，并求相应的可逆变换。
+
+\sol 利用平方差，令 $x_1=y_1+y_2,\ x_2=y_1-y_2,\ x_3=y_3$。则
+\[
+ \begin{aligned}
+ f&=y_1^2-y_2^2+6y_1y_3-2y_2y_3\\
+  &=(y_1+3y_3)^2-(y_2+y_3)^2-8y_3^2.
+ \end{aligned}
+\]
+取 $z_1=y_1+3y_3,\ z_2=y_2+y_3,\ z_3=y_3$，得到标准形
+\[
+ \boxed{f=z_1^2-z_2^2-8z_3^2}.
+\]
+把 $y_1=z_1-3z_3,\ y_2=z_2-z_3$ 代回，合并两次变换，
+\[
+ x=Cz,\qquad C=\mat{1&1&-4\\1&-1&-2\\0&0&1}.
+\]
+再令 $u_1=z_1,\ u_2=z_2,\ u_3=\sqrt8\,z_3$，得到
+\[
+ f=u_1^2-u_2^2-u_3^2,\qquad
+ x=C\diag(1,1,1/\sqrt8)\,u.
+\]
+\note 引入 $y_1\pm y_2$ 的目的在于把 $x_1x_2$ 变成 $y_1^2-y_2^2$。第二个平方整体带负号，补进去的 $y_3^2$ 要在外面加回来。
+
+\lesson{057}{BV16C41187xL}{对角元循环换位的三种做法}
+\question 设 $A=\diag(a_1,a_2,a_3)$，$B=\diag(a_3,a_1,a_2)$，求可逆矩阵 $C$，使 $C\T AC=B$。
+
+\method{解法一\quad 比较二次型}要使
+\[
+ a_1x_1^2+a_2x_2^2+a_3x_3^2
+ =a_3y_1^2+a_1y_2^2+a_2y_3^2,
+\]
+取 $x_1=y_2,\ x_2=y_3,\ x_3=y_1$ 即可。按 $x=Cy$ 写出
+\[
+ \boxed{C=\mat{0&1&0\\0&0&1\\1&0&0}}.
+\]
+\method{解法二\quad 重排特征向量} $A$ 的标准特征向量为 $e_1,e_2,e_3$。按 $B$ 的对角元次序，取 $C=(e_3,e_1,e_2)$。由 $AC=CB$ 且 $C^{-1}=C\T$ 即得结论。
+
+\method{解法三\quad 成对换行换列}先同时交换第 $1,3$ 行和第 $1,3$ 列，得到 $\diag(a_3,a_2,a_1)$。再同时交换第 $2,3$ 行和第 $2,3$ 列，得到 $B$。若对应的交换矩阵为 $P_{13},P_{23}$，则
+\[
+ B=P_{23}\T P_{13}\T A P_{13}P_{23},
+ \qquad C=P_{13}P_{23}.
+\]
+\note 右乘决定列的次序，左乘转置决定行的次序。这个置换矩阵在对角元相同或含零时也适用。
+
+\lesson{058}{BV1GD42177bf}{三种方法证明数值二次型正定}
+\question 判断二次型
+\[
+ f=2x_1^2+2x_2^2+2x_3^2-2x_1x_2+2x_1x_3-2x_2x_3
+\]
+是否正定。
+
+\method{解法一\quad 顺序主子式}写出实对称矩阵
+\[
+ A=\mat{2&-1&1\\-1&2&-1\\1&-1&2}.
+\]
+顺序主子式依次为 $\Delta_1=2,\ \Delta_2=4-1=3,\ \Delta_3=4$，均大于零，故 $f$ 正定。
+
+\method{解法二\quad 特征值}计算得
+\[
+ |\lambda E-A|=(\lambda-1)^2(\lambda-4).
+\]
+三个特征值 $1,1,4$ 都为正。也可观察到 $A=E+vv\T$，其中 $v=(1,-1,1)\T$，因此 $v$ 方向上的特征值为 $4$，另两个为 $1$。
+
+\method{解法三\quad 配方}逐次消去交叉项，
+\[
+ f=2\left(x_1-\frac{x_2}2+\frac{x_3}2\right)^2
+  +\frac32\left(x_2-\frac{x_3}3\right)^2+\frac43x_3^2.
+\]
+三个括号内的线性式同时为零只可能在原点，故 $x\ne0$ 时 $f>0$。
+
+\note 迹和行列式都为正，仍可能有两个负特征值。例如取 $A=\diag(-1,-1,8)$，就有 $\tr A=6$ 和 $|A|=8$，但 $A$ 不正定。
+
+\lesson{059}{BV1um411k7KH}{由矩阵平方关系判断正定并求行列式}
+\question 设 $A$ 为 $n$ 阶实对称矩阵，$A^2=2A$，$r(A)=r$。证明 $A+E$ 正定，并求 $|E+A+A^2|$。
+
+\sol 取任一特征对 $A\alpha=\lambda\alpha$，$\alpha\ne0$。由 $A^2\alpha=2A\alpha$ 得
+\[
+ \lambda(\lambda-2)=0.
+\]
+所以 $A$ 的特征值只可能为 $0,2$。$A+E$ 仍是实对称矩阵，其特征值只可能为 $1,3$，均为正，故 $A+E$ 正定。
+
+\method{计算行列式}实对称矩阵可正交对角化，秩就是非零特征值的个数，按重数计。因此 $A$ 有 $r$ 个 $2$ 和 $n-r$ 个 $0$。又
+\[
+ E+A+A^2=E+3A,
+\]
+于是
+\[
+ \boxed{|E+A+A^2|=1^{n-r}(1+3\cdot2)^r=7^r}.
+\]
+\note $r=0$ 时 $A=O$，结果是 $1$。$r=n$ 时 $A=2E$，结果是 $7^n$。从矩阵多项式得到的特征值候选不一定全部出现。
+
+\lesson{060}{BV1KC411b7jn}{平方和形式何时正定}
+\question 讨论 $a$ 的取值，使下列二次型正定。
+\[
+ \begin{aligned}
+ f={}&(x_1+2x_2)^2+(ax_1-x_2+x_3)^2\\
+ &+(2x_1+ax_2-5x_3)^2.
+ \end{aligned}
+\]
+\method{解法一\quad 考察零点}平方和恒非负。要使 $x\ne0$ 时严格为正，只需三个括号同时为零的方程组只有零解。其系数矩阵为
+\[
+ C=\mat{1&2&0\\a&-1&1\\2&a&-5}.
+\]
+因此要求
+\[
+ |C|=5-a-2(-5a-2)=9(a+1)\ne0.
+\]
+故 $\boxed{a\ne-1}$。取 $a=-1$ 时，非零向量 $(-2,1,-1)\T$ 使三个括号全为零。
+
+\method{解法二\quad 写成矩阵乘积}三个线性式按列排成 $Cx$，则
+\[
+ f=(Cx)\T(Cx)=x\T C\T Cx.
+\]
+二次型矩阵为 $C\T C$，恒半正定。它正定当且仅当 $C$ 列满秩，这里等价于 $|C|\ne0$。
+
+\note 不必把三个平方全部展开。$|C\T C|=|C|^2>0$ 在这里足够，是因为平方和已经保证没有负特征值。
+
+\lesson{061}{BV1uD421j7Ls}{合同变换和列满秩变换保持正定}
+\question （1）$A$ 正定，$B$ 可逆。证明 $B\T AB$ 正定。
+
+（2）设 $A$ 是 $n$ 阶正定矩阵，$C$ 为 $n\times m$ 矩阵，且 $r(C)=m$。证明 $C\T AC$ 正定。
+
+\method{第一问}先验证对称性，
+\[
+ (B\T AB)\T=B\T A\T B=B\T AB.
+\]
+对任意 $x\ne0$，$B$ 可逆保证 $Bx\ne0$。因此
+\[
+ x\T(B\T AB)x=(Bx)\T A(Bx)>0.
+\]
+\method{第二问}同理有 $(C\T AC)\T=C\T AC$。关键在于 $C$ 虽然未必是方阵，但它的 $m$ 列线性无关。若 $C=(c_1,\ldots,c_m)$，则
+\[
+ Cx=0\ \Longleftrightarrow\ x_1c_1+\cdots+x_mc_m=0
+ \ \Longrightarrow\ x=0.
+\]
+故对任意非零 $m$ 维向量 $x$，均有 $Cx\ne0$，从而
+\[
+ x\T C\T ACx=(Cx)\T A(Cx)>0.
+\]
+\note 证明的关键是变换不会把非零向量送到零向量。若 $C$ 不列满秩，取 $0\ne x\in\ker C$，二次型的值就是零，严格正定性随之消失。
+
+\lesson{062}{BV1px4y1m7DM}{判断与给定矩阵合同但不相似的对角阵}
+\question 哪一个矩阵与
+\[
+ A=\mat{2&1&0\\1&2&0\\0&0&2}
+\]
+合同但不相似？
+\opts{\diag(1,2,3)}{\diag(1,2,-3)}
+     {\diag(1,3,5)}{\diag(1,8,-3)}
+\sol 左上角二阶块的特征值为 $2-1=1$ 和 $2+1=3$，第三个特征值为 $2$。因此 $A$ 有三个正特征值，正、负惯性指数分别为 $3,0$。
+
+B 和 D 各含一个负特征值，均不与 $A$ 合同。A 选项的特征值与 $A$ 完全相同，且二者均为实对称矩阵，所以还相似。
+
+C 的对角元均为正，故与 $A$ 合同。但其特征值为 $1,3,5$，与 $A$ 不同，故不相似。选 $\boxed{\mathrm C}$。
+
+\note 对同阶实对称矩阵，判合同可比较正、负惯性指数，判相似可比较完整的特征值及重数。对一般方阵，特征值相同未必相似。
+
+\lesson{063}{BV1yC411t71j}{不求三次方程的根也能选标准形}
+\question 二次型 $f=2x_1^2+x_2^2-4x_3^2-4x_1x_2-2x_2x_3$ 可化为下列哪种标准形？
+\opts{3y_1^2-y_2^2-2y_3^2}{-3y_1^2-y_2^2-2y_3^2}
+     {-2y_1^2+y_2^2}{2y_1^2+y_2^2+3y_3^2}
+\method{解法一\quad 配方}直接得到
+\[
+ f=2(x_1-x_2)^2-(x_2+x_3)^2-3x_3^2.
+\]
+取 $y_1=\sqrt{2/3}(x_1-x_2),\ y_2=x_2+x_3,\ y_3=\sqrt{3/2}\,x_3$，得到选项 $\boxed{\mathrm A}$。
+
+\method{解法二\quad 用迹和行列式}二次型的矩阵为
+\[
+ A=\mat{2&-2&0\\-2&1&-1\\0&-1&-4},\qquad
+ |A|=6,\quad\tr A=-1.
+\]
+三个特征值的积为正，可能全正或一正两负。其和为负，排除全正，因此一正两负。
+
+\method{解法三\quad 取值并看秩} $f(1,0,0)=2$，$f(0,0,1)=-4$，故不定，排除 B、D。又 $r(A)=3$，排除只有两项的 C。
+
+\note 一般可逆变换得到的标准形不唯一。这里特征多项式为 $\lambda^3+\lambda^2-15\lambda-6$，选项 A 的三个系数无须是它的根。
+
+\lesson{064}{BV19J4m1L7jy}{快速排除非正定矩阵}
+\question 下列哪个实对称矩阵正定？
+\[
+ \begin{array}{ll}
+ \mathrm A.\ \mat{1&2&-3\\2&7&5\\-3&5&0}&
+ \mathrm B.\ \mat{1&2&3\\2&4&5\\3&5&7}\\[5pt]
+ \mathrm C.\ \mat{5&-2&0\\-2&6&-2\\0&-2&4}&
+ \mathrm D.\ \mat{1&2&0\\2&-3&5\\0&5&7}
+ \end{array}
+\]
+\sol 正定矩阵必有 $a_{ii}=e_i\T Ae_i>0$。A 的第三个对角元为零，D 的第二个对角元为 $-3$，因此排除。
+
+B 的二阶顺序主子式为 $\dett{1&2\\2&4}=0$，不正定。
+
+C 的三个顺序主子式为
+\[
+ \begin{aligned}
+ \Delta_1&=5,\\
+ \Delta_2&=5\cdot6-(-2)^2=26,\\
+ \Delta_3&=4\cdot26-(-2)^2\cdot5=84.
+ \end{aligned}
+\]
+它们全部为正，故选 $\boxed{\mathrm C}$。
+
+\note 正对角元只是必要条件。选择题可先看对角线和较低阶的顺序主子式，最后对保留的候选完成充分性检验。
+
+\lesson{065}{BV1Hx4y1e7rP}{正定矩阵的伴随矩阵仍正定}
+\question 若 $A$ 是实对称正定矩阵，证明 $A^*$ 正定。
+
+\sol 设 $A$ 的特征值为 $\lambda_1,\ldots,\lambda_n$。因为每个 $\lambda_i>0$，所以
+\[
+ |A|=\lambda_1\cdots\lambda_n>0,\qquad A^*=|A|A^{-1}.
+\]
+\method{先查对称性}利用 $A\T=A$，
+\[
+ (A^*)\T=|A|(A^{-1})\T=|A|(A\T)^{-1}
+ =|A|A^{-1}=A^*.
+\]
+\method{再查特征值}若 $A\alpha_i=\lambda_i\alpha_i$，则
+\[
+ A^*\alpha_i=|A|A^{-1}\alpha_i
+ =\frac{|A|}{\lambda_i}\alpha_i.
+\]
+$A$ 有一组正交特征向量基，故上式给出了 $A^*$ 的全部特征值。它们全部为正，结论成立。
+
+\note 也可以令 $y=A^{-1}x$。对 $x\ne0$，有 $y\ne0$ 且
+$x\T A^*x=|A|\,y\T Ay>0$。两种证明都要交代对称性。
+
+\groupname{行列式与代数余子式}
+\lesson{066}{BV1AJ4m157Zi}{行列式方程的根与实际次数}
+\question 设
+\[
+ f(x)=\dett{x-1&x-2&x-1&x\\x-2&x-4&x-2&x\\
+ x-3&x-5&x-4&2x-2\\x-4&x-7&x-8&3x-3}.
+\]
+方程 $f(x)=0$ 的根为哪一组？
+\opts{1,2,3,4}{0,1,2,3}{0,1,2}{0,1}
+\sol 后三列分别减第一列，再把新的第二列加到第四列。
+\[
+ f(x)=\dett{x-1&-1&0&0\\x-2&-2&0&0\\
+ x-3&-2&-1&x-1\\x-4&-3&-4&2x-2}.
+\]
+按分块下三角行列式计算，
+\[
+ \begin{aligned}
+ f(x)&=\dett{x-1&-1\\x-2&-2}\dett{-1&x-1\\-4&2x-2}\\
+ &=(-x)\cdot2(x-1).
+ \end{aligned}
+\]
+所以只有 $0,1$ 两个根，选 $\boxed{\mathrm D}$。
+
+\note 每个元素至多一次的四阶行列式，次数至多为四，高次项可能抵消。例如课堂反例
+$\dett{x&x+1\\x+1&x+2}=x(x+2)-(x+1)^2=-1$，甚至与 $x$ 无关。
+
+\lesson{067}{BV1gH4y1n7Am}{只求行列式中的三次项系数}
+\question 求多项式
+\[
+ f(x)=\dett{x&1&0&1\\x&2x&1&2\\1&1&3x&3\\2x&2&1&4x}
+\]
+中 $x^3$ 的系数。
+
+\sol 先让所有含 $x$ 的元素集中在主对角线上。作 $R_2\gets R_2-R_1$，$R_4\gets R_4-2R_1$，得
+\[
+ f(x)=\dett{x&1&0&1\\0&2x-1&1&1\\1&1&3x&3\\0&0&1&4x-2}.
+\]
+按排列展开，若选取三个对角位置，第四行剩下的可用列也只能是它自己的对角位置。因此三次项全部来自
+\[
+ x(2x-1)\,3x(4x-2).
+\]
+从第二个或第四个因子中取常数，得到
+\[
+ x(-1)(3x)(4x)+x(2x)(3x)(-2)=-24x^3.
+\]
+所求系数为 $\boxed{-24}$。
+
+\note 非恒等排列至少移动两个位置，故其乘积次数至多为二。原行列式首列还有非对角的 $x,2x$，先消去它们才能使用这一判断。
+
+\lesson{068}{BV1RM4m1X7Yo}{同一行与异列的代数余子式组合}
+\question 已知
+\[
+ A=\mat{2&-3&1&5\\-1&5&8&-8\\2&2&2&0\\0&0&-1&1}.
+\]
+分别求（1）$2A_{11}-3A_{12}+A_{13}+5A_{14}$ 和（2）$2A_{14}-A_{24}+2A_{34}$。
+
+\method{第一问}各系数恰为第一行元素，原式即 $|A|$。将第四列加到第三列，再沿第四行展开，
+\[
+ |A|=\dett{2&-3&6\\-1&5&0\\2&2&2}.
+\]
+第一行减去末行的三倍，再沿第三列展开，得到
+\[
+ |A|=2\dett{-4&-9\\-1&5}=2(-20-9)=\boxed{-58}.
+\]
+\method{第二问}补上 $0A_{44}$，把系数 $(2,-1,2,0)\T$ 放入第四列。新第四列与第一列相同，
+\[
+ 2A_{14}-A_{24}+2A_{34}
+ =\dett{2&-3&1&2\\-1&5&8&-1\\2&2&2&2\\0&0&-1&0}
+ =\boxed{0}.
+\]
+\note 一列元素乘本列相应代数余子式之和等于行列式，乘另一列相应代数余子式之和为零。缺项先补零系数再观察。
+
+\lesson{069}{BV1pC411L793}{上三角行列式全部代数余子式之和}
+\question 设
+\[
+ D=|A|=\dett{1&1&1&1\\0&1&1&1\\0&0&1&1\\0&0&0&1}.
+\]
+求 $S=\sum_{i=1}^4\sum_{j=1}^4 A_{ij}$。
+
+\method{解法一\quad 按行分组}对每个 $i$，将第 $i$ 行换成全 $1$ 行后的行列式恰为 $S_i=\sum_j A_{ij}$。
+
+原第一行已经全为 $1$，所以 $S_1=D=1$。换第二、三或四行时都会与第一行重复，所以 $S_2=S_3=S_4=0$。故 $\boxed{S=1}$。
+
+\method{解法二\quad 通过伴随矩阵求和}全部代数余子式转置后正好组成 $A^*$，求和不受转置影响。因 $|A|=1$，所以
+\[
+ A^*=A^{-1}=\mat{1&-1&0&0\\0&1&-1&0\\0&0&1&-1\\0&0&0&1}.
+\]
+把四个 $1$ 和三个 $-1$ 相加仍为 $1$。
+
+\note 按定义逐个求也能得到这 $16$ 个代数余子式。做整行求和时，若已有一行全为 $1$，就可直接利用重复行。求全部元素和也可写成 $\one\T A^*\one$。
+
+\lesson{070}{BV1kM4m1Q7rD}{已知线性变换在一组基上的作用}
+\question $\alpha_1,\alpha_2,\alpha_3$ 是线性无关的三维列向量。三阶矩阵 $A$ 满足
+\[
+ \begin{aligned}
+ A\alpha_1&=\alpha_1-\alpha_2+\alpha_3,\\
+ A\alpha_2&=\alpha_2+\alpha_3,\\
+ A\alpha_3&=-\alpha_1+3\alpha_2-9\alpha_3.
+ \end{aligned}
+\]
+求 $|A|$。
+
+\method{解法一\quad 构造相似矩阵}记 $B=(\alpha_1,\alpha_2,\alpha_3)$。按列读出系数，
+\[
+ AB=B\mat{1&0&-1\\-1&1&3\\1&1&-9}.
+\]
+因 $|B|\ne0$，两边取行列式并约去 $|B|$，得
+\[
+ |A|=\dett{1&0&-1\\-1&1&3\\1&1&-9}
+ =(-9-3)-(-1-1)=\boxed{-10}.
+\]
+\method{解法二\quad 直接消去列向量}在 $|A\alpha_1,A\alpha_2,A\alpha_3|$ 中先将第一列加到第三列，第三列变为 $2\alpha_2-8\alpha_3$。再减去第二列的两倍，得到 $-10\alpha_3$。提出 $-10$，消去其他列的 $\alpha_3$ 和 $\alpha_2$ 分量，即得 $-10|B|$。
+
+\note 等式右边每一列放的是一个像向量在原基下的坐标。只有先确认原向量组构成一组基，才能约去 $|B|$。
+
+\lesson{071}{BV13t421J73Z}{在和式两侧补出可逆因子}
+\question $A,B$ 为 $n$ 阶矩阵，已知 $|A|=2,\ |B|=3,\ |A+B^{-1}|=4$，求 $|A^{-1}+B|$。
+
+\sol 两个行列式都非零，故逆矩阵存在。观察已知量与待求量，想办法同时提出左因子 $A^{-1}$ 和右因子 $B$。
+\[
+ \begin{aligned}
+ A^{-1}+B
+ &=A^{-1}E+EB\\
+ &=A^{-1}B^{-1}B+A^{-1}AB\\
+ &=A^{-1}(B^{-1}+A)B.
+ \end{aligned}
+\]
+对这个乘积取行列式，
+\[
+ \begin{aligned}
+ |A^{-1}+B|
+ &=|A^{-1}|\,|B^{-1}+A|\,|B|\\
+ &=\frac12\cdot4\cdot3=\boxed{6}.
+ \end{aligned}
+\]
+\note 两个单位矩阵的补法不同。第一项用 $B^{-1}B$ 补在右侧，第二项用 $A^{-1}A$ 补在左侧，整个过程不要求 $A,B$ 乘法可交换。
+
+\lesson{072}{BV13F4m1T7tX}{元素等于各自的代数余子式}
+\question 设 $A=(a_{ij})$ 为三阶非零实矩阵，且 $A_{ij}=a_{ij}$ 对所有 $i,j$ 成立。证明 $|A|=1$。
+
+\sol 伴随矩阵是代数余子式矩阵的转置，所以 $A^*=A\T$。取行列式得
+\[
+ |A|^2=|A^*|=|A\T|=|A|.
+\]
+故 $|A|$ 只可能取 $0$ 或 $1$。现在必须使用非零矩阵这个条件。
+
+选取任意一个非零行，设其行号为 $i$。沿该行展开，
+\[
+ |A|=\sum_{j=1}^3 a_{ij}A_{ij}
+ =\sum_{j=1}^3 a_{ij}^2>0.
+\]
+排除 $0$ 后有 $\boxed{|A|=1}$。进一步可知 $AA\T=AA^*=E$，所以 $A$ 是正交矩阵。
+
+\note 非零矩阵只保证存在某个非零元素。选中这个元素所在的行展开，才能保证平方和严格为正。三阶条件决定了 $|A^*|$ 中的指数为 $2$。
+
+\lesson{073}{BV1BA4m1F7hw}{主对角为一的等行和矩阵}
+\question 求 $n$ 阶矩阵
+\[
+ A=\mat{1&b&\cdots&b\\b&1&\cdots&b\\
+ \vdots&\vdots&\ddots&\vdots\\b&b&\cdots&1}
+\]
+的特征值。
+
+\sol 在 $\lambda E-A$ 中，各行元素之和均为 $\lambda-1-(n-1)b$。将其余列都加到第一列，提出公因子后，第一列全为 $1$。再把第一列的 $b$ 倍加到后面各列，得到
+\[
+ \begin{aligned}
+ |\lambda E-A|
+ &=[\lambda-1-(n-1)b]\,
+   \dett{1&0&\cdots&0\\1&\lambda-1+b&&0\\
+     \vdots&&\ddots&\\1&0&&\lambda-1+b}\\
+ &=[\lambda-1-(n-1)b](\lambda-1+b)^{n-1}.
+ \end{aligned}
+\]
+故特征值按重数排列为
+\[
+ \boxed{\lambda_1=1+(n-1)b,\qquad
+ \lambda_2=\cdots=\lambda_n=1-b}.
+\]
+\note 也可写成 $A=(1-b)E+b\one\one\T$。全 $1$ 向量给出第一种特征值，分量和为零的向量所在的子空间给出第二种。$b=0$ 时两者合并为 $n$ 重根 $1$。
+
+\lesson{074}{BV1ym411z7Xv}{范德蒙德方程组与克拉默法则}
+\question $a_1,\ldots,a_n$ 两两不同。解方程组
+\[
+ x_1+a_i x_2+a_i^2x_3+\cdots+a_i^{n-1}x_n=1,
+ \qquad i=1,\ldots,n.
+\]
+\sol 系数矩阵为范德蒙德矩阵，
+\[
+ D=\dett{1&a_1&a_1^2&\cdots&a_1^{n-1}\\
+ 1&a_2&a_2^2&\cdots&a_2^{n-1}\\
+ \vdots&\vdots&\vdots&&\vdots\\
+ 1&a_n&a_n^2&\cdots&a_n^{n-1}}
+ =\prod_{1\le j<i\le n}(a_i-a_j)\ne0.
+\]
+用右端的全 $1$ 列替换第一列，行列式不变，$D_1=D$。替换其他任何一列后都与第一列重复，故 $D_2=\cdots=D_n=0$。
+
+由克拉默法则 $x_i=D_i/D$，得到
+\[
+ \boxed{x_1=1,\qquad x_2=\cdots=x_n=0}.
+\]
+\note 看到右端恰好是第一列，可先猜解 $e_1$。再用 $D\ne0$ 说明此解唯一，就不需要逐个算分子行列式。
+
+\lesson{075}{BV1zZ421i7XM}{逆矩阵与伴随矩阵线性组合的行列式}
+\question 已知 $A$ 是三阶方阵，$|A|=\frac12$。求 $|(3A)^{-1}-2A^*|$。
+
+\method{解法一\quad 统一为伴随矩阵}由 $A^{-1}=2A^*$，且 $|A^*|=|A|^2=1/4$，得
+\[
+ \begin{aligned}
+ |(3A)^{-1}-2A^*|
+ &=\left|\frac23 A^*-2A^*\right|\\
+ &=\left(-\frac43\right)^3\frac14
+ =\boxed{-\frac{16}{27}}.
+ \end{aligned}
+\]
+\method{解法二\quad 统一为逆矩阵}用 $A^*=\frac12 A^{-1}$ 化简，
+\[
+ \begin{aligned}
+ |(3A)^{-1}-2A^*|
+ &=\left|\frac13 A^{-1}-A^{-1}\right|\\
+ &=\left(-\frac23\right)^3\frac1{|A|}
+ =-\frac{16}{27}.
+ \end{aligned}
+\]
+\note $(3A)^{-1}$ 先提取的是 $1/3$。从三阶行列式里再提出数乘因子时才取三次方。对照\see{009}可用同一个步骤处理不同系数。
+
+\groupname{矩阵运算、方程与高次幂}
+\lesson{076}{BV1BA4m1w7KX}{求与一个二阶矩阵可交换的所有矩阵}
+\question 设 $A=\sm{1&1\\0&1}$，求所有满足 $AB=BA$ 的矩阵 $B$。
+
+\sol 令 $B=\sm{a&b\\c&d}$，分别计算两种次序的乘积。
+\[
+ AB=\mat{a+c&b+d\\c&d},\qquad
+ BA=\mat{a&a+b\\c&c+d}.
+\]
+逐项比较得到
+\[
+ a+c=a,\quad b+d=a+b,\quad c=c,\quad d=c+d.
+\]
+有效条件只有 $c=0,\ d=a$。代回可验证
+\[
+ \boxed{B=\mat{a&b\\0&a},\qquad a,b\in\R}.
+\]
+\method{验算}这样的 $B$ 可写为 $aE+b(A-E)$。单位矩阵与 $A$ 可交换，$A-E$ 也与 $A$ 可交换，故任意上述线性组合都满足要求。
+
+\note 题目要求所有解，除了证明候选矩阵能交换，还要从相等的乘积中推出必要条件。不要额外要求 $B$ 可逆。
+
+\lesson{077}{BV1bA4m1w7wJ}{行循环与列倍加的乘法次序}
+\question 三阶矩阵 $A=(a_{ij})$，另有
+\[
+ B=\mat{a_{21}&a_{22}+ka_{23}&a_{23}\\
+ a_{31}&a_{32}+ka_{33}&a_{33}\\a_{11}&a_{12}+ka_{13}&a_{13}},
+\]
+\[
+ P_1=\mat{0&1&0\\0&0&1\\1&0&0},\qquad
+ P_2=\mat{1&0&0\\0&1&0\\0&k&1}.
+\]
+选出 $B$ 的表达式。
+\opts{AP_1P_2}{P_1AP_2}{AP_2P_1}{P_2AP_1}
+
+\sol 先看没有相加的第一、三列，原行号依次为 $2,3,1$。把 $A$ 的三行记为 $u,v,w$，则
+\[
+ P_1A=P_1\mat{u\\v\\w}=\mat{v\\w\\u}.
+\]
+再记 $P_1A=(b_1,b_2,b_3)$，右乘 $P_2$ 得
+\[
+ (b_1,b_2,b_3)P_2=(b_1,b_2+kb_3,b_3)=B.
+\]
+故选 \textbf{B}。
+
+\note $P_1$ 可由单位矩阵先交换第 $1,2$ 行再交换第 $2,3$ 行得到。它是两个初等矩阵的乘积。$P_2$ 对应一次列倍加，读它的第二列即可判断哪一列被修改。
+
+\lesson{078}{BV1fr421V7bA}{用向量外积化简互逆条件}
+\question 设行向量 $\alpha=(a,0,2)$、$\beta=(-2a,1,a)$。已知三阶矩阵
+\[
+ A=E-\alpha\T\beta,\qquad B=E+2\alpha\T\beta
+\]
+互为逆矩阵，求 $a$。
+
+\sol 令 $U=\alpha\T\beta$。先看两个乘法次序各自的结果，
+\[
+ U=\mat{-2a^2&a&a^2\\0&0&0\\-4a&2&2a},\qquad
+ \beta\alpha\T=-2a^2+2a.
+\]
+其中第 $3$ 行第 $2$ 列的元素恒为 $2$，故 $U\ne O$。由结合律，
+\[
+ U^2=\alpha\T(\beta\alpha\T)\beta=(-2a^2+2a)U.
+\]
+因此
+\[
+ \begin{aligned}
+ AB&=(E-U)(E+2U)\\
+ &=E+U-2U^2=E+(2a-1)^2U.
+ \end{aligned}
+\]
+令 $AB=E$，得到 $(2a-1)^2=0$，即 $\boxed{a=\tfrac12}$。此时也有 $BA=E$。
+
+\note 列乘行得到矩阵，行乘列得到标量。出现连续的向量乘积时，先计算中间的内积。由 $cU=O$ 推出 $c=0$ 前须确认 $U$ 非零。
+
+\lesson{079}{BV1uz421C7fU}{伴随等于转置时的一行元素}
+\question 四阶实矩阵 $A=(a_{ij})$ 满足 $A^*=A\T$，且 $a_{41},a_{42},a_{43},a_{44}$ 是四个相等的正数。求 $a_{44}$。
+\opts{\tfrac14}{\tfrac12}{1}{2}
+
+\sol 记 $d=|A|$。对 $A^*=A\T$ 两边取行列式，由四阶伴随矩阵的行列式公式，
+\[
+ d^3=d,\qquad d(d-1)(d+1)=0.
+\]
+接着使用题中指定的第四行。伴随矩阵的 $(j,i)$ 元素等于 $A_{ij}$，转置矩阵的同一位置是 $a_{ij}$，所以 $A_{ij}=a_{ij}$。
+
+按第四行展开，设四个正数都为 $t$，有
+\[
+ d=\sum_{j=1}^4 a_{4j}A_{4j}
+  =\sum_{j=1}^4 a_{4j}^2=4t^2>0.
+\]
+三种可能中只有 $d=1$ 符合条件，故
+\[
+ 4t^2=1,\qquad \boxed{a_{44}=t=\tfrac12}.
+\]
+选 \textbf{B}。
+
+\note 也可从 $AA\T=AA^*=dE$ 直接读取第四个对角元。题中的正性既排除了奇异情形，也确定了开平方时的符号。
+
+\lesson{080}{BV1qT421275n}{用同一组行变换同时解两列}
+\question 求矩阵方程 $AX=B$ 的解，其中
+\[
+ A=\mat{1&1&1\\2&1&0\\1&-1&0},\qquad B=\mat{0&1\\1&2\\-1&1}.
+\]
+
+\method{方法一\quad 求逆}$|A|=-3\ne0$，故左乘 $A^{-1}$ 可得唯一解
+\[
+ X=A^{-1}B=\frac13\mat{0&1&1\\0&1&-2\\3&-2&1}
+ \mat{0&1\\1&2\\-1&1}=\boxed{\mat{0&1\\1&0\\-1&0}}.
+\]
+
+\method{方法二\quad 拼接}对 $(A\mid B)$ 依次做 $R_2\gets R_2-2R_1$、$R_3\gets R_3-R_1$、$R_3\gets R_3-2R_2$，再消去主元上方的元素。
+\[
+ \left(\begin{array}{ccc|cc}
+ 1&1&1&0&1\\0&-1&-2&1&0\\0&0&3&-3&0
+ \end{array}\right)
+ \longrightarrow
+ \left(\begin{array}{ccc|cc}
+ 1&0&0&0&1\\0&1&0&1&0\\0&0&1&-1&0
+ \end{array}\right).
+\]
+设全部行变换合起来相当于左乘 $P$。左块 $PA=E$ 确定 $P=A^{-1}$，右块自然变成 $PB=A^{-1}B$。
+
+\note 求 $XA=B$ 时，逆矩阵应放在右边。若仍想用行变换，可先改写成 $A\T X\T=B\T$，最后将结果转置。
+
+\lesson{081}{BV1YZ421Y7hf}{将四项合并为左右同因子}
+\question 已知
+\[
+ A=\mat{1&-2&0\\3&-1&-4\\2&1&1},\quad
+ B=\mat{0&1&-1\\-3&2&3\\-2&-1&0}.
+\]
+求满足 $2E-AXA-BXB=AXB+BXA$ 的矩阵 $X$。
+
+\sol 移项，再将右端同为 $A$ 和同为 $B$ 的项分别合并，
+\[
+ \begin{aligned}
+ 2E&=AXA+BXA+AXB+BXB\\
+   &=(A+B)XA+(A+B)XB\\
+   &=(A+B)X(A+B).
+ \end{aligned}
+\]
+记 $C=A+B$，则
+\[
+ C=\mat{1&-1&-1\\0&1&-1\\0&0&1},\qquad
+ C^{-1}=\mat{1&1&2\\0&1&1\\0&0&1}.
+\]
+由 $|C|=1$，可以在等式左右各乘一次 $C^{-1}$，得到
+\[
+ \boxed{X=2C^{-1}C^{-1}=\mat{2&4&10\\0&2&4\\0&0&2}}.
+\]
+\note 提取公因子只用分配律。若将 $CXC$ 直接写成 $C^2X$，就额外假定了 $XC=CX$，题设没有给出这一条件。
+
+\lesson{082}{BV13i42127Fq}{三次幂等于单位阵时的可逆性}
+\question 非零 $n$ 阶实矩阵 $A$ 满足 $A^3=E$。按 $E-A$、$E+A$ 的顺序判断可逆性。
+\opts{\text{均不可逆}}{\text{不可逆、可逆}}{\text{均可逆}}{\text{可逆、不可逆}}
+
+\sol 由立方和公式，
+\[
+ (E+A)(E-A+A^2)=E+A^3=2E,
+\]
+故 $E+A$ 一定可逆，逆矩阵为 $(E-A+A^2)/2$。立方差给出 $(E-A)(E+A+A^2)=O$，尚不能确定第一个因子奇异。
+
+\method{课堂答案与条件}课上取 $\lambda^3=1$ 的实根 $1$，据此选 \textbf{B}。若 $A$ 至少有一个实特征值（例如实奇数阶），这一步成立。一般实矩阵也可能只有非实特征值。比较两个例子，
+\[
+ A=E\ \Longrightarrow\ E-A=O,\qquad
+ A=\mat{0&-1\\1&-1}\ \Longrightarrow\ A^2+A+E=O.
+\]
+后一个例子也满足 $A^3=E$，却有 $|E-A|=3$，对应 \textbf{C}。故按画面原条件，\textbf{没有唯一必然成立的选项}。
+
+\note 课上的补充问题是 $A^2=E$ 时 $\pm1$ 是否都出现。取 $E$、$-E$、$\diag(1,-1)$ 可分别实现只出现 $1$、只出现 $-1$、两者都有。矩阵满足的多项式只限定特征值的候选范围。
+
+\method{片尾练习}若 $AA\T=E$ 且 $|A|<0$，选项依次为 $A+E$ 可逆、不可逆、行列式为正、为负。由 $|A|=-1$ 及 $|A+E|=|A||E+A\T|=-|A+E|$ 知选 \textbf{B}。
+
+\lesson{083}{BV1DZ421Y7DT}{消去含逆矩阵的系数}
+\question 2022 年数学一。已知 $A$ 和 $E-A$ 均可逆，且
+\[
+ [E-(E-A)^{-1}]B=A.
+\]
+求 $B-A$。
+
+\method{方法一\quad 改写单位阵}把括号中的 $E$ 写成 $(E-A)(E-A)^{-1}$，提取相同的右因子，
+\[
+ \begin{aligned}
+ \bigl[E-(E-A)^{-1}\bigr]B
+ &=[(E-A)-E](E-A)^{-1}B\\
+ &=-A(E-A)^{-1}B=A.
+ \end{aligned}
+\]
+先左乘 $A^{-1}$，再左乘 $E-A$，得 $-B=E-A$。所以
+\[
+ \boxed{B-A=-E}.
+\]
+
+\method{方法二\quad 先凑出所求式}展开原式，得 $B-A=(E-A)^{-1}B$。于是
+\[
+ (E-A)(B-A)=B,\qquad -A-AB+A^2=O.
+\]
+提取左因子 $A$ 并用其可逆性，得 $-E-B+A=O$，结论相同。
+
+\note 两个可逆条件都用到了。若允许 $A=O$，原等式对任意 $B$ 都成立，显然不能唯一确定 $B-A$。
+
+\lesson{084}{BV1tF4m1P7z9}{对角化给出的三列信息}
+\question 三阶矩阵 $A$ 和可逆矩阵 $P=(\alpha_1,\alpha_2,\alpha_3)$ 满足 $P^{-1}AP=\diag(1,2,-3)$。求 $A(\alpha_1-\alpha_2+\alpha_3)$。
+\opts{\alpha_1-2\alpha_2}{2\alpha_2-3\alpha_3}{\alpha_1-2\alpha_2+3\alpha_3}{\alpha_1-2\alpha_2-3\alpha_3}
+
+\method{方法一\quad 坐标列}令 $c=(1,-1,1)\T$，$D=\diag(1,2,-3)$，由 $AP=PD$ 得
+\[
+ A(Pc)=P(Dc)=P\mat{1\\-2\\-3}
+ =\alpha_1-2\alpha_2-3\alpha_3.
+\]
+选 \textbf{D}。
+
+\method{方法二\quad 逐列比较}将 $AP=PD$ 的两边分块，
+\[
+ (A\alpha_1,A\alpha_2,A\alpha_3)=(\alpha_1,2\alpha_2,-3\alpha_3).
+\]
+将 $A\alpha_1-A\alpha_2+A\alpha_3$ 的三项分别代换即可。
+
+\method{方法三\quad 直接读特征对}$P$ 的第 $i$ 列是 $D$ 的第 $i$ 个对角元所对应的特征向量。对每一项，原系数乘相应特征值即为新系数。
+
+\note 推广到幂次只需把 $D$ 换成 $D^m$，故 $A^m(Pc)=\alpha_1-2^m\alpha_2+(-3)^m\alpha_3$。
+
+\lesson{085}{BV1WH4y1N7JL}{从平方识别高次幂之差}
+\question 对正整数 $n\ge2$，设
+\[
+ A=\mat{1&0&1\\0&2&0\\1&0&1}.
+\]
+求 $A^n-2A^{n-1}$。
+
+\method{方法一\quad 先平方}第一行与第三行相同，中间一行只有一个非零元。直接相乘可得
+\[
+ A^2=\mat{2&0&2\\0&4&0\\2&0&2}=2A.
+\]
+由 $A^2-2A=O$，两边同乘 $A^{n-2}$ 得
+\[
+ \boxed{A^n-2A^{n-1}=O}.
+\]
+
+\method{方法二\quad 先提取公因子}写成 $(A-2E)A\,A^{n-2}$。观察
+\[
+ (A-2E)A=\mat{-1&0&1\\0&0&0\\1&0&-1}
+ \mat{1&0&1\\0&2&0\\1&0&1}=O.
+\]
+第一、三行恰好在作差，所以整个乘积为零矩阵。
+
+\note 递推还给出 $A^n=2^{n-1}A$（$n\ge1$）。$n=2$ 时上式中的 $A^{n-2}=E$，无需假设 $A$ 可逆。
+
+\lesson{086}{BV1Y142197BQ}{两个行向量生成的秩一矩阵}
+\question 设 $\alpha=(1,2,3)$、$\beta=(1,\tfrac12,\tfrac13)$，$A=\alpha\T\beta$。求 $A^n$，$n$ 为正整数。
+
+\sol 矩阵乘积中相邻的 $\beta$ 和 $\alpha\T$ 可以先合并，
+\[
+ \beta\alpha\T=1+\frac12\cdot2+\frac13\cdot3=3.
+\]
+例如
+\[
+ \begin{aligned}
+ A^2&=\alpha\T(\beta\alpha\T)\beta=3A,\\
+ A^3&=\alpha\T(\beta\alpha\T)(\beta\alpha\T)\beta=3^2A.
+ \end{aligned}
+\]
+$n$ 个外积相乘，中间共有 $n-1$ 个这样的标量，故
+\[
+ \boxed{A^n=3^{n-1}\mat{1&1/2&1/3\\2&1&2/3\\3&3/2&1}}.
+\]
+\note 对同维列向量 $u,v$，$(uv\T)^2=(v\T u)uv\T$，进一步得到 $(uv\T)^n=(v\T u)^{n-1}uv\T$（$n\ge2$）。若 $u\perp v$，矩阵本身可以非零，但从平方起全为零。参见\see{078}。
+
+\lesson{087}{BV1VM4m1f73C}{单位上三角矩阵的二项展开}
+\question 已知
+\[
+ A=\mat{1&2&3\\0&1&4\\0&0&1},
+\]
+求正整数次幂 $A^n$。
+
+\sol 将对角线上的 $1$ 分离，令 $N=A-E$，则
+\[
+ N=\mat{0&2&3\\0&0&4\\0&0&0},\qquad
+ N^2=\mat{0&0&8\\0&0&0\\0&0&0},\quad N^3=O.
+\]
+由于 $EN=NE$，可以使用二项式定理，且三次及以上各项全消失。
+\[
+ A^n=(E+N)^n=E+nN+\binom{n}{2}N^2.
+\]
+其中右上角是 $3n+8\binom n2=4n^2-n$。代入得到
+\[
+ \boxed{A^n=\mat{1&2n&4n^2-n\\0&1&4n\\0&0&1}}.
+\]
+\note 普通二项展开需要两个矩阵可交换。一般情况下 $(X+Y)^2$ 中的交叉项是 $XY+YX$。本题还用到了严格上三角矩阵的幂零性。
+
+\lesson{088}{BV1kH4y1N7Th}{撤销行列变换后求逆矩阵的迹}
+\question 2022 年数学二、三。交换三阶矩阵 $A$ 的第二、三行，再作 $C_1\gets C_1-C_2$，得到
+\[
+ B=\mat{-2&1&-1\\1&-1&0\\-1&0&0}.
+\]
+求 $\tr(A^{-1})$。
+
+\method{方法一\quad 初等矩阵}记
+\[
+ P=\mat{1&0&0\\0&0&1\\0&1&0},\qquad
+ Q=\mat{1&0&0\\-1&1&0\\0&0&1}.
+\]
+由 $PAQ=B$ 得 $A=P^{-1}BQ^{-1}$，取逆时要颠倒因子顺序，
+\[
+ A^{-1}=QB^{-1}P=Q\mat{0&0&-1\\0&-1&-1\\-1&-1&1}P
+ =\mat{0&-1&0\\0&0&-1\\-1&1&-1}.
+\]
+对角元相加得 $\boxed{\tr(A^{-1})=-1}$。
+
+\method{方法二\quad 还原原矩阵}对 $B$ 先作 $C_1\gets C_1+C_2$，再交换第二、三行，得
+\[
+ A=\mat{-1&1&-1\\-1&0&0\\0&-1&0}.
+\]
+直接求逆也得到上面的矩阵。
+
+\note $Q$ 在 $PAQ$ 中作列变换，在 $QB^{-1}P$ 中作行变换。判断行列要看当前乘法的位置。
+
+\lesson{089}{BV14Z421n7oV}{矩阵等价能否保持行列式的符号}
+\question $n$ 阶方阵 $A,B$ 等价，以下哪一项不正确？
+\opt{A}{若 $|A|>0$，则 $|B|>0$。}
+\opt{B}{若 $|A|\ne0$，则存在可逆矩阵 $P$ 使 $PB=E$。}
+\opt{C}{若 $A$ 与 $E$ 等价，则 $B$ 可逆。}
+\opt{D}{存在可逆矩阵 $P,Q$ 使 $PAQ=B$。}
+
+\sol 等价意味着 $A$ 经过有限次初等行、列变换能化为 $B$。把这些变换合并即得 D，且 $r(A)=r(B)$。
+
+由 $|B|=|P||Q||A|$，令 $k=|P||Q|\ne0$，得
+\[
+ |B|=k|A|.
+\]
+这个系数可以为负。例如 $A=E$、$B=\diag(-1,1,\ldots,1)$ 等价，行列式却分别为 $1,-1$。故选 \textbf{A}。
+
+若 $|A|\ne0$，则 $B$ 也可逆，取 $P=B^{-1}$ 即证 B。若 $A$ 与 $E$ 等价，则 $r(B)=r(A)=n$，故 C 也成立。
+
+\note 等价保秩。两个同阶方阵等价时，行列式是否为零保持不变，具体数值与正负号却未必保持。相似变换中 $Q=P^{-1}$，这才保证行列式相等。
+
+\lesson{090}{BV1DD421T7L5}{单位向量生成的投影与可逆性}
+\question 2017 年数学一、三。$\alpha$ 为 $n$ 维实单位列向量。下列哪个矩阵不可逆？
+\opts{E-\alpha\alpha\T}{E+\alpha\alpha\T}{E+2\alpha\alpha\T}{E-2\alpha\alpha\T}
+
+\sol 令 $P=\alpha\alpha\T$。它的各列都是 $\alpha$ 的倍数，且至少有一个对角元非零，故 $r(P)=1$。由 $P$ 实对称及
+\[
+ \tr P=\sum_{i=1}^n\alpha_i^2=1
+\]
+知它有一个特征值 $1$，其余 $n-1$ 个特征值为 $0$。
+
+更直接地，$P\alpha=\alpha$，而任意满足 $\alpha\T x=0$ 的 $x$ 都有 $Px=0$。因此 $E+cP$ 在这两个方向或子空间上的作用分别是乘以 $1+c$ 和乘以 $1$，
+\[
+ |E+cP|=1+c.
+\]
+将 $c=-1,1,2,-2$ 代入，四个行列式依次为 $0,2,3,-1$，选 \textbf{A}。
+
+\method{特例筛选}取 $\alpha=(1,0,0)\T$，则 $P=\diag(1,0,0)$，后三项均可逆。一般情形用 $(E-P)\alpha=0$ 且 $\alpha\ne0$ 即可证明第一项必定奇异。
+
+\note $P^2=P$ 是正交投影的代数特征之一。$(E-2P)^2=E$，也能直接排除 D。
+
+\lesson{091}{BV1AH4y1V737}{奇异矩阵的可逆列变换因子}
+\question 2018 年数学一、二、三。常数 $a$ 使矩阵 $A$ 可经初等列变换化为 $B$，
+\[
+ A=\mat{1&2&a\\1&3&0\\2&7&-a},\qquad B=\mat{1&a&2\\0&1&1\\-1&1&1}.
+\]
+（1）求 $a$。（2）求满足 $AP=B$ 的可逆矩阵 $P$。
+
+\method{第一问}$A$ 的第三行等于第二行的三倍减去第一行，左上二阶子式为 $1$，故 $r(A)=2$。由 $r(B)=2$ 知 $|B|=2-a=0$，故 $\boxed{a=2}$。
+
+\method{第二问}写 $P=(x,y,z)$，将方程分成三个系数相同的非齐次方程组。同时消元，
+\[
+ (A\mid B)\ \longrightarrow\
+ \left(\begin{array}{ccc|ccc}
+ 1&0&6&3&4&4\\0&1&-2&-1&-1&-1\\0&0&0&0&0&0
+ \end{array}\right).
+\]
+三列的第三个分量可各自取 $k_1,k_2,k_3$，得到
+\[
+ P=\mat{3-6k_1&4-6k_2&4-6k_3\\
+ 2k_1-1&2k_2-1&2k_3-1\\k_1&k_2&k_3}.
+\]
+将第三行的 $6$ 倍加到第一行、$-2$ 倍加到第二行，展开得 $|P|=k_3-k_2$。故全部解由 $\boxed{k_1\in\R,\ k_2\ne k_3}$ 给出。回代也验证了第一问中 $a=2$ 确实可行。
+
+\note $A$ 奇异，不能写 $A^{-1}B$。同一系数矩阵配不同右端时，自由变量须分别命名，再用 $P$ 的可逆性筛选。
+
+\lesson{092}{BV1ut421c7ex}{横向拼接的分块矩阵之秩}
+\question 2018 年数学一、二、三。设 $A,B$ 是 $n$ 阶方阵，$(X,Y)$ 表示横向拼接。下列哪项恒成立？
+\opt{A}{$r(A,AB)=r(A)$。}
+\opt{B}{$r(A,BA)=r(A)$。}
+\opt{C}{$r(A,B)=\max\{r(A),r(B)\}$。}
+\opt{D}{$r(A,B)=r(A\T,B\T)$。}
+
+\sol 原来的 $A$ 是拼接矩阵的一部分，而 $(A,AB)=A(E,B)$，所以
+\[
+ r(A)\le r(A,AB)=r\bigl(A(E,B)\bigr)\le r(A).
+\]
+两端相等，选 \textbf{A}。从列空间看，$AB$ 每列都是 $A$ 各列的线性组合，因而没有增加新的方向。
+
+\method{反例}令
+\[
+ A=\mat{1&0\\0&0},\qquad B=\mat{0&0\\1&0}.
+\]
+此时 $BA=B$，故 $r(A,BA)=r(A,B)=2$，而 $r(A)=r(B)=1$，B、C 都不成立。再看 $A\T$ 与 $B\T$ 的列都在 $e_1$ 方向，故 $r(A\T,B\T)=1$，D 也不成立。
+
+\note 整体转置会把横排变成竖排。$(E,B)$ 有 $2n$ 列，连乘 $(E,B)A$ 的尺寸都不相容，无法仿照 A 的证明处理 B。
+
+\groupname{向量组、线性表示与秩}
+\lesson{093}{BV1gs421K7uD}{左乘同一矩阵后线性关系如何变化}
+\question 设 $\alpha_1,\ldots,\alpha_s$ 均为 $n$ 维列向量，$A$ 为 $m\times n$ 矩阵。对原向量组和像向量组 $A\alpha_1,\ldots,A\alpha_s$，以下哪个推断一定成立？
+\opt{A}{原组相关，像组相关。}
+\opt{B}{原组相关，像组无关。}
+\opt{C}{原组无关，像组相关。}
+\opt{D}{原组无关，像组无关。}
+
+\method{方法一\quad 从定义出发}若原组相关，则有不全为零的 $k_i$ 使 $\sum_i k_i\alpha_i=0$。两边左乘 $A$，
+\[
+ \sum_{i=1}^s k_i A\alpha_i=A\sum_{i=1}^s k_i\alpha_i=0.
+\]
+原系数仍不全为零，所以像组相关，选 \textbf{A}。
+
+\method{方法二\quad 用秩}令 $Q=(\alpha_1,\ldots,\alpha_s)$，像组组成 $AQ$。由 $r(Q)<s$ 立即得到 $r(AQ)\le r(Q)<s$。
+
+\method{特例辨析}原组含零向量时像组也含零向量，可排除 B。若原组无关，分别取 $A=E$ 和 $A=O$，就能得到无关、相关两种结果。
+
+\note 逆否命题也成立，像组无关可以推出原组无关。若想保证无关性从原组传给像组，只需 $A$ 在原组张成的空间上为单射。
+
+\lesson{094}{BV1iC411J75o}{一个特解与一组平移向量}
+\question 已知 $\alpha_1,\ldots,\alpha_s$ 是 $Ax=0$ 的基础解系，$\beta$ 是 $Ax=b$ 的一个解，且 $b\ne0$。证明
+\[
+ \beta,\ \beta+\alpha_1,\ \ldots,\ \beta+\alpha_s
+\]
+线性无关。
+
+\sol 设有线性关系
+\[
+ k_0\beta+\sum_{i=1}^s k_i(\beta+\alpha_i)=0.
+\]
+把 $\beta$ 的系数合并为 $K=k_0+k_1+\cdots+k_s$，上式即
+\[
+ K\beta+\sum_{i=1}^s k_i\alpha_i=0.
+\]
+左乘 $A$，利用 $A\alpha_i=0$ 和 $A\beta=b$ 得 $Kb=0$。由于 $b\ne0$，必有 $K=0$。
+
+将 $K=0$ 代回，得到 $\sum_i k_i\alpha_i=0$。基础解系线性无关，所以 $k_1=\cdots=k_s=0$，进而 $k_0=0$。结论得证。
+
+\note 也可把第二列起的每一列减去第一列，得到 $(\beta,\alpha_1,\ldots,\alpha_s)$。$\beta$ 在齐次解空间之外，恰好增加一个独立方向。若 $b=0$，这一点便不成立。
+
+\lesson{095}{BV1qJ4m1n7VY}{首尾相接的相邻向量之和}
+\question 已知 $\alpha_1,\ldots,\alpha_s$ 线性无关。设
+\[
+ \beta_i=\alpha_i+\alpha_{i+1}\ (1\le i<s),\qquad
+ \beta_s=\alpha_s+\alpha_1.
+\]
+讨论 $\beta_1,\ldots,\beta_s$ 的线性相关性。
+
+\sol 令 $Q=(\alpha_1,\ldots,\alpha_s)$。新组组成的矩阵可以写成
+\[
+ (\beta_1,\ldots,\beta_s)=QC,\qquad
+ C=\mat{1&0&\cdots&0&1\\1&1&\cdots&0&0\\
+ 0&1&\ddots&\vdots&\vdots\\\vdots&\ddots&\ddots&1&0\\0&\cdots&0&1&1}.
+\]
+按第一行展开，两个余子式分别是对角元全为 $1$ 的三角行列式。因此 $|C|=1+(-1)^{1+s}$。
+
+\method{奇数个向量}$|C|=2$，$C$ 可逆，故 $r(QC)=r(Q)=s$，新组线性无关。
+
+\method{偶数个向量}$|C|=0$，由 $r(QC)\le r(C)<s$ 知新组线性相关。具体关系是
+\[
+ \beta_1-\beta_2+\beta_3-\cdots-\beta_s=0.
+\]
+\note 也可比较 $\sum_i c_i\beta_i=0$ 中每个 $\alpha_i$ 的系数。相邻的 $c_i$ 必须互为相反数，绕一圈后奇数情形迫使 $c_1=0$，偶数情形保留一个自由度。
+
+\lesson{096}{BV1Xz421S7sx}{对任意参数都无关意味着什么}
+\question 2014 年数学一、二、三。给定三个三维向量 $\alpha_1,\alpha_2,\alpha_3$。记条件 $P$ 为对任意常数 $k,l$，
+\[
+ \alpha_1+k\alpha_3,\qquad \alpha_2+l\alpha_3
+\]
+线性无关。记 $Q$ 为 $\alpha_1,\alpha_2,\alpha_3$ 线性无关。$P$ 是 $Q$ 的什么条件？
+\opts{\text{必要非充分}}{\text{充分非必要}}{\text{充分必要}}{\text{既非充分也非必要}}
+
+\method{从三列推两列}若 $Q$ 成立，则 $M=(\alpha_1,\alpha_2,\alpha_3)$ 为可逆方阵。对任意 $k,l$，
+\[
+ (\alpha_1+k\alpha_3,\alpha_2+l\alpha_3)
+ =M\mat{1&0\\0&1\\k&l}.
+\]
+右侧第二个因子有二阶非零子式，秩为 $2$。左乘 $M$ 不改变秩，故 $P$ 成立。
+
+\method{反向检验}取 $\alpha_1=e_1,\alpha_2=e_2,\alpha_3=0$，则无论参数怎样取，两列总是 $e_1,e_2$，但三列含零向量，线性相关。
+
+\ans $Q\Rightarrow P$，$P\not\Rightarrow Q$，故选 \textbf{A}。
+
+\note 反例要同时满足所有 $k,l$ 的要求。只取 $k=l=0$ 只能检验原来的前两个向量，不能代替整个条件 $P$。
+
+\lesson{097}{BV1LE421j7Cs}{两组三维向量等价的全部参数}
+\question 已知
+\[
+ \begin{aligned}
+ \alpha_1&=(1+a,1,1)\T,&\alpha_2&=(1,1+a,1)\T,\\
+ \alpha_3&=(1,1,1+a)\T,&\alpha_4&=(0,3,a)\T.
+ \end{aligned}
+\]
+若 $(\alpha_1,\alpha_2,\alpha_3)$ 与 $(\alpha_1,\alpha_2,\alpha_4)$ 等价，实数 $a$ 的范围是哪个集合？
+\opts{\R}{\R\setminus\{0\}}{\R\setminus\{0,1\}}{\R\setminus\{1\}}
+
+\sol 将四列同时行化简。先交换第一、三行，用新的第一行消去下面两行的首项，再将第二行加到第三行，得到
+\[
+ \mat{1+a&1&1&0\\1&1+a&1&3\\1&1&1+a&a}
+ \ \longrightarrow\
+ \mat{1&1&1+a&a\\0&a&-a&3-a\\0&0&-a(a+3)&(1-a)(a+3)}.
+\]
+其中最后一行可取为原第一行减去 $(1+a)$ 倍原第三行，再加上新的第二行。
+
+\method{分类}$a\notin\{-3,0,1\}$ 时两组秩都是 $3$，均张成 $\R^3$。$a=-3$ 时最后一行全零，公共的前两列独立，两组都张成同一平面。
+
+$a=0$ 时第一组秩为 $1$，第二组秩为 $2$。$a=1$ 时第一组秩为 $3$，第二组秩为 $2$。这两种情况均不等价。
+
+\ans $\boxed{a\ne0,\quad a\ne1}$，选 \textbf{C}。
+
+\note 两组同秩还要检查是否同空间。$a=-3$ 能保留，关键在于两列公共向量已经张成了各自的空间。
+
+\lesson{098}{BV1Ms421K7TH}{将一个新向量换成两向量之差}
+\question 设三组向量为
+\[
+ \begin{aligned}
+ \mathrm{I}&=(\alpha_1,\alpha_2,\alpha_3),\\
+ \mathrm{II}&=(\alpha_1,\alpha_2,\alpha_3,\alpha_4),\\
+ \mathrm{III}&=(\alpha_1,\alpha_2,\alpha_3,\alpha_5).
+ \end{aligned}
+\]
+已知 $r(\mathrm{I})=r(\mathrm{II})=3$，$r(\mathrm{III})=4$。证明 $r(\alpha_1,\alpha_2,\alpha_3,\alpha_4-\alpha_5)=4$。
+
+\sol 第一组线性无关，加入 $\alpha_4$ 后秩不变，故存在唯一的三个系数满足
+\[
+ \alpha_4=k_1\alpha_1+k_2\alpha_2+k_3\alpha_3.
+\]
+用第三组作参照，把所求矩阵表示成
+\[
+ (\alpha_1,\alpha_2,\alpha_3,\alpha_4-\alpha_5)
+ =\mathrm{III}\mat{1&0&0&k_1\\0&1&0&k_2\\
+ 0&0&1&k_3\\0&0&0&-1}.
+\]
+右侧方阵行列式为 $-1$，可逆，故乘积的秩等于第三组的秩 $4$。
+
+\note 也可记前三个向量的张成空间为 $U$。已知 $\alpha_4\in U$、$\alpha_5\notin U$。若 $\alpha_4-\alpha_5\in U$，作差就会推出 $\alpha_5\in U$，矛盾。参见\see{030}。
+
+\lesson{099}{BV1cT421y72A}{三个公共正交向量的秩}
+\question $\alpha_1,\alpha_2,\alpha_3$ 与 $\beta_1,\beta_2,\beta_3$ 均为四维非零列向量。前三个 $\alpha_i$ 线性无关，每个 $\beta_j$ 都与全部 $\alpha_i$ 正交。求 $r(\beta_1,\beta_2,\beta_3)$。
+
+\sol 把九个内积条件按 $j$ 分成三组。对每个 $j=1,2,3$，
+\[
+ \alpha_1\T\beta_j=\alpha_2\T\beta_j=\alpha_3\T\beta_j=0.
+\]
+将三个行向量叠起来，令
+\[
+ A=\mat{\alpha_1\T\\\alpha_2\T\\\alpha_3\T}.
+\]
+则 $A\beta_j=0$。由于 $r(A)=3$，齐次方程 $Ax=0$ 的解空间维数为 $4-3=1$。三个 $\beta_j$ 都落在这条过原点的直线上，故秩不超过 $1$。
+
+又因 $\beta_1\ne0$，它们的秩至少为 $1$，两边合起来得
+\[
+ \boxed{r(\beta_1,\beta_2,\beta_3)=1}.
+\]
+\note 题中没有说 $\beta_j$ 彼此正交。它们都垂直于同一个三维子空间，彼此反而成比例。可以对照\see{029}。
+
+\groupname{线性方程组与解空间}
+\lesson{100}{BV1VC411E74X}{齐次与非齐次方程的解有何联系}
+\question 设 $A$ 为线性方程组的系数矩阵。以下哪个命题正确？
+\opt{A}{$Ax=b$ 有唯一解当且仅当 $|A|\ne0$。}
+\opt{B}{若 $Ax=0$ 只有零解，则 $Ax=b$ 有唯一解。}
+\opt{C}{若 $Ax=0$ 有非零解，则 $Ax=b$ 有无穷多解。}
+\opt{D}{若 $Ax=b$ 有两个不同的解，则 $Ax=0$ 有非零解。}
+
+\sol 若 $Ax_1=Ax_2=b$ 且 $x_1\ne x_2$，则
+\[
+ A(x_1-x_2)=b-b=0,\qquad x_1-x_2\ne0.
+\]
+这正是 D 的结论，故选 \textbf{D}。
+
+\method{其余选项}题目没有限定 $A$ 是方阵，A 中的行列式可能无定义。设未知数个数为 $n$，唯一解的条件是
+\[
+ r(A)=r(A,b)=n.
+\]
+B 的前提只能推出 $r(A)=n$。例如 $A=(1,0)\T$、$b=(0,1)\T$，非齐次方程无解。C 的前提只能推出 $r(A)<n$，取 $A=O$、$b\ne0$ 仍然无解。
+
+\note 先用增广矩阵判断是否相容，再看 $n-r(A)$ 个自由变量。齐次方程的解描述了非齐次方程中两个解的差，不能单独保证特解存在。
+
+\lesson{101}{BV1vC411E7VV}{从三个非齐次解中找出两个方向}
+\question $A$ 是 $4\times3$ 矩阵，$\eta_1,\eta_2,\eta_3$ 是非齐次方程 $Ax=\beta$ 的三个线性无关的解。令 $u=\eta_2-\eta_1$、$v=\eta_3-\eta_1$，$k_1,k_2$ 为任意常数。哪个式子是通解？
+\opt{A}{$(\eta_2+\eta_3)/2+k_1u$。}
+\opt{B}{$(\eta_2-\eta_3)/2+k_1u$。}
+\opt{C}{$(\eta_2+\eta_3)/2+k_1u+k_2v$。}
+\opt{D}{$(\eta_2-\eta_3)/2+k_1u+k_2v$。}
+
+\sol 由 $A\eta_i=\beta$，两解的平均仍是特解，两解的差属于齐次解空间，故 B、D 缺少非齐次特解。
+
+再看 $u,v$ 是否独立。由
+\[
+ (u,v)=(\eta_1,\eta_2,\eta_3)\mat{-1&-1\\1&0\\0&1}
+\]
+及左侧因子可逆可知 $r(u,v)=2$。又因 $\beta\ne0$，$A\ne O$，故
+\[
+ 2\le\dim\ker A=3-r(A)\le2.
+\]
+于是 $u,v$ 恰为基础解系，通解需两个任意常数，选 \textbf{C}。
+
+\note 非齐次方程的三个解本身不能作为对应齐次方程的基础解系。对 $\sum c_i\eta_i$，系数和为 $1$ 时得到特解，为 $0$ 时得到齐次解。
+
+\lesson{102}{BV13x4y1q7NM}{从列之间的等式直接读出零空间}
+\question $A=(\alpha_1,\alpha_2,\alpha_3)$ 是三阶矩阵。已知 $\alpha_2,\alpha_3$ 线性无关，且 $\alpha_1=\alpha_2+\alpha_3$，求 $Ax=0$ 的通解。
+
+\sol 后两列独立，第一列能由它们表示，所以 $r(A)=2$。基础解系含 $3-2=1$ 个向量。
+
+将已知等式移项，
+\[
+ \alpha_1-\alpha_2-\alpha_3=0
+ \quad\Longleftrightarrow\quad
+ (\alpha_1,\alpha_2,\alpha_3)\mat{1\\-1\\-1}=0.
+\]
+由此得到一个非零解，已经足够张成一维解空间。通解为
+\[
+ \boxed{x=k(1,-1,-1)\T,\quad k\in\R}.
+\]
+
+\method{直接核验}任取解 $x$，将第一列替换为两列之和，有
+\[
+ (x_1+x_2)\alpha_2+(x_1+x_3)\alpha_3=0.
+\]
+后两列独立，故 $x_2=x_3=-x_1$，没有遗漏其他方向。
+
+\note 列的线性关系对应齐次方程的解。先由秩确定需要几个方向，才知道找到一个非零解是否足够。
+
+\lesson{103}{BV1P1421r7Kb}{已知两个零空间向量反选系数矩阵}
+\question 要使 $\alpha_1=(1,0,2)\T$、$\alpha_2=(0,1,-1)\T$ 都是 $Ax=0$ 的解，以下哪个矩阵可作为 $A$？
+\opts{\sm{-2&1&1\\4&-2&-2}}{\sm{2&0&1\\0&1&1}}{\sm{-2&0&1\\4&0&-2}}{\sm{-1&0&2\\0&1&-1}}
+
+\sol 两个向量线性无关，故 $3-r(A)\ge2$，即 $r(A)\le1$。B、D 各有两个线性无关的行，先排除。
+
+A、C 中的第二行都是第一行的 $-2$ 倍，只需检验第一行。对于 A，
+\[
+ (-2,1,1)\alpha_1=-2+2=0,\qquad
+ (-2,1,1)\alpha_2=1-1=0.
+\]
+对于 C，$(-2,0,1)\alpha_2=-1\ne0$。所以选 \textbf{A}。
+
+\method{反求行向量}若某一行为 $(u,v,w)$，则两次正交要求
+\[
+ u+2w=0,\quad v-w=0,
+ \qquad (u,v,w)=w(-2,1,1).
+\]
+每一行都应满足这一形式。
+
+\note 由两个已知解得到的是秩的上界。若选项中允许零矩阵，它也会把这两个向量映为零。题目没有说它们构成整个基础解系。
+
+\lesson{104}{BV14s421K7wr}{用原矩阵的列构造伴随方程的基}
+\question 四阶矩阵 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$ 满足 $Ax=0$ 的一个基础解系仅含 $(0,0,1,1)\T$。下列哪组可以作为 $A^*x=0$ 的基础解系？
+\opts{\alpha_1,\alpha_3}{\alpha_1,\alpha_2}{\alpha_1,\alpha_2,\alpha_3}{\alpha_2,\alpha_3,\alpha_4}
+
+\sol 由 $4-r(A)=1$ 得 $r(A)=3$。此时 $|A|=0$ 且 $r(A^*)=1$，故
+\[
+ \dim\ker A^*=4-1=3.
+\]
+A、B 的向量个数都不够。又因
+\[
+ A^*A=|A|E=O,
+\]
+每个 $\alpha_j$ 都是 $A^*x=0$ 的解。
+
+已知基础解给出 $\alpha_3+\alpha_4=0$，因此 D 中含有成比例的两列。去掉第四列不会降低 $A$ 的秩，前三列仍有秩 $3$，恰好构成一组基。选 \textbf{C}。
+
+\note 当 $r(A)=n-1$ 时，$\im A\subseteq\ker A^*$，两者维数又同为 $n-1$，故它们相等。可直接在 $A$ 的列中选择极大无关组。参见\see{018}。
+
+\lesson{105}{BV1jE421L7Hm}{含参数的三角形换基矩阵}
+\question $\alpha_1,\alpha_2,\alpha_3$ 是 $Ax=0$ 的一个基础解系。令
+\[
+ \beta_1=\alpha_1,\quad \beta_2=\alpha_1+t\alpha_2,\quad
+ \beta_3=\alpha_1+\alpha_2+t\alpha_3.
+\]
+实数 $t$ 满足什么条件时，$\beta_1,\beta_2,\beta_3$ 也构成基础解系？
+
+\sol 每个 $\beta_i$ 都是齐次解的线性组合，因而属于 $\ker A$。新组与原组向量个数相同，只需检验线性无关性。
+\[
+ (\beta_1,\beta_2,\beta_3)
+ =(\alpha_1,\alpha_2,\alpha_3)
+ \underbrace{\mat{1&1&1\\0&t&1\\0&0&t}}_{C}.
+\]
+原组列满秩，所以新组的秩等于 $r(C)$。由三角行列式
+\[
+ |C|=1\cdot t\cdot t=t^2
+\]
+可知充要条件为 $\boxed{t\ne0}$。若 $t=0$，前两个新向量相等，也能直接看出相关。
+
+\note 判断基础解系需核对三件事。各向量代入方程为解，向量个数等于解空间维数，且它们线性无关。换基矩阵可逆只解决最后的独立性问题。
+
+\lesson{106}{BV1sb42187Dd}{对角元含参数的三元齐次方程}
+\question 求 $\lambda$ 使下列方程组有非零解，并求相应通解。
+\[
+ \begin{cases}
+ \lambda x_1+x_2+x_3=0,\\
+ x_1+\lambda x_2+x_3=0,\\
+ x_1+x_2+\lambda x_3=0.
+ \end{cases}
+\]
+\sol 设系数矩阵为 $A$。非零解存在当且仅当 $|A|=0$。按课堂行变换，先交换第一、三行，再消去第一列下方两项，把第二行加到第三行，得
+\[
+ A\ \longrightarrow\
+ \mat{1&1&\lambda\\0&\lambda-1&1-\lambda\\
+ 0&0&-(\lambda-1)(\lambda+2)}.
+\]
+计入换行的符号，$|A|=(\lambda-1)^2(\lambda+2)$，故 $\boxed{\lambda=1\ \text{或}\ -2}$。
+
+\method{补算通解}视频在求出参数后结束。$\lambda=1$ 时三个方程重合，只有 $x_1+x_2+x_3=0$，故
+\[
+ x=s(-1,1,0)\T+t(-1,0,1)\T,\qquad s,t\in\R.
+\]
+$\lambda=-2$ 时第二行给出 $x_2=x_3$，第一行给出 $x_1=x_3$，故
+\[
+ x=t(1,1,1)\T,\quad t\in\R.
+\]
+\note 需要继续求通解时，阶梯形比单独算出行列式更方便。消元途中不要直接除以 $\lambda-1$，否则会漏掉二维解空间。
+
+\lesson{107}{BV1WM4m1d7ys}{新增一列后怎样构造通解}
+\question 设 $\alpha_1,\ldots,\alpha_4,\beta$ 都是四维列向量。令 $A=(\alpha_1,\ldots,\alpha_4)$，已知 $Ax=\beta$ 的通解为
+\[
+ (4,-1,0,3)\T+k(-2,3,1,0)\T,\qquad k\in\R.
+\]
+求 $B=(\alpha_1+\beta,\alpha_1,\alpha_2,\alpha_3,\alpha_4)$ 对应方程 $By=\beta$ 的通解。
+
+\sol 原方程有一个自由参数，故 $r(A)=4-1=3$。因 $\beta$ 能由 $A$ 的列表示，新增一列没有改变秩，故 $r(B)=3$，而 $B$ 有五列，需要两个独立的齐次解。
+
+在原特解前面添 $0$，得 $p=(0,4,-1,0,3)\T$，满足 $Bp=\beta$。
+
+\method{补出两个方向}同样在原齐次解前添 $0$，得
+\[
+ u=(0,-2,3,1,0)\T.
+\]
+再由 $\beta=4\alpha_1-\alpha_2+3\alpha_4$，知新列满足
+\[
+ (\alpha_1+\beta)-5\alpha_1+\alpha_2-3\alpha_4=0.
+\]
+所以 $v=(1,-5,1,0,-3)\T$ 也满足 $Bv=0$。由于 $u\ne0$，而 $u_1=0,\ v_1=1$，两向量不成比例，故线性无关。通解为
+\[
+ \boxed{y=p+su+tv,\qquad s,t\in\R}.
+\]
+\note 课上给出了秩与特解。补求第二个方向时，可直接把新列与原列之间的依赖关系写成系数向量。
+
+\lesson{108}{BV1Xw4m1X73Q}{由三个独立解限制增广矩阵的秩}
+\question 已知方程组
+\[
+ \begin{cases}
+ x_1+3x_2+2x_3+x_4=1,\\
+ x_2+ax_3-ax_4=-1,\\
+ x_1+2x_2+3x_4=b
+ \end{cases}
+\]
+有三个线性无关的解。（1）证明系数矩阵 $A$ 的秩为 $2$。（2）求 $a,b$ 和方程组的通解。
+
+\method{第一问}记三个解为 $p,q,r$，则 $q-p,r-p$ 都是齐次解。若 $s(q-p)+t(r-p)=0$，则
+\[
+ -(s+t)p+sq+tr=0\quad\Rightarrow\quad s=t=0.
+\]
+因此 $4-r(A)\ge2$。而左上二阶子式为 $1$，故 $r(A)\ge2$。得到 $r(A)=2$。
+
+\method{第二问}对增广矩阵作 $R_3\gets R_3-R_1+R_2$，得
+\[
+ \left(\begin{array}{cccc|r}
+ 1&3&2&1&1\\0&1&a&-a&-1\\0&0&a-2&2-a&b-2
+ \end{array}\right).
+\]
+原方程有解，增广矩阵也秩为 $2$，最后一行必须为零，所以 $\boxed{a=b=2}$。
+
+\method{补算通解}取 $x_3=s,x_4=t$，回代得
+\[
+ x=\mat{4\\-1\\0\\0}+s\mat{4\\-2\\1\\0}+t\mat{-7\\2\\0\\1},\qquad s,t\in\R.
+\]
+\note 系数矩阵的秩控制自由变量数，增广矩阵的秩还限制右端常数。只检查左块会漏掉 $b$。
+
+\lesson{109}{BV1iM4m1Z7aB}{解空间包含与秩不等式}
+\question 设 $A,B$ 均为 $m\times n$ 矩阵。判断下列命题的真假。
+\opt{1}{$Ax=0$ 的解都是 $Bx=0$ 的解，则 $r(A)\ge r(B)$。}
+\opt{2}{$r(A)\ge r(B)$，则 $Ax=0$ 的解都是 $Bx=0$ 的解。}
+\opt{3}{$Ax=0$ 与 $Bx=0$ 同解，则 $r(A)=r(B)$。}
+\opt{4}{$r(A)=r(B)$，则 $Ax=0$ 与 $Bx=0$ 同解。}
+\opts{1,2}{1,3}{2,4}{3,4}
+
+\sol 若 $\ker A\subseteq\ker B$，则前者的一组基可由后者的一组基表示，因此
+\[
+ n-r(A)=\dim\ker A\le\dim\ker B=n-r(B).
+\]
+故命题 1 成立。若两方程同解，包含关系双向成立，故命题 3 也成立。
+
+\method{反例}取 $A=(1,0)$、$B=(0,1)$。二者秩均为 $1$，但
+\[
+ \ker A=\Span\{e_2\},\qquad \ker B=\Span\{e_1\}.
+\]
+向量 $e_2$ 满足第一个方程，却不满足第二个方程，故 2、4 同时被否定。选 \textbf{B}。
+
+\note 同维子空间若再有一方包含另一方，就可以判定相等。判断同解时，可先证明单向包含，再用相同的秩补足另一个方向。
+
+\lesson{110}{BV1bi421X7yB}{两个非齐次方程组的所有公共解}
+\question 以下两组方程有三个线性无关的公共解。求 $a,b$ 以及所有公共解。
+\[
+ \begin{cases}
+ x_1+x_2+x_3+x_4=-1,\\
+ 3x_1+2x_2+4x_3-2x_4=0,
+ \end{cases}
+ \quad
+ \begin{cases}
+ 4x_1+3x_2+5x_3-x_4=-1,\\
+ ax_1+x_2+3x_3+bx_4=1.
+ \end{cases}
+\]
+
+\method{第一问}合并四行，记系数矩阵为 $A$。由三个独立公共解作差，得到两个独立齐次解，故 $4-r(A)\ge2$。左上二阶子式为 $-1$，可知系数矩阵和增广矩阵的秩都为 $2$。
+
+第三行等于前两行之和。用第一、二行消去第四行前两项，整理增广矩阵得
+\[
+ \left(\begin{array}{rrrr|r}
+ 1&1&1&1&-1\\0&-1&1&-5&3\\
+ 0&0&4-2a&b+4a-5&4-2a\\0&0&0&0&0
+ \end{array}\right).
+\]
+最后一个可能非零的行必须全零，故 $\boxed{a=2,\ b=-3}$。
+
+\method{第二问\quad 补算公共解}取 $x_3=s,x_4=t$，由第二行得 $x_2=-3+s-5t$，再由第一行得 $x_1=2-2s+4t$。因此
+\[
+ x=\mat{2\\-3\\0\\0}+s\mat{-2\\1\\1\\0}+t\mat{4\\-5\\0\\1},\quad s,t\in\R.
+\]
+\note 公共解要同时满足全部方程。这里的两个方向分别代入四行都给零，特解代入则得到 $(-1,0,-1,1)\T$。作差的独立性证明见\see{108}。
+
+\lesson{111}{BV1px4y1W74S}{两个齐次方程组同解的参数}
+\question 2005 年数学三。下列方程组同解，求 $a,b,c$。
+\[
+ \mathrm I\ \begin{cases}
+ x_1+2x_2+3x_3=0,\\
+ 2x_1+3x_2+5x_3=0,\\
+ x_1+x_2+ax_3=0,
+ \end{cases}
+ \quad
+ \mathrm{II}\ \begin{cases}
+ x_1+bx_2+cx_3=0,\\
+ 2x_1+b^2x_2+(c+1)x_3=0.
+ \end{cases}
+\]
+\sol 第二组只有两行，三个未知量，必有非零解。第一组的系数矩阵可行化简为
+\[
+ \mat{1&2&3\\0&1&1\\0&0&a-2},
+\]
+故 $a=2$，再化至最简形得到非零行 $(1,0,1)$、$(0,1,1)$，通解是 $t(-1,-1,1)\T$。
+
+第二组用第二行减第一行的两倍，得到
+\[
+ \mat{1&b&c\\0&b^2-2b&1-c}.
+\]
+为使两组的非零最简行相同，必须满足
+\[
+ c-b=1,\qquad b^2-2b=1-c\ne0.
+\]
+代入得 $b^2-b=0$。$b=0$ 会使第二行全零，舍去。$b=1$ 时 $c=2$，两组同解，故 $\boxed{(a,b,c)=(2,1,2)}$。
+
+\note 只把第一组通解代入第二组会多出 $(b,c)=(0,1)$。这一组参数只满足单向包含，第二组会多出一个自由方向。
+
+\groupname{特征值、相似与对角化}
+\lesson{112}{BV1Tz421274J}{由缩放正交条件求伴随矩阵的特征值}
+\question 四阶方阵 $A$ 满足
+\[
+ |\sqrt2 E+A|=0,\qquad AA\T=2E,\qquad |A|<0.
+\]
+求 $A^*$ 的一个特征值。
+
+\sol 第一式表明存在 $v\ne0$ 使 $(\sqrt2 E+A)v=0$，即 $Av=-\sqrt2 v$。这里要注意特征值的负号。
+
+第二式两边取行列式，
+\[
+ |A|^2=|A||A\T|=|2E|=2^4=16.
+\]
+由 $|A|<0$ 可知 $|A|=-4$。于是 $A$ 可逆，$A^*=|A|A^{-1}$。对同一个 $v$，
+\[
+ A^*v=(-4)A^{-1}v
+ =\frac{-4}{-\sqrt2}v=2\sqrt2\,v.
+\]
+故所求的一个特征值为 $\boxed{2\sqrt2}$。
+
+\note 也可直接用 $A^*Av=|A|v$，将 $Av=\lambda v$ 代入得 $\lambda A^*v=|A|v$。只要 $\lambda\ne0$ 就能相除，求这个特征值无需列出其余三个特征值。
+
+\lesson{113}{BV1ot421T76t}{从相似矩阵的迹与行列式求参数}
+\question 已知
+\[
+ A=\mat{2&0&0\\0&0&1\\0&1&a},\qquad
+ B=\mat{2&0&0\\0&3&4\\0&-2&b}
+\]
+相似，求 $a,b$。
+
+\sol 沿第一行展开行列式，并比较主对角线之和。由相似所保持的两个量，
+\[
+ \begin{aligned}
+ |A|=|B|&\ \Longrightarrow\ -2=2(3b+8),\\
+ \tr A=\tr B&\ \Longrightarrow\ 2+a=2+3+b.
+ \end{aligned}
+\]
+第一式解得 $b=-3$，代入第二式得 $a=0$。因此
+\[
+ \boxed{a=0,\qquad b=-3}.
+\]
+
+\method{核验}代入以后，两矩阵右下角的二阶块都具有迹 $0$ 和行列式 $-1$，其特征多项式为 $\lambda^2-1$。连同第一维，两矩阵都有三个不同特征值 $2,1,-1$，均与 $\diag(2,1,-1)$ 相似。
+
+\note 已知相似时，可先用必要条件定出候选参数。若题目反过来要求证明相似，一般只比较迹与行列式还不够。
+
+\lesson{114}{BV19s421A7wj}{由平方和证明同解与秩相等}
+\question 设 $A$ 为 $n$ 阶实矩阵。证明（1）$Ax=0$ 与 $A\T Ax=0$ 同解。（2）$r(A)=r(A\T A)=r(AA\T)$。
+
+\method{第一问}若 $Ax=0$，则左乘 $A\T$ 立得 $A\T Ax=0$。
+
+反过来，若 $A\T Ax=0$，左乘 $x\T$，
+\[
+ 0=x\T A\T Ax=(Ax)\T(Ax).
+\]
+写 $Ax=(b_1,\ldots,b_n)\T$，则
+\[
+ b_1^2+\cdots+b_n^2=0.
+\]
+所有 $b_i$ 都是实数，只能逐个为零，因此 $Ax=0$。两个方向都已证明。
+
+\method{第二问}同解意味着零空间维数相同，即
+\[
+ n-r(A)=n-r(A\T A).
+\]
+所以 $r(A)=r(A\T A)$。再把刚证出的等式用于 $A\T$，
+\[
+ r(A)=r(A\T)=r\big((A\T)\T A\T\big)=r(AA\T).
+\]
+\note 不能直接约去最左边的 $A\T$，因为题中没有假设它可逆。证明中真正用到实数条件的是平方和为零的那一步。相同证法也适用于实长方矩阵。
+
+\lesson{115}{BV13M4m1k7eH}{寻找与二阶上三角矩阵相似的矩阵}
+\question 矩阵 $M=\sm{1&1\\0&2}$ 与下列哪个矩阵相似？
+\opts{\sm{-1&3\\0&-2}}{\sm{2&2\\1&1}}{\sm{1&1\\2&0}}{\sm{1&0\\1&2}}
+
+\sol $M$ 的特征值为 $1,2$，行列式为 $2$，迹为 $3$。
+
+\method{排除}A 为上三角矩阵，对角元为 $-1,-2$，特征值不符。B、C 的行列式分别为
+\[
+ 2\cdot1-2\cdot1=0,\qquad
+ 1\cdot0-1\cdot2=-2,
+\]
+都与 $M$ 的行列式不同。
+
+\method{确认}D 为下三角矩阵，特征值是 $1,2$。两矩阵均有两个不同的特征值，均能相似对角化为 $\diag(1,2)$，故选 \textbf{D}。
+
+\note A 与原矩阵的行列式也相等，说明单个不变量只能用来排除选项。这里确认相似还用到了两个特征值互异。
+
+\lesson{116}{BV11T421U752}{重根出现时检验特征空间维数}
+\question 例 5.14，讲义第 179 页。判定实参数 $a$ 取何值时下列矩阵可对角化。
+\[
+ A=\mat{1&0&2\\0&1&4\\a+5&-a-2&2a}.
+\]
+\sol 沿前两行的零元展开并提取 $\lambda-1$，
+\[
+ \begin{aligned}
+ |\lambda E-A|
+ &=(\lambda-1)[(\lambda-1)(\lambda-2a)+2a-2]\\
+ &=(\lambda-1)(\lambda-2)(\lambda-2a+1).
+ \end{aligned}
+\]
+特征值为 $1,2,2a-1$。若 $a\notin\{1,\tfrac32\}$，三个根互异，矩阵可对角化。
+
+\method{当 $a=1$}特征值 $1$ 为二重根，
+\[
+ E-A=\mat{0&0&-2\\0&0&-4\\-6&3&-1}
+\]
+秩为 $2$，特征空间维数 $3-2=1<2$，不可对角化。
+
+\method{当 $a=\frac32$}特征值 $2$ 为二重根。$2E-A$ 的左上二阶子式为 $1$，且自身行列式为零，故秩也为 $2$，仍不可对角化。
+
+\ans 可对角化当且仅当 $\boxed{a\notin\{1,\tfrac32\}}$。
+
+\note 只须逐一检查重根的几何重数 $n-r(\lambda E-A)$ 能否达到代数重数。无需为每一个单根都算出特征向量。
+
+\lesson{117}{BV1Tf421d7bx}{对称矩阵与指定对角阵相似的条件}
+\question 例 5.16，讲义第 181 页，2013 年数学一、二、三。求
+\[
+ A=\mat{1&a&1\\a&b&a\\1&a&1},\qquad B=\diag(2,b,0)
+\]
+相似的充要条件。
+\opts{a=0,\ b=2}{a=0,\ b\in\R}{a=2,\ b=0}{a=2,\ b\in\R}
+
+\sol 两个矩阵均为实对称矩阵，均可正交对角化。所以它们相似当且仅当特征值及重数完全一致。
+
+在 $\lambda E-A$ 中作 $R_3\gets R_3-R_1$，再作 $C_3\gets C_3+C_1$，沿第三行展开，
+\[
+ \begin{aligned}
+ |\lambda E-A|
+ &=\dett{\lambda-1&-a&\lambda-2\\-a&\lambda-b&-2a\\-\lambda&0&0}\\
+ &=\lambda[(\lambda-2)(\lambda-b)-2a^2].
+ \end{aligned}
+\]
+而 $|\lambda E-B|=\lambda(\lambda-2)(\lambda-b)$。比较多项式得 $a=0$，对 $b$ 没有额外约束。选 \textbf{B}。
+
+\note 也可将 $B$ 已知的非零根 $2$ 代入 $A$ 的特征多项式，得 $-4a^2=0$。再令 $a=0$ 验证充分性。这种代入法也覆盖 $b=0$ 或 $b=2$ 的情形。
+
+\lesson{118}{BV1Cz421Y7YQ}{相似变换再转置后的特征向量}
+\question 例 5.22，讲义第 185 页。$A$ 为 $n$ 阶实对称矩阵，$P$ 可逆，$A\alpha=\lambda\alpha$ 且 $\alpha\ne0$。下列哪个向量必为 $(PAP^{-1})\T$ 属于 $\lambda$ 的特征向量？
+\opts{P^{-1}\alpha}{P\T\alpha}{P\alpha}{(P\T)^{-1}\alpha}
+
+\sol 转置乘积时颠倒因子的顺序，再利用 $A\T=A$，
+\[
+ (PAP^{-1})\T=(P^{-1})\T A\T P\T=(P\T)^{-1}AP\T.
+\]
+为了能直接使用 $A\alpha=\lambda\alpha$，希望待求向量 $v$ 满足 $P\T v=\alpha$。于是取 $v=(P\T)^{-1}\alpha$，它非零，并且
+\[
+ \begin{aligned}
+ (PAP^{-1})\T v
+ &=(P\T)^{-1}AP\T(P\T)^{-1}\alpha\\
+ &=(P\T)^{-1}A\alpha\\
+ &=\lambda(P\T)^{-1}\alpha=\lambda v.
+ \end{aligned}
+\]
+所以选 \textbf{D}。
+
+\note 记住一个通式即可。若 $B=S^{-1}AS$，则 $A$ 的特征向量 $\alpha$ 对应 $B$ 的特征向量 $S^{-1}\alpha$。本题中的 $S$ 等于 $P\T$。
+
+\lesson{119}{BV1ey41187C9}{高等数学下册的期末复习}
+\talk 本条是大一下学期期末复习建议，讨论的是《高等数学》下册。视频没有给出计算题或证明题。
+
+\method{先确定各章重点}下册内容较多。复习第一遍时，先逐章列出常考知识点，再找出每个知识点通常以哪类题出现。按期末考试的难度选例题，优先覆盖常见考法。
+
+\method{从一道例题提取解法}听完例题后，分别写清三个问题。
+\begin{enumerate}
+ \item 题目给了哪些条件，要求求出或证明什么？
+ \item 哪个条件允许使用相应的公式、定理或计算方法？
+ \item 从第一步到写出结果，必须经过哪些运算或推理？
+\end{enumerate}
+
+\method{用练习检查掌握程度}每一类题选几道配套练习，独立把过程写完。若换了题面就无从下手，回看原例题中决定方法的条件。若能选对方法却算不完，则重做相应的运算步骤。
+
+\note 视频建议尽早安排复习，把听完例题后的整理和配套练习都算进复习时间。复习的目标是遇到同类题时，能够独立写出完整解题过程。
+
+\lesson{120}{BV167421Z75k}{相似矩阵的多项式与交换乘积}
+\question 已知 $A\sim B$ 且 $A$ 可逆，以下哪项错误？
+\opt{A}{$\lambda E-A=\lambda E-B$。}
+\opt{B}{$|\lambda E-A|=|\lambda E-B|$。}
+\opt{C}{$A^3\sim B^3$。}
+\opt{D}{$AB\sim BA$。}
+
+\sol 设 $P^{-1}AP=B$。由
+\[
+ \lambda E-B=P^{-1}(\lambda E-A)P
+\]
+知两矩阵相似，故行列式相等，B 成立。若 A 也恒成立就必有 $A=B$，但 $\diag(1,2)$ 与 $\diag(2,1)$ 相似且不相等，所以选 \textbf{A}。
+
+\method{验证 C}相邻的 $P$ 和 $P^{-1}$ 依次相消，
+\[
+ B^3=(P^{-1}AP)^3=P^{-1}A^3P.
+\]
+
+\method{验证 D}直接把可逆的 $A$ 作为相似变换矩阵，
+\[
+ A^{-1}(AB)A=BA.
+\]
+这一步只用到 $A$ 可逆。
+
+\note 多项式运算保相似，即 $f(B)=P^{-1}f(A)P$。特征矩阵相似与特征矩阵相等是两个不同的命题，读题时要看清是否有行列式符号。
+
+\lesson{121}{BV1eT421q7tu}{三重特征值相同时如何筛选}
+\question 下列矩阵中，哪个与 $J=\sm{2&1&0\\0&2&1\\0&0&2}$ 相似？
+\opts{\sm{2&1&-1\\0&2&1\\0&0&2}}{\sm{2&0&-1\\0&2&1\\0&0&2}}{\sm{2&1&-1\\0&2&0\\0&0&2}}{\sm{2&0&-1\\0&2&0\\0&0&2}}
+
+\sol 四个选项和 $J$ 都是上三角矩阵，特征值都是三重的 $2$，仅看特征值无法区分。若 $J\sim M$，则 $J-2E\sim M-2E$，后两者必同秩。
+\[
+ J-2E=\mat{0&1&0\\0&0&1\\0&0&0},\qquad r(J-2E)=2.
+\]
+各选项减去 $2E$ 后，A 有两列独立，B、D 都只剩一列非零，C 只有一行非零，四个秩依次为 $2,1,1,1$，故只剩 \textbf{A}。
+
+\method{验证相似}记选项 A 为 $M$。取
+\[
+ P=\mat{1&0&0\\0&1&-1\\0&0&1},\qquad |P|=1.
+\]
+逐列相乘可得 $JP=PM$，从而 $P^{-1}JP=M$。
+
+\note 当所有候选矩阵都有相同重根时，比较 $r(M-\lambda E)$ 可以区分特征空间维数。一般情形下，单独比较一个秩未必能证明相似。
+
+\lesson{122}{BV1ty411b7sb}{二重特征值的两种来源}
+\question 已知
+\[
+ A=\mat{4&-3&-1\\a&5&1\\2&-3&1}
+\]
+有一个二重特征值，求 $a$ 并讨论 $A$ 能否相似对角化。
+
+\sol 在 $\lambda E-A$ 中先作 $R_3\gets R_3-R_1$，再作 $C_3\gets C_3+C_1$，沿第三行展开，得
+\[
+ \begin{aligned}
+ |\lambda E-A|&=\dett{\lambda-4&3&\lambda-3\\-a&\lambda-5&-a-1\\2-\lambda&0&0}\\
+ &=(\lambda-2)(\lambda^2-8\lambda+18+3a).
+ \end{aligned}
+\]
+令二次因子为 $q(\lambda)$。
+
+\method{情形一\quad 与已知的一次因子重合}$q(2)=6+3a=0$，故 $a=-2$。此时特征多项式为 $(\lambda-2)^2(\lambda-6)$。$2E-A$ 的三行成比例，秩为 $1$，故特征值 $2$ 有两个独立特征向量，\textbf{可对角化}。
+
+\method{情形二\quad 二次因子自身有重根}令 $\Delta=64-4(18+3a)=0$，解得 $a=-\frac23$。这时特征多项式为 $(\lambda-2)(\lambda-4)^2$。$4E-A$ 的左上二阶子式为 $-2$，故秩为 $2$。特征值 $4$ 的特征空间只有一维，\textbf{不可对角化}。
+
+\note 将已知根代入余下因子和令余下因子的判别式为零，两项检查缺一不可。两种情形都没有产生三重根。
+
+\lesson{123}{BV1hr421c7ef}{按指定顺序排列特征向量}
+\question $A$ 为三阶矩阵，$\alpha_1$ 属于特征值 $2$，$\alpha_2,\alpha_3$ 是属于 $-1$ 的两个线性无关的特征向量。选出满足 $P^{-1}AP=\diag(-1,2,-1)$ 的可逆矩阵 $P$。
+\opt{A}{$(\alpha_1+\alpha_2,\alpha_3,-\alpha_1)$。}
+\opt{B}{$(\alpha_2+\alpha_3,2\alpha_2,-\alpha_1)$。}
+\opt{C}{$(\alpha_1+\alpha_2,-\alpha_1,\alpha_3)$。}
+\opt{D}{$(\alpha_2+\alpha_3,-\alpha_1,2\alpha_2)$。}
+
+\sol 写 $P=(p_1,p_2,p_3)$，则 $AP=P\diag(-1,2,-1)$ 要求
+\[
+ Ap_1=-p_1,\qquad Ap_2=2p_2,\qquad Ap_3=-p_3.
+\]
+第二列必须属于特征值 $2$，排除 A、B。C 的第一列把两个不同特征值的向量相加，有
+\[
+ A(\alpha_1+\alpha_2)=2\alpha_1-\alpha_2\ne-(\alpha_1+\alpha_2).
+\]
+D 中第一列和第三列都属于 $-1$，它们在基 $\alpha_2,\alpha_3$ 下的坐标行列式为 $\dett{1&2\\1&0}=-2$，故线性无关。第二列来自另一特征空间，三列合起来仍独立。选 \textbf{D}。
+
+\note 同一特征空间内可以自由换基，但要保留足够多的独立列。矩阵的列次序必须跟指定的对角元次序一致。
+
+\groupname{二次型、合同与正定性}
+\lesson{124}{BV1NJ4m1G7sF}{只有交叉项时两次换元配方}
+\question 用配方法求 $f(x_1,x_2,x_3)=2x_1x_2-4x_1x_3$ 的标准形，并写出相应的可逆线性变换。
+
+\method{第一次换元}原式中没有平方项。取 $x_1=y_1+y_2$、$x_2=y_1-y_2$、$x_3=y_3$，借平方差引入两个平方项，
+\[
+ \begin{aligned}
+ f&=2y_1^2-2y_2^2-4y_1y_3-4y_2y_3\\
+  &=2(y_1-y_3)^2-2(y_2+y_3)^2.
+ \end{aligned}
+\]
+
+\method{第二次换元}令 $z_1=y_1-y_3$、$z_2=y_2+y_3$、$z_3=y_3$，则标准形为
+\[
+ \boxed{f=2z_1^2-2z_2^2}.
+\]
+由 $y_1=z_1+z_3$、$y_2=z_2-z_3$、$y_3=z_3$ 得
+\[
+ \begin{aligned}
+ x&=\mat{1&1&0\\1&-1&0\\0&0&1}
+ \mat{1&0&1\\0&1&-1\\0&0&1}z\\
+ &=\boxed{\mat{1&1&0\\1&-1&2\\0&0&1}z}.
+ \end{aligned}
+\]
+两个变换合成后行列式为 $-2$，故可逆。
+
+\note $z_3$ 的平方系数为零，在标准形中可以省略，但在三维可逆变换中必须保留这个变量。对照\see{056}。
+
+\lesson{125}{BV1tf421X7Pf}{由特征值之和与积求规范形}
+\question 已知
+\[
+ f=x\T Ax=ax_1^2+2x_2^2-2x_3^2+2bx_1x_3,\quad b>0.
+\]
+实对称矩阵 $A$ 的特征值之和为 $1$，乘积为 $-12$。（1）求 $a,b$。（2）求 $f$ 的规范形。
+
+\method{第一问}交叉项系数平分到两个对称位置，
+\[
+ A=\mat{a&0&b\\0&2&0\\b&0&-2}.
+\]
+由 $\tr A=a+2-2=1$ 得 $a=1$。沿第二行展开行列式，
+\[
+ |A|=2(-2a-b^2)=-12\quad\Rightarrow\quad b^2=4.
+\]
+再由正性得 $\boxed{a=1,\ b=2}$。
+
+\method{第二问}代入并按第二行展开特征多项式，
+\[
+ \begin{aligned}
+ |\lambda E-A|&=(\lambda-2)[(\lambda-1)(\lambda+2)-4]\\
+ &=(\lambda-2)^2(\lambda+3).
+ \end{aligned}
+\]
+有两个正特征值、一个负特征值，因此规范形为
+\[
+ \boxed{f=y_1^2+y_2^2-y_3^2}.
+\]
+\note 正交变换给出的标准形可以写成 $2z_1^2+2z_2^2-3z_3^2$。进一步按 $\sqrt2,\sqrt2,\sqrt3$ 缩放三个变量，才得到上面的规范形。
+
+\lesson{126}{BV1Rx4y1E7qy}{对称性与顺序主子式联合选参}
+\question 已知
+\[
+ A=\mat{1&2&-1\\a+b&5&0\\-1&0&c}
+\]
+为正定矩阵。下列哪组 $(a,b,c)$ 符合条件？
+\opts{(1,2,1)}{(1,1,-1)}{(3,-1,2)}{(-1,3,8)}
+
+\sol 按本课的实对称正定矩阵定义，先要求 $A\T=A$，即 $a+b=2$，排除 A。由 $e_3\T Ae_3=c>0$，排除 B。
+
+在 $a+b=2$ 下，依次计算顺序主子式，
+\[
+ \begin{aligned}
+ D_1&=1,\\
+ D_2&=\dett{1&2\\2&5}=1,\\
+ D_3&=\dett{1&2&-1\\2&5&0\\-1&0&c}
+      =5c-4c-5=c-5.
+ \end{aligned}
+\]
+三者都大于零等价于 $c>5$。C 中 $c=2$ 不合要求，D 中 $a+b=2$ 且 $c=8$，选 \textbf{D}。
+
+\note 对角元全正只是必要条件。C 恰好说明这一点，虽然三个对角元都是正数，但三阶行列式为负。
+
+\lesson{127}{BV1uM4m1m7Nt}{四个平方项能否保证正定}
+\question 判断下列二次型是否正定。
+\[
+ f=(x_1-x_2)^2+(x_2+x_3)^2+(x_3+x_4)^2+(x_4+x_1)^2.
+\]
+
+\method{方法一\quad 检验换元}以四个括号里的线性式依次为 $y_1,\ldots,y_4$，则 $y=Cx$，其中
+\[
+ C=\mat{1&-1&0&0\\0&1&1&0\\0&0&1&1\\1&0&0&1}.
+\]
+第四行依次减去第一行、减去第二行、加上第三行，得到 $(0,0,0,2)$，故 $|C|=2$。因此 $x\ne0$ 时 $y\ne0$，必有 $f=\sum y_i^2>0$。
+
+\method{方法二\quad 顺序主子式}展开原式，二次型的实对称矩阵为
+\[
+ A=C\T C=\mat{2&-1&0&1\\-1&2&1&0\\0&1&2&1\\1&0&1&2}.
+\]
+四个顺序主子式依次为 $2,3,4,4$，最后一个也可由 $|C|^2=4$ 得到。故 $f$ 为\textbf{正定二次型}。
+
+\note 平方和首先给出非负性。要证明正定，还得排除某个非零 $x$ 使所有括号同时为零的可能。
+
+\lesson{128}{BV1Es421T7sh}{与实对角阵合同能推出什么}
+\question $n$ 阶实矩阵 $A$ 合同于 $\Lambda=\diag(\lambda_1,\ldots,\lambda_n)$，下列哪项必然成立？
+\opt{A}{$\lambda_1,\ldots,\lambda_n$ 就是 $A$ 的特征值。}
+\opt{B}{$\lambda_1\cdots\lambda_n=|A|$。}
+\opt{C}{$A$ 为正定矩阵。}
+\opt{D}{$A$ 为对称矩阵。}
+
+\sol 按合同的定义，存在可逆矩阵 $C$ 使 $C\T AC=\Lambda$。因此
+\[
+ A=(C\T)^{-1}\Lambda C^{-1}=(C^{-1})\T\Lambda C^{-1}.
+\]
+转置并用 $\Lambda\T=\Lambda$，
+\[
+ A\T=(C^{-1})\T\Lambda\T C^{-1}=A.
+\]
+所以选 \textbf{D}。
+
+\method{反例}取一阶矩阵 $A=(-1)$、$C=(2)$，则 $\Lambda=(-4)$。对角元 $-4$ 既不等于 $A$ 的特征值，也不等于 $|A|$，且 $A$ 非正定。A、B、C 均不必成立。
+
+\note 取行列式得到 $|\Lambda|=|C|^2|A|$。合同变换保持正、负惯性指数，未必保持每个特征值的大小。
+
+\lesson{129}{BV1Sz421h7EM}{从合同代表读出正负惯性指数}
+\question 实对称矩阵 $A$ 与
+\[
+ B=\mat{0&2&0\\2&3&0\\0&0&3}
+\]
+合同。求 $f=x\T Ax$ 的规范形。
+
+\sol 由惯性定律，$A$ 与 $B$ 的正、负惯性指数相同。利用 $B$ 的分块结构，
+\[
+ \begin{aligned}
+ |\lambda E-B|
+ &=(\lambda-3)\dett{\lambda&-2\\-2&\lambda-3}\\
+ &=(\lambda-3)(\lambda^2-3\lambda-4)\\
+ &=(\lambda-3)(\lambda-4)(\lambda+1).
+ \end{aligned}
+\]
+$B$ 有两个正特征值 $3,4$，一个负特征值 $-1$。因此 $A$ 的正惯性指数为 $2$，负惯性指数为 $1$，所求规范形为
+\[
+ \boxed{f=y_1^2+y_2^2-y_3^2}.
+\]
+
+\note 只求符号个数时，还可观察左上二阶块的行列式为 $-4$，两个实特征值异号，加上末尾正数 $3$ 即可。不能直接断言 $A$ 的特征值就是 $3,4,-1$。
+
+\lesson{130}{BV1DS411P7DL}{两组矩阵的合同与相似判别}
+\question 本讲两题共用以下选项，分别判断 $A$ 与 $B$ 的关系。
+\opts{\text{合同且相似}}{\text{合同但不相似}}{\text{不合同但相似}}{\text{既不合同也不相似}}
+
+\method{第一题\quad 2007 年数学一、二、三}
+\[
+ A=\mat{2&-1&-1\\-1&2&-1\\-1&-1&2},\qquad B=\diag(1,1,0).
+\]
+在 $|\lambda E-A|$ 中将第二、三行加到第一行，可提出行和 $\lambda$，再用第一列消去其余两列的首项，
+\[
+ |\lambda E-A|=\lambda\dett{1&0&0\\1&\lambda-3&0\\1&0&\lambda-3}
+ =\lambda(\lambda-3)^2.
+\]
+$A$ 的特征值是 $0,3,3$，$B$ 的是 $0,1,1$。二者正、负、零特征值个数相同，具体特征值不同，选 \textbf{B}。
+
+\method{第二题}
+\[
+ A=\mat{1&1&1\\1&1&1\\1&1&1},\qquad B=\diag(3,0,0).
+\]
+$A$ 实对称且秩为 $1$，只有一个非零特征值。由 $\tr A=3$ 知该值为 $3$。两矩阵有相同的特征值及重数，存在正交矩阵 $Q$ 使 $Q\T AQ=B$。又 $Q\T=Q^{-1}$，所以既合同又相似，选 \textbf{A}。
+
+\note 对实对称矩阵，相似要比较全部特征值及重数，合同只比较正、负及零的个数。
+
+\groupname{综合训练一\quad 矩阵与向量}
+\lesson{131}{BV1Nn4y1R7uQ}{左乘一个矩阵后仍保持同解}
+\question 设 $A$ 为 $m\times n$ 矩阵，$B$ 为 $n\times s$ 矩阵。下列哪个条件足以保证 $Bx=0$ 与 $ABx=0$ 同解？
+\opts{r(A)=m}{r(A)=n}{r(B)=n}{r(B)=s}
+
+\sol 由 $Bx=0$ 一定能推出 $ABx=A0=0$。反向需要从 $A(Bx)=0$ 推出 $Bx=0$。把中间的向量记作 $y=Bx\in\R^n$。
+
+当 $r(A)=n$ 时，齐次方程 $Ay=0$ 的解空间维数为 $n-r(A)=0$，所以
+\[
+ ABx=0\ \Longrightarrow\ Ay=0\ \Longrightarrow\ y=Bx=0.
+\]
+两方程组同解，选 \textbf{B}。
+
+\method{统一反例}取 $A=(1,0)$，$B=E_2$。此时 $m=1,n=s=2$，A、C、D 三个条件同时满足，但
+\[
+ ABe_2=0,\qquad Be_2=e_2\ne0.
+\]
+故其余条件均不足以保证同解。
+
+\note 更精确的充要条件是 $\im B\cap\ker A=\{0\}$。题目只问充分条件，让 $\ker A$ 本身仅含零向量即可。
+
+\lesson{132}{BV1vn4y197Mf}{乘积等于和时的四项推论}
+\question $A,B$ 为 $n$ 阶可逆矩阵，且 $AB=A+B$。判断以下结论中正确的个数。
+\opt{1}{$A+B$ 可逆。}
+\opt{2}{$AB=BA$。}
+\opt{3}{$A-E$ 可逆。}
+\opt{4}{$(B-E)x=0$ 有非零解。}
+\opts{1}{2}{3}{4}
+
+\sol 因 $A,B$ 均可逆，$A+B=AB$ 可逆，结论 1 成立。
+
+对原等式移项并补上 $E$，
+\[
+ (A-E)(B-E)=AB-A-B+E=E.
+\]
+同阶方阵的乘积为单位阵，两个因子互逆，所以 3 成立，$B-E$ 也可逆，4 不成立。
+
+反过来相乘仍得单位阵，故
+\[
+ (B-E)(A-E)=E
+ \ \Longrightarrow\ BA=A+B=AB.
+\]
+因此 2 成立。正确的共有 $3$ 个，选 \textbf{C}。
+
+\note $AB=A+B$ 本身已能推出 $A-E$ 与 $B-E$ 互逆。原题中 $A,B$ 分别可逆的条件用在证明第 1 条。另见\see{013}。
+
+\lesson{133}{BV1Jn4y1X7a1}{由特征值的取值范围锁定行列式}
+\question 三阶矩阵 $A,B$ 满足 $AP=PB$，其中 $P$ 可逆。已知
+\[
+ A^2-A-2E=O,\qquad |A|+1<0,
+\]
+求 $\left|(3B)^{-1}-(\frac12 B)^*\right|$。
+
+\sol 由 $B=P^{-1}AP$ 知 $A,B$ 相似。$A$ 的特征值满足
+\[
+ \lambda^2-\lambda-2=(\lambda-2)(\lambda+1)=0.
+\]
+三个特征值各取 $2$ 或 $-1$，乘积只能是 $8,-4,2,-1$。题设要求 $|A|<-1$，故 $|B|=|A|=-4$。
+
+利用三阶矩阵伴随的数乘公式，
+\[
+ \left(\tfrac12B\right)^*=\tfrac14B^*
+ =\tfrac14|B|B^{-1}=-B^{-1}.
+\]
+于是
+\[
+ \begin{aligned}
+ \left|(3B)^{-1}-\left(\tfrac12 B\right)^*\right|
+ &=\left|\tfrac13 B^{-1}+B^{-1}\right|\\
+ &=\left(\frac43\right)^3\frac1{-4}
+ =\boxed{-\frac{16}{27}}.
+ \end{aligned}
+\]
+\note 伴随矩阵的各元素由二阶余子式得到，所以数乘系数先平方。之后对整个三阶矩阵取行列式才用立方。参见\see{075}。
+
+\lesson{134}{BV1iZ421g7g2}{零空间至少二维时的伴随方程}
+\question $A$ 是 $n$ 阶矩阵，$n\ge2$，$Ax=0$ 有两个线性无关的解。下列哪项必然成立？
+\opt{A}{$Ax=0$ 的解都是 $A^*x=0$ 的解。}
+\opt{B}{$A^*x=0$ 的解都是 $Ax=0$ 的解。}
+\opt{C}{两方程没有非零公共解。}
+\opt{D}{两方程仅有两个非零公共解。}
+
+\sol 题设说明 $\dim\ker A\ge2$，即
+\[
+ n-r(A)\ge2,\qquad r(A)\le n-2.
+\]
+所有 $n-1$ 阶子式均为零，所以 $A^*=O$。于是 $A^*x=0$ 对任意 $x\in\R^n$ 都成立，自然包含 $Ax=0$ 的全部解，选 \textbf{A}。
+
+\method{逐项检查}若 $A=\diag(1,0,0)$，则 $A^*e_1=0$ 而 $Ae_1=e_1$，故 B 并非必然。公共解空间就是 $\ker A$，至少有两维，非零公共解有无穷多个，C、D 也不成立。
+
+\note “有两个线性无关的解”给出维数下界。即使这两个解恰好构成基础解系，它们的任意线性组合仍是解。
+
+\lesson{135}{BV1mm42137oC}{从列相关性到正交标准形}
+\question 设 $\alpha_1=(1,1,a+1)\T$、$\alpha_2=(1,a+1,1)\T$、$\alpha_3=(a+1,1,1)\T$，$A=(\alpha_1,\alpha_2,\alpha_3)$。
+\par （1）按 $a$ 讨论三列的线性相关性。（2）当三列相关时，判断 $Ax=\beta$ 是否有解，有解则求通解，其中 $\beta=(1,1,-2)\T$。（3）对第二问中有解的 $a$，求正交变换 $x=Qy$ 将 $x\T Ax$ 化为标准形。
+
+\method{第一问}从第一、三行分别减去第二行，提出两个因子 $a$，得 $|A|=-a^2(a+3)$。故 $a=0$ 或 $-3$ 时相关，其他取值无关。
+
+\method{第二问}$a=0$ 时三行相同而右端不同，无解。$a=-3$ 时
+\[
+ A=\mat{1&1&-2\\1&-2&1\\-2&1&1}.
+\]
+第一列恰为 $\beta$，各行和为零，且 $r(A)=2$。故 $x=(1,0,0)\T+t(1,1,1)\T$，$t\in\R$。
+
+\method{第三问}特征值 $-3,3,0$ 依次对应正交向量 $(1,-2,1)\T,(-1,0,1)\T,(1,1,1)\T$。单位化后按列排列，
+\[
+ Q=\mat{1/\sqrt6&-1/\sqrt2&1/\sqrt3\\
+ -2/\sqrt6&0&1/\sqrt3\\1/\sqrt6&1/\sqrt2&1/\sqrt3}.
+\]
+由 $Q\T Q=E$、$Q\T AQ=\diag(-3,3,0)$，标准形为 $\boxed{-3y_1^2+3y_2^2}$。
+
+\note 片尾分量式按 $Q$ 的列读取了系数。按题设 $x=Qy$ 应读各行，例如 $x_2=-2y_1/\sqrt6+y_3/\sqrt3$。
+
+\lesson{136}{BV1rz421B7rk}{由两个二次型反求合同变换}
+\question 已知可逆线性变换 $x=Py$ 把下式的 $f$ 化为 $g$，
+\[
+ \begin{aligned}
+ f&=(1-a)(x_1^2+x_2^2)-2x_3^2+2(1+a)x_1x_2,\\
+ g&=y_1^2-2y_2^2+y_3^2+2y_1y_2-4y_1y_3+2y_2y_3.
+ \end{aligned}
+\]
+（1）求 $a$。（2）求一个满足条件的 $P$。
+
+\method{第一问}写出二次型矩阵，
+\[
+ A=\mat{1-a&1+a&0\\1+a&1-a&0\\0&0&-2},\quad
+ B=\mat{1&1&-2\\1&-2&1\\-2&1&1}.
+\]
+$B$ 行和为零，左上二阶子式为 $-3$，故 $r(B)=2$。由 $B=P\T AP$ 得 $r(A)=2$。于是 $|A|=8a=0$，即 $\boxed{a=0}$。
+
+\method{第二问}把两式配成相同的平方差，
+\[
+ f=(x_1+x_2)^2-2x_3^2,\quad
+ g=(y_1+y_2-2y_3)^2-3(y_2-y_3)^2.
+\]
+令 $x_1=y_3$、$x_1+x_2=y_1+y_2-2y_3$、$\sqrt2x_3=\sqrt3(y_2-y_3)$，得到
+\[
+ \boxed{P=\mat{0&0&1\\1&1&-3\\0&\sqrt6/2&-\sqrt6/2}},\quad
+ |P|=\sqrt6/2\ne0.
+\]
+
+\note 板书末式第二行末项漏了负号。按前两步相乘，$x_2=y_1+y_2-3y_3$，代入可验 $P\T AP=B$。变换矩阵不唯一。
+
+\lesson{137}{BV1ri421e78R}{利用零乘积限制两个矩阵的秩}
+\question $A$ 为 $2\times3$ 非零矩阵，
+\[
+ B=\mat{1&-2&k\\-2&4&-6\\3&-6&9},
+ \qquad AB=O.
+\]
+下列哪一项必然成立？
+\opts{k=3\Rightarrow r(A)=1}{k=3\Rightarrow r(A)=2}{k\ne3\Rightarrow r(A)=1}{k\ne3\Rightarrow r(A)=2}
+
+\sol $B$ 的列都在 $A$ 的零空间里，所以
+\[
+ r(B)\le3-r(A),\qquad 1\le r(A)\le2.
+\]
+将 $B$ 的第二、三行分别乘 $-1/2$、$1/3$，再消去重复行，得
+\[
+ B\ \longrightarrow\ \mat{1&-2&k\\0&0&3-k\\0&0&0}.
+\]
+当 $k\ne3$ 时，$r(B)=2$，故 $r(A)=1$，选 \textbf{C}。
+
+当 $k=3$ 时，$r(B)=1$，只能推出 $r(A)\le2$。此时 $B$ 的列均为 $(1,-2,3)\T$ 的倍数，取
+\[
+ A_1=\mat{2&1&0\\0&0&0},\qquad
+ A_2=\mat{2&1&0\\-3&0&1}
+\]
+都满足零乘积，秩分别为 $1,2$。
+
+\note $r(A)+r(B)$ 的上界是乘法中间的维数 $3$。题中 $A\ne O$ 提供了必要的下界。
+
+\lesson{138}{BV1tS411N7Xh}{暑期备考的地点和节奏}
+\talk 本条讨论期末考试后在哪里复习考研。视频没有讲解数学例题。
+
+\method{留校}若学校允许暑期住宿，且自习场所有合适的降温条件，老师建议优先留校。熟悉的自习地点和同学的作息有助于延续学期中的学习习惯。
+
+\method{回家}在家容易因晚起、看剧和刷短视频打断计划。视频建议将休息与学习地点分开，晚间回家休息，白天去当地的图书馆或自习室。
+
+\method{租房}除房屋本身是否适合学习，还要考虑合租者的作息、噪声和相互影响。选地点时应先判断能否每天稳定地在那里学习。
+
+\note 老师给出的时间建议是期末考完先休息两天，从第三天起恢复集中复习。这是视频中的个人安排建议。重点是提前确定暑期作息，减少因场所变动而中断复习的时间。
+
+\lesson{139}{BV1rr421F7JG}{从原通解构造伴随方程的基础解系}
+\question $\alpha_1,\ldots,\alpha_4,\beta$ 为四维非零列向量，$A=(\alpha_1,\ldots,\alpha_4)$。已知 $Ax=\beta$ 的通解为
+\[
+ (1,-1,0,3)\T+c(2,0,-4,0)\T,\quad c\in\R.
+\]
+下列哪组为 $A^*x=0$ 的基础解系？
+\opt{A}{$\alpha_1,\alpha_2$。}
+\opt{B}{$\alpha_1,\alpha_2,\alpha_3$。}
+\opt{C}{$\alpha_2+\alpha_3,\alpha_3+\alpha_4,\alpha_4+\alpha_2$。}
+\opt{D}{$\alpha_1+\alpha_2,\alpha_2+\alpha_3,\alpha_3+\alpha_4,\alpha_4+\alpha_1$。}
+
+\sol 一个自由参数给出 $r(A)=3$，所以 $r(A^*)=1$，所求基应有三个向量。排除 A、D。由齐次解知
+\[
+ 2\alpha_1-4\alpha_3=0,\quad \alpha_1=2\alpha_3,
+\]
+故 B 相关，而 $(\alpha_2,\alpha_3,\alpha_4)$ 的秩为 $3$。
+
+由 $A^*A=O$ 知每一列及其线性组合都在 $\ker A^*$ 中。C 中三列可写为
+\[
+ (\alpha_2,\alpha_3,\alpha_4)\mat{1&0&1\\1&1&0\\0&1&1}.
+\]
+右侧方阵行列式为 $2$，故三列独立，选 \textbf{C}。
+
+\note 特解决定非齐次方程解集的位置。此题取的是通解中任意常数的系数，它直接给出原矩阵各列之间的关系。
+
+\lesson{140}{BV1YE421N7tg}{正惯性指数恰为一的参数范围}
+\question 已知四元二次型
+\[
+ f=\sum_{i=1}^4 x_i^2+\sum_{1\le i<j\le4}2ax_ix_j
+\]
+的正惯性指数为 $1$，求 $a$ 的范围。
+\opts{a<1}{a\ge1}{a\le-\tfrac13}{-\tfrac13<a<1}
+
+\sol 对称矩阵 $A$ 的对角元全为 $1$，其余元素都为 $a$。在 $|\lambda E-A|$ 中把各行加到第一行，提出行和 $\lambda-1-3a$，再从其余列分别减去第一列，得
+\[
+ |\lambda E-A|=(\lambda-1-3a)(\lambda-1+a)^3.
+\]
+特征值为 $1+3a$ 和三重的 $1-a$（按因子计数）。
+
+若 $1-a>0$，至少有三个正特征值。因此正惯性指数恰为 $1$ 当且仅当
+\[
+ 1+3a>0,\qquad 1-a\le0.
+\]
+取交集得 $\boxed{a\ge1}$，选 \textbf{B}。
+
+\method{边界}$a=1$ 时矩阵为全 $1$ 矩阵，特征值为 $4,0,0,0$，仍有且仅有一个正特征值。
+
+\note 正惯性指数只统计严格大于零的特征值。剩下的特征值可以为零，故第二个不等式要保留等号。
+
+\lesson{141}{BV1xf421B7Qs}{四阶行列式全部代数余子式之和}
+\question 设
+\[
+ A=\mat{1&-1&-1&-1\\-1&1&-1&-1\\
+ -1&-1&1&-1\\-1&-1&-1&1}.
+\]
+求所有代数余子式之和 $\sum_{i=1}^4\sum_{j=1}^4 A_{ij}$。
+
+\sol 先计算第一行的四项之和。第 $1$ 行换成全 $1$ 后，该行各元素的代数余子式保持不变，按这一行展开即得
+\[
+ \begin{aligned}
+ \sum_{j=1}^4 A_{1j}
+ &=\dett{1&1&1&1\\-1&1&-1&-1\\-1&-1&1&-1\\-1&-1&-1&1}\\
+ &=\dett{1&1&1&1\\0&2&0&0\\0&0&2&0\\0&0&0&2}=8.
+ \end{aligned}
+\]
+最后一步是将第一行分别加到其他三行。
+
+同理，第 $i$ 行换成全 $1$ 后，加到其余各行，除第 $i$ 行外都只剩对角元 $2$。沿第 $i$ 列展开得 $2^3=8$，于是
+\[
+ \boxed{\sum_{i=1}^4\sum_{j=1}^4 A_{ij}=4\cdot8=32}.
+\]
+
+\note 替换一整行得到的是该行代数余子式之和。若同时把所有行都改掉，原来各项所依赖的余子式也会改变。
+
+\lesson{142}{BV1MT421Y7ci}{交换两行再作列倍加后的逆矩阵}
+\question 将 $A$ 的第一、三行交换得到 $B$，再将 $B$ 的第三列的两倍加到第二列得到 $C$。若
+\[
+ A^{-1}=\mat{1&3&0\\0&2&-1\\4&0&1},
+\]
+则 $C^{-1}$ 为下列哪项？
+\opts{\sm{0&3&1\\-1&2&0\\3&-4&4}}{\sm{0&3&1\\3&4&-4\\-1&2&0}}{\sm{0&-3&1\\3&2&4\\1&0&-4}}{\sm{1&-3&0\\0&2&4\\4&3&-4}}
+
+\sol 令
+\[
+ P_1=\mat{0&0&1\\0&1&0\\1&0&0},\qquad
+ P_2=\mat{1&0&0\\0&1&0\\0&2&1}.
+\]
+则 $B=P_1A$、$C=BP_2$。取逆后得到
+\[
+ C^{-1}=P_2^{-1}A^{-1}P_1^{-1}.
+\]
+左乘 $P_2^{-1}$ 即将第三行减去第二行的两倍，右乘 $P_1^{-1}=P_1$ 即交换第一、三列。因此
+\[
+ C^{-1}=\mat{1&3&0\\0&2&-1\\4&-4&3}P_1
+       =\mat{0&3&1\\-1&2&0\\3&-4&4}.
+\]
+选 \textbf{A}。
+
+\note 可直接乘三个矩阵，也可利用左右的初等矩阵做行、列变换。本条与\see{143}的视频标题相同，实际考查内容不同。
+
+\lesson{143}{BV1fT421a7KU}{等秩的两个向量组是否等价}
+\question 给定两组列向量，依次作为下列矩阵的列，
+\[
+ U=\mat{1&-1&2\\2&-2&8\\-1&1&-1},\quad
+ V=\mat{2&2&1\\5&4&7\\-2&-2&-1}.
+\]
+两组向量有何关系？
+\opts{\text{等价且等秩}}{\text{等价但不等秩}}{\text{不等价但等秩}}{\text{既不等价也不等秩}}
+
+\sol 拼成同一个矩阵同时做行变换。令 $R_2\gets R_2-2R_1$、$R_3\gets R_3+R_1$，再将第二行减去第三行的四倍，交换后两行，得到
+\[
+ (U\mid V)\ \longrightarrow\
+ \left(\begin{array}{rrr|rrr}
+ 1&-1&2&2&2&1\\0&0&1&0&0&0\\0&0&0&1&0&5
+ \end{array}\right).
+\]
+左、右两块各有两个独立行，合起来却有三个，故
+\[
+ r(U)=r(V)=2,\qquad r(U,V)=3.
+\]
+右块第一列的末分量为 $1$，无法由左块各列表示。两组等秩但不等价，选 \textbf{C}。
+
+\note 可把右侧三列分别当作 $Ux=\beta_j$ 的右端，一次消元同时检验它们能否由 $U$ 表示。必须对两组施加同一组行变换，才能保留组间的表示关系。
+
+\lesson{144}{BV17Z421M7gc}{已知一组基的像求特征对与原矩阵}
+\question $A$ 为三阶矩阵，三维列向量 $\alpha_1,\alpha_2,\alpha_3$ 的任意非平凡线性组合都非零。已知
+\[
+ \begin{aligned}
+ A\alpha_1&=-\alpha_1+2\alpha_2+2\alpha_3,\\
+ A\alpha_2&=2\alpha_1-\alpha_2-2\alpha_3,\\
+ A\alpha_3&=2\alpha_1-2\alpha_2-\alpha_3.
+ \end{aligned}
+\]
+（1）求 $A$ 的特征值和特征向量。（2）判断能否对角化，若能，求 $P,\Lambda$ 使 $P^{-1}AP=\Lambda$。（3）若三列为 $e_1,(0,1,1)\T,(0,1,-1)\T$，求 $A$。
+
+\method{第一问}令 $C=(\alpha_1,\alpha_2,\alpha_3)$，由题设可逆。按列读出 $AC=CB$，其中
+\[
+ B=\mat{-1&2&2\\2&-1&-2\\2&-2&-1},\quad
+ |\lambda E-B|=(\lambda-1)^2(\lambda+5).
+\]
+若 $Bv=\lambda v$，则 $A(Cv)=\lambda Cv$。解 $(B-\lambda E)v=0$ 后换回原坐标，得到 $A$ 的特征向量
+\[
+ \begin{array}{ll}
+ 1:&s(\alpha_1+\alpha_2)+t(\alpha_1+\alpha_3),\quad(s,t)\ne(0,0),\\
+ -5:&k(-\alpha_1+\alpha_2+\alpha_3),\quad k\ne0.
+ \end{array}
+\]
+\method{第二问}有三个独立方向，取 $P=C\sm{1&1&-1\\1&0&1\\0&1&1}$，则 $\Lambda=\diag(1,1,-5)$。
+
+\method{第三问}代入给定向量，
+\[
+ P=\mat{1&1&-1\\1&1&2\\1&-1&0},\quad
+ A=P\Lambda P^{-1}=\boxed{\mat{-1&2&0\\4&-3&0\\0&0&1}}.
+\]
+\note $v$ 是在基 $C$ 下的坐标。也可用 $A=CBC^{-1}$ 核验第三问。
+
+\lesson{145}{BV1QT421a7WJ}{行等价能推出哪些矩阵方程}
+\question $A$ 经初等行变换化为 $B$。以下哪项错误？
+\opt{A}{存在矩阵 $P$ 使 $PA=B$。}
+\opt{B}{存在矩阵 $P$ 使 $BP=A$。}
+\opt{C}{存在矩阵 $P$ 使 $PB=A$。}
+\opt{D}{$Ax=0$ 与 $Bx=0$ 同解。}
+
+\sol 每一步行变换对应左乘初等矩阵。设全部变换依次对应 $P_1,\ldots,P_s$，令 $S=P_s\cdots P_1$，则
+\[
+ B=SA,\qquad A=S^{-1}B.
+\]
+所以 A、C 都成立，两项中的 $P$ 分别可取 $S$、$S^{-1}$。由 $Bx=SAx$ 及 $S$ 可逆，又知 D 成立。
+
+\method{检验右乘}取 $A=(1,0)\T$，交换两行得 $B=(0,1)\T$。若 $BP=A$，则 $P$ 只能是一阶矩阵 $(p)$。而
+\[
+ BP=(0,p)\T\ne(1,0)\T.
+\]
+故选 \textbf{B}。
+
+\note 行等价保证行空间相同，齐次方程同解。右乘只能对列作线性组合，未必能从 $B$ 的列生成 $A$ 的列。
+
+\lesson{146}{BV13x4y187zr}{由伴随矩阵的迹求主对角余子式和}
+\question 三阶矩阵 $A=(a_{ij})$ 满足 $A^2-A-2E=O$、$0<|A|<5$。求 $A_{11}+A_{22}+A_{33}$。
+
+\sol $A$ 的任一特征值都满足 $(\lambda-2)(\lambda+1)=0$。三阶矩阵的所有可能按重数列为
+\[
+ \begin{array}{c|rrrr}
+ \text{特征值中 }2\text{ 的个数}&0&1&2&3\\ \hline
+ |A|&-1&2&-4&8
+ \end{array}
+\]
+行列式的范围确定 $|A|=2$，三个特征值为 $2,-1,-1$。
+
+伴随矩阵 $A^*=|A|A^{-1}$ 的特征值为 $1,-2,-2$。它的主对角元正好是题中三个代数余子式，因此
+\[
+ A_{11}+A_{22}+A_{33}=\tr(A^*)=1-2-2=\boxed{-3}.
+\]
+
+\method{核验}由 $A(A-E)=2E$ 知 $A^*=2A^{-1}=A-E$。直接取迹得 $\tr A-3=0-3=-3$。
+
+\note 与\see{133}的矩阵多项式相同，但行列式的限制区间不同，选出的特征值重数随之改变。
+
+\groupname{综合训练二\quad 方程、特征值与二次型}
+\lesson{147}{BV1y4421Q7dJ}{副对角分块矩阵的伴随}
+\question $A,B,C$ 都是三阶矩阵，$|A|=2,\ |B|=3$。若 $P=\sm{C&A\\B&O}$，则 $P^*$ 等于下列哪项？
+\opt{A}{$\sm{A^*CB^*&3A^*\\2B^*&O}$。}
+\opt{B}{$\sm{-A^*CB^*&3A^*\\2B^*&O}$。}
+\opt{C}{$\sm{O&-2B^*\\-3A^*&-A^*CB^*}$。}
+\opt{D}{$\sm{O&-2B^*\\-3A^*&A^*CB^*}$。}
+
+\sol 交换左右两个三列块，产生 $3\times3=9$ 次相邻列交换，因此
+\[
+ |P|=(-1)^9|A||B|=-6.
+\]
+按课堂代入法，目标是 $PP^*=-6E_6$。将选项 D 左乘 $P$，
+\[
+ \begin{aligned}
+ &\mat{C&A\\B&O}\mat{O&-2B^*\\-3A^*&A^*CB^*}\\
+ &\quad=\mat{-3AA^*&-2CB^*+AA^*CB^*\\O&-2BB^*}
+ =\mat{-6E&O\\O&-6E}.
+ \end{aligned}
+\]
+其中 $AA^*=2E$，故右上块为零。$P$ 可逆，满足该乘积的矩阵唯一，选 \textbf{D}。
+
+\note 分块计算时保持 $C$ 在 $A^*$ 与 $B^*$ 中间。用逆矩阵法也可得到 $P^{-1}=\sm{O&B^{-1}\\A^{-1}&-A^{-1}CB^{-1}}$。
+
+\lesson{148}{BV16n4y1X7mH}{五行四列且列满秩时的解}
+\question $A$ 是列向量组线性无关的 $5\times4$ 实矩阵。以下哪项正确？各式中 $b$ 的维数取为相应方程的行数。
+\opt{A}{$A\T x=0$ 只有零解。}
+\opt{B}{$A\T Ax=0$ 必有非零解。}
+\opt{C}{对任意 $b$，$Ax=b$ 必有唯一解。}
+\opt{D}{对任意 $b$，$A\T x=b$ 必有无穷多解。}
+
+\sol 已知 $r(A)=4$，并有 $r(A\T)=r(A\T A)=4$。分别看未知数个数与方程是否相容。
+
+\method{齐次方程}$A\T$ 是 $4\times5$ 矩阵，零空间维数为 $5-4=1$，A 错。$A\T A$ 是四阶满秩矩阵，零空间维数为 $0$，B 错。
+
+\method{非齐次方程}$A$ 的列空间是 $\R^5$ 中的四维子空间，取该空间之外的 $b$ 时 $Ax=b$ 无解，C 错。
+
+$A\T$ 行满秩，对任意四维列向量 $b$ 都有
+\[
+ 4=r(A\T)\le r(A\T,b)\le4.
+\]
+方程一定相容，且有一个自由变量，故选 \textbf{D}。
+
+\note 列满秩保证有解时唯一，行满秩保证对任意右端向量有解。转置会交换这两种角色。
+
+\lesson{149}{BV1Zz421B7mi}{从通解读出两种线性表示}
+\question 四阶方阵 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$ 满足 $Ax=\beta$ 的通解为
+\[
+ c(0,-1,2,1)\T+(1,4,-3,0)\T,\quad c\in\R.
+\]
+依次判断 $\alpha_1$ 能否由 $(\alpha_2,\alpha_3,\alpha_4)$ 和 $(\alpha_2,\alpha_3,\beta)$ 线性表示。
+\opts{\text{能，能}}{\text{不能，能}}{\text{能，不能}}{\text{不能，不能}}
+
+\method{先用特解}令 $c=0$，得
+\[
+ \alpha_1+4\alpha_2-3\alpha_3=\beta,
+ \qquad\alpha_1=\beta-4\alpha_2+3\alpha_3.
+\]
+所以第二种表示存在。
+
+\method{再用齐次解}方向向量满足
+\[
+ -\alpha_2+2\alpha_3+\alpha_4=0.
+\]
+后三列相关，秩至多为 $2$。通解恰有一个自由参数，故 $r(A)=4-1=3$。加入 $\alpha_1$ 使秩上升，所以第一种表示不存在。选 \textbf{B}。
+
+\note 若第一种表示存在，移项会给出首分量为 $1$ 的齐次解。可是所有齐次解都是 $(0,-1,2,1)\T$ 的倍数，首分量只能是零，同样得到矛盾。
+
+\lesson{150}{BV1LS421o7Bq}{从四种矩阵中辨认可对角化性}
+\question 以下哪个矩阵不能相似于对角矩阵？
+\opts{\sm{1&1&3\\0&2&4\\0&0&5}}{\sm{1&1&2\\1&1&2\\1&1&2}}{\sm{0&1&2\\1&3&0\\2&0&4}}{\sm{1&0&0\\3&1&0\\1&0&2}}
+
+\method{检查 A、C}A 是上三角矩阵，三个特征值 $1,2,5$ 互异，可对角化。C 为实对称矩阵，可以正交对角化。
+
+\method{检查 B}三行相同且非零，秩为 $1$，零特征空间由
+\[
+ x_1+x_2+2x_3=0
+\]
+确定，维数是 $2$。又因各行和为 $4$，向量 $(1,1,1)\T$ 是特征值 $4$ 的特征向量，故总计有三个独立特征向量。
+
+\method{检查 D}记该矩阵为 $M$，下三角形式给出特征值 $1,1,2$。但
+\[
+ E-M=\mat{0&0&0\\-3&0&0\\-1&0&-1}
+\]
+的秩为 $2$，故二重特征值 $1$ 的特征空间维数仅 $1$，不可对角化。选 \textbf{D}。
+
+\note B 和 D 都有二重特征值，差别在于重根对应的独立特征向量个数。用秩即可检查，不必解出所有特征向量。
+
+\lesson{151}{BV1G6421Z7Cp}{把单位阵与含逆的乘积合并}
+\question 已知
+\[
+ A=\mat{1&0&1\\2&1&0\\-3&2&-5},
+ \qquad B=(E+A)^{-1}(E-A).
+\]
+求 $|E+B|$。
+
+\sol 为提取相同的左因子，把 $E$ 写成 $(E+A)^{-1}(E+A)$，
+\[
+ \begin{aligned}
+ E+B&=(E+A)^{-1}(E+A)+(E+A)^{-1}(E-A)\\
+ &=(E+A)^{-1}(2E).
+ \end{aligned}
+\]
+于是只需要计算一个三阶行列式。按第一行展开，
+\[
+ |E+A|=\dett{2&0&1\\2&2&0\\-3&2&-4}
+ =2(-8)+(4+6)=-6.
+\]
+因此
+\[
+ |E+B|=|E+A|^{-1}|2E|
+ =\frac{2^3}{-6}=\boxed{-\frac43}.
+\]
+
+\note 也可直接左乘 $E+A$，得到 $(E+A)(E+B)=2E$。需要的只是行列式，直接取乘积的行列式就能避免逐项求逆。
+
+\lesson{152}{BV1tz42187Au}{由正交标准形还原二次型并判合同}
+\question $f=x\T Ax$，$A$ 实对称，正交标准形为 $y_1^2+y_2^2+3y_3^2$。设 $\alpha=(1,1,0)\T$ 且 $A^*\alpha=\alpha$。（1）求 $f$。（2）若 $ABA^*=4BA^*+9E$，求 $B$。（3）判断 $A,B$ 是否合同。
+
+\method{第一问}特征值为 $1,1,3$，故 $|A|=3$。由 $AA^*\alpha=A\alpha$ 得 $A\alpha=3\alpha$。特征值 $1$ 对应的平面为 $x_1+x_2=0$，可取 $(-1,1,0)\T,e_3$ 为基。以 $\alpha$ 和这两个向量为列构成 $P$，
+\[
+ A=P\diag(3,1,1)P^{-1}=\mat{2&1&0\\1&2&0\\0&0&1}.
+\]
+因此 $\boxed{f=2x_1^2+2x_2^2+x_3^2+2x_1x_2}$。
+
+\method{第二问}由 $(A-4E)BA^*=9E$ 及 $(A^*)^{-1}=A/3$，得
+\[
+ B=3(A-4E)^{-1}A
+ =\mat{-2&-1&0\\-1&-2&0\\0&0&-1}A
+ =\boxed{\mat{-5&-4&0\\-4&-5&0\\0&0&-1}}.
+\]
+也可在原方程两边右乘 $A$，由 $A^*A=3E$ 得 $3AB=12B+9A$，化简后结果相同。
+
+\method{第三问}$A$ 的特征值全正。$B$ 的特征值为 $-9,-1,-1$，全负，正惯性指数不同，故\textbf{不合同}。
+
+\note 正交变换保留了特征值。求出单根的方向后，其正交补就是二重根的特征空间。
+
+\lesson{153}{BV1cy411B7Bb}{从三条独立信息读出对角形}
+\question 三阶矩阵 $A$ 每一行的元素之和均为 $3$，$r(A)=2$，且 $2A+4E$ 不可逆。下列哪一个对角阵与 $A$ 相似？
+\opts{\diag(3,2,0)}{\diag(3,-2,0)}{\diag(-3,2,0)}{\diag(-3,-2,0)}
+
+\method{行和}把全 $1$ 列向量乘在右侧，所得各分量正是对应的行和，
+\[
+ A\mat{1\\1\\1}=3\mat{1\\1\\1}.
+\]
+所以 $3$ 是一个特征值。
+
+\method{秩}由 $r(A)=2<3$，知 $Ax=0$ 有非零解，故 $0$ 是一个特征值。
+
+\method{不可逆条件}由 $|2A+4E|=0$，得
+\[
+ 0=2^3|A+2E|=-8|(-2)E-A|.
+\]
+故 $-2$ 是一个特征值。
+
+\ans 三个特征值 $3,-2,0$ 两两不同，足以保证 $A$ 可对角化，选 \textbf{B}。
+
+\note 若给的是各列之和相等，则先对 $A\T$ 使用行和结论。转置不改变特征多项式，因此同一个数也是 $A$ 的特征值。
+
+\lesson{154}{BV1Yr421F7Li}{三个线性式的平方和何时正定}
+\question 已知
+\[
+ f=(x_1+x_3)^2+(ax_1+2x_2+x_3)^2+(2x_1+ax_2-x_3)^2
+\]
+为正定二次型。选出 $a$ 的完整取值范围。
+\opts{a\ne3}{a\ne-2}{a\ne3\ \text{或}\ a\ne-2}{a\ne3\ \text{且}\ a\ne-2}
+
+\sol $f$ 总是非负。它等于零当且仅当三个括号同时为零，即
+\[
+ Cx=0,\qquad C=\mat{1&0&1\\a&2&1\\2&a&-1}.
+\]
+要使任意 $x\ne0$ 都有 $f>0$，上述齐次方程必须只有零解。按第一行展开，
+\[
+ |C|=(-2-a)+(a^2-4)=a^2-a-6=(a-3)(a+2).
+\]
+因此 $|C|\ne0$ 等价于 $\boxed{a\ne3\ \text{且}\ a\ne-2}$，选 \textbf{D}。
+
+\method{边界核验}当 $a=3$ 时取 $x=(-1,1,1)\T$，当 $a=-2$ 时取 $x=(-2,-3,2)\T$，均有 $x\ne0$ 且 $f=0$。
+
+\note $C$ 的各行来自括号内的一次式，二次型本身的矩阵为 $C\T C$。这里直接检验 $C$ 可逆，避免把平方项全部展开。
+
+\lesson{155}{BV1LZ421T7Fs}{三个特解、通解与全部代数余子式}
+\question 设
+\[
+ A=\mat{1&1&1&1\\3&2&4&-2\\4&3&5&-1\\a&1&3&b},\qquad
+ \beta=\mat{-1\\0\\-1\\1}.
+\]
+已知 $\alpha_1,\alpha_2,\alpha_3$ 是 $Ax=\beta$ 的三个线性无关的解。（1）证明 $r(A)=2$。（2）求 $a,b$ 和通解。（3）求 $\sum_{i=1}^4\sum_{j=1}^4 A_{ij}$。
+
+\method{第一问}$\alpha_1-\alpha_2,\alpha_1-\alpha_3$ 是齐次解。若二者有线性关系，展开为 $(s+t)\alpha_1-s\alpha_2-t\alpha_3=0$，即有 $s=t=0$。故 $4-r(A)\ge2$。又左上二阶子式为 $-1$，故 $r(A)=2$。
+
+\method{第二问}增广矩阵的秩也是 $2$。用前两行消元后，剩余条件为 $4-2a=b+4a-5=0$，故 $\boxed{a=2,\ b=-3}$。前两行给出 $x_1+2x_3-4x_4=2$、$x_2-x_3+5x_4=-3$，从而
+\[
+ x=\mat{2\\-3\\0\\0}+s\mat{-2\\1\\1\\0}+t\mat{4\\-5\\0\\1},\qquad s,t\in\R.
+\]
+
+\method{第三问}四阶矩阵的秩为 $2$，所有三阶子式均为零，$A^*=O$。故全部代数余子式之和为 $\boxed{0}$。
+
+\note 前两问对应\see{110}合并后的方程组。本讲新增了第三问，直接利用第一问的秩即可。
+
+\groupname{真题与综合训练\quad 行列式、矩阵和方程组}
+\lesson{156}{BV1Bx4y1t7kv}{用两种降阶法统计多项式的根}
+\question 1999 年数学二。设
+\[
+ f(x)=\dett{x-2&x-1&x-2&x-3\\
+ 2x-2&2x-1&2x-2&2x-3\\3x-3&3x-2&4x-5&3x-5\\4x&4x-3&5x-7&4x-3}.
+\]
+方程 $f(x)=0$ 有几个不同的根？
+\opts{1}{2}{3}{4}
+
+\method{方法一\quad 让一行的元素相等}第二行减第一行，得到 $(x,x,x,x)$。从这一行提出 $x$，再将后三列分别减去第一列，按第二行展开，
+\[
+ f(x)=-x\dett{1&0&-1\\1&x-2&-2\\-3&x-7&-3}
+ =5x(x-1).
+\]
+
+\method{方法二\quad 先造零块}从原式开始，先让后三列分别减去第一列，再作 $C_4\gets C_4+C_2$。右上角出现二阶零块，故
+\[
+ \begin{aligned}
+ f(x)&=\dett{x-2&1\\2x-2&1}
+       \dett{x-2&-1\\x-7&-6}\\
+ &=(-x)(5-5x)=5x(x-1).
+ \end{aligned}
+\]
+两根为 $0,1$，选 \textbf{B}。
+
+\note 提取 $x$ 是行列式的多线性性质，等式对 $x=0$ 仍然成立。解方程时若直接除去 $x$，则会丢掉一个根。
+
+\lesson{157}{BV1dz421q7pG}{长方矩阵乘积为单位阵时的秩}
+\question 2010 年数学一。$A$ 为 $m\times n$ 矩阵，$B$ 为 $n\times m$ 矩阵。若 $AB=E_m$，则 $(r(A),r(B))$ 必为哪一项？
+\opts{(m,m)}{(m,n)}{(n,m)}{(n,n)}
+
+\sol 积的秩不大于任一因子的秩，故
+\[
+ m=r(AB)\le\min\{r(A),r(B)\}.
+\]
+另一方面，$A$ 只有 $m$ 行，$B$ 只有 $m$ 列，分别有
+\[
+ m\le r(A)\le m,\qquad m\le r(B)\le m.
+\]
+因此 $\boxed{r(A)=r(B)=m}$，选 \textbf{A}。同时，由 $r(A)\le n$ 还得到 $m\le n$。
+
+\method{课堂中的尺寸检验}若 $m=5,n=2$，两个因子的秩最多为 $2$，乘积不可能是五阶单位阵。若 $m=2,n=5$，令 $A=(E_2,O)$，$B=A\T$ 就能满足题设。
+
+\note $AB=E_m$ 保证 $A$ 行满秩、$B$ 列满秩。若 $m<n$，则 $r(BA)\le m<n$，所以 $BA$ 不会等于 $E_n$。
+
+\lesson{158}{BV1kH4y1w73x}{再解含单位阵与逆矩阵的方程}
+\question 2022 年数学一。已知 $A,E-A$ 均可逆，$B$ 满足
+\[
+ [E-(E-A)^{-1}]B=A.
+\]
+求 $B-A$。
+
+\method{课堂板书}将 $E$ 写成 $(E-A)(E-A)^{-1}$，合并后得到
+\[
+ -A(E-A)^{-1}B=A.
+\]
+先左乘 $A^{-1}$，再左乘 $E-A$，即得 $-B=E-A$，故 $\boxed{B-A=-E}$。
+
+\method{讲义中的逆矩阵法}令 $M=E-(E-A)^{-1}$。由 $MB=A$ 可知 $|M||B|=|A|\ne0$，所以 $M$ 可逆。用定义构造它的逆，
+\[
+ M(E-A)=(E-A)-E=-A
+ \quad\Rightarrow\quad M^{-1}=-(E-A)A^{-1}.
+\]
+于是 $B=M^{-1}A=A-E$，结论相同。
+
+\note 同一真题也见\see{083}。由 $M(E-A)=-A$ 构造右逆时，$A^{-1}$ 要乘在右侧，这样才能直接消去 $A$。
+
+\lesson{159}{BV1yW421R7DM}{从结果矩阵倒推原矩阵}
+\question 2022 年数学二、三。将三阶矩阵 $A$ 的第二、三行交换，再将第二列的 $-1$ 倍加到第一列，得到
+\[
+ D=\mat{-2&1&-1\\1&-1&0\\-1&0&0}.
+\]
+求 $\tr(A^{-1})$。
+
+\sol 依次撤销两步操作。先在 $D$ 上把第二列加回第一列，再交换第二、三行，
+\[
+ D\ \longrightarrow\
+ \mat{-1&1&-1\\0&-1&0\\-1&0&0}
+ \ \longrightarrow\
+ A=\mat{-1&1&-1\\-1&0&0\\0&-1&0}.
+\]
+为求逆，令 $Ax=y$，由后两行先得 $x_1=-y_2,\ x_2=-y_3$，代入第一行得 $x_3=-y_1+y_2-y_3$，于是
+\[
+ A^{-1}=\mat{0&-1&0\\0&0&-1\\-1&1&-1},
+ \qquad\boxed{\tr(A^{-1})=-1}.
+\]
+\note 同题的初等矩阵乘法见\see{088}。行交换的逆操作仍为交换同一对行，列倍加的逆操作则需将所加倍数变号。
+
+\lesson{160}{BV1pi421Y7Co}{从列的表示关系证明分块秩公式}
+\question $A,B$ 为 $n$ 阶矩阵，$(X,Y)$ 表示横向分块。选出恒成立的等式。
+\opt{A}{$r(A,AB)=r(A)$。}
+\opt{B}{$r(A,BA)=r(A)$。}
+\opt{C}{$r(A,B)=\max\{r(A),r(B)\}$。}
+\opt{D}{$r(A,B)=r(A\T,B\T)$。}
+
+\method{方法一}由 $(A,AB)=A(E,B)$ 得 $r(A,AB)\le r(A)$。左半块已是 $A$，故反向不等式也成立，选 \textbf{A}。
+
+\method{方法二}记 $A=(\alpha_1,\ldots,\alpha_n)$、$B=(b_{ij})$。$AB$ 的第 $j$ 列为 $\sum_i b_{ij}\alpha_i$。$(A,AB)$ 的每一列都能由 $A$ 表示，且 $A$ 的列已包含在其中。两组列等价，因而等秩。
+
+\method{讲义反例}取 $A=\sm{1&1\\0&0}$、$B=\sm{0&0\\1&1}$。有 $BA=B$，两矩阵各秩为 $1$，
+\[
+ r(A,BA)=r(A,B)=2,\qquad r(A\T,B\T)=1.
+\]
+故 B、C、D 均不成立。真正的整体转置为 $(A,B)\T=\sm{A\T\\B\T}$。
+
+\method{片尾题面}2017 年数学一、三。若 $M=\sm{1&0&1\\1&1&2\\0&1&1}$，三维列向量 $u_1,u_2,u_3$ 无关，求 $r(Mu_1,Mu_2,Mu_3)$。补算得 $(u_1,u_2,u_3)$ 可逆，故所求为 $r(M)=2$。
+
+\note 同题见\see{092}。后一小题用到了可逆右乘不改变秩。
+
+\lesson{161}{BV1Br421T7E3}{有两列公共向量的等价条件}
+\question 2022 年数学一、二、三。设
+\[
+ \alpha_1=\mat{\lambda\\1\\1},\quad
+ \alpha_2=\mat{1\\\lambda\\1},\quad
+ \alpha_3=\mat{1\\1\\\lambda},\quad
+ \alpha_4=\mat{1\\\lambda\\\lambda^2}.
+\]
+若 $(\alpha_1,\alpha_2,\alpha_3)$ 与 $(\alpha_1,\alpha_2,\alpha_4)$ 等价，求 $\lambda$ 的取值范围。
+\opts{\R}{\R\setminus\{-2\}}{\R\setminus\{-1,-2\}}{\R\setminus\{-1\}}
+
+\sol 记两组组成的矩阵为 $U,V$。因为前两列相同，只需检验 $Ux=\alpha_4$ 和 $Vy=\alpha_3$ 是否都有解。也可同时化简四列，比较两个三列子式，
+\[
+ |U|=(\lambda-1)^2(\lambda+2),\quad
+ |V|=(\lambda-1)^2(\lambda+1)^2.
+\]
+其中第二式可先将第三列减去第二列，再按第三列展开。
+
+\method{分类}若 $\lambda\notin\{1,-1,-2\}$，二者均满秩，等价。若 $\lambda=1$，四列都是 $(1,1,1)\T$，两组仍等价。
+\[
+ \begin{array}{c|cc}
+ &r(U)&r(V)\\ \hline
+ \lambda=-1&3&2\\
+ \lambda=-2&2&3
+ \end{array}
+\]
+这两种情形均不等价。所以选 \textbf{C}。
+
+\note 同时消元时先把使主元为零的参数单列讨论。若一开始就约去 $\lambda-1$，会错过两组都退化为同一条直线的情形。
+
+\lesson{162}{BV1Ay411B7EY}{代数余子式等于原元素的方程}
+\question 已知 $n$ 阶实方阵 $A=(a_{ij})$ 满足 $A_{ij}=a_{ij}$（所有 $i,j$），且 $|A|=1$、$a_{11}=1$。求 $Ax=e_1$ 的解。
+
+\sol 由代数余子式与伴随矩阵的下标关系，
+\[
+ A^*=A\T,\qquad
+ A^{-1}=\frac{A^*}{|A|}=A\T.
+\]
+因此 $A$ 为正交矩阵。由 $AA\T=E$ 的第一行第一列得到
+\[
+ a_{11}^2+a_{12}^2+\cdots+a_{1n}^2=1.
+\]
+已知 $a_{11}=1$，于是其他各项均为零。第一行正好是 $e_1\T$，故
+\[
+ \boxed{x=A^{-1}e_1=A\T e_1=e_1}.
+\]
+
+\method{结构}同样用 $A\T A=E$ 可知第一列也是 $e_1$。因此 $A$ 可写成 $\diag(1,A_1)$，其中 $A_1$ 为正交矩阵，这也直接说明 $Ae_1=e_1$。
+
+\note $A_{ij}=a_{ij}$ 的直接结论是 $A^*=A\T$。伴随矩阵的定义中包含一次转置。对照\see{079}。
+
+\groupname{真题与综合训练\quad 特征值及二次型}
+\lesson{163}{BV1Xb421n7ot}{常对角元与常非对角元的对角化}
+\question 2004 年数学三。设 $n$ 阶矩阵 $A$ 的对角元全为 $1$，其余各元全为 $b$。（1）求全部特征值和特征向量。（2）求可逆矩阵 $P$ 使 $P^{-1}AP$ 为对角阵。
+
+\sol 写 $A=(1-b)E+b\one\one\T$，由行和或行列式变换得
+\[
+ |\lambda E-A|=[\lambda-1-(n-1)b](\lambda-1+b)^{n-1}.
+\]
+若 $b=0$，$A=E$，唯一特征值为 $1$，任一非零向量都是特征向量，可取任意可逆 $P$。
+
+\method{当 $b\ne0$}对 $\lambda_1=1+(n-1)b$，特征方程组化为 $nx_i=\sum_j x_j$，即 $x_1=\cdots=x_n$。全部特征向量为 $c\one$，$c\ne0$。
+
+对 $\lambda_2=1-b$，只需 $\sum_j x_j=0$。全部特征向量为
+\[
+ \sum_{j=2}^n c_j(e_j-e_1),\qquad c_2,\ldots,c_n\text{ 不全为零}.
+\]
+\method{取变换矩阵}由两个特征空间分别选基，
+\[
+ \begin{aligned}
+ P&=(\one,e_2-e_1,\ldots,e_n-e_1),\\
+ P^{-1}AP&=\diag(1+(n-1)b,1-b,\ldots,1-b).
+ \end{aligned}
+\]
+第一列分量和为 $n$，其余列分量和为零且独立，故 $P$ 可逆。
+
+\note 先单独处理 $b=0$，再消去特征方程组中的公因子 $b$。一阶时只有对角元 $1$，直接取 $P=(1)$ 即可。
+
+\lesson{164}{BV1QT421r7FK}{用特征值计算矩阵多项式的行列式}
+\question 2015 年数学二、三。三阶方阵 $A$ 的特征值为 $2,-2,1$。设 $B=A^2-A+E$，求 $|B|$。
+
+\sol 令 $p(t)=t^2-t+1$。若 $Av=\lambda v$ 且 $v\ne0$，则
+\[
+ Bv=(A^2-A+E)v=(\lambda^2-\lambda+1)v.
+\]
+三个特征值互异，故相应特征向量构成一组基。逐个代入，
+\[
+ \begin{aligned}
+ p(2)&=4-2+1=3,\\
+ p(-2)&=4+2+1=7,\\
+ p(1)&=1-1+1=1.
+ \end{aligned}
+\]
+因此 $B$ 的三个特征值为 $3,7,1$，它们的乘积为
+\[
+ \boxed{|B|=3\cdot7\cdot1=21}.
+\]
+\note 代入标量多项式时，单位阵对应常数 $1$。负特征值代入一次项要保留括号，尤其是 $-(-2)=2$。
+
+\lesson{165}{BV156421f7nd}{用向量及其像作基判定对角化}
+\question 2020 年数学一、二、三。设 $A$ 是二阶矩阵，$\alpha\ne0$ 且 $\alpha$ 不是 $A$ 的特征向量，$P=(\alpha,A\alpha)$。
+\par （1）证明 $P$ 可逆。（2）若 $A^2\alpha+A\alpha-6\alpha=0$，求 $P^{-1}AP$，并判断 $A$ 是否相似于对角阵。
+
+\method{第一问}若 $\alpha,A\alpha$ 相关，由 $\alpha\ne0$，必存在 $k$ 使 $A\alpha=k\alpha$，与题意矛盾。因此 $P$ 的两列线性无关，$P$ 可逆。
+
+\method{第二问}用题设将 $A^2\alpha$ 化成前两列的线性组合，
+\[
+ \begin{aligned}
+ AP&=(A\alpha,A^2\alpha)\\
+   &=(A\alpha,6\alpha-A\alpha)
+    =P\mat{0&6\\1&-1}.
+ \end{aligned}
+\]
+从而 $\boxed{P^{-1}AP=\sm{0&6\\1&-1}}$。右侧矩阵的特征多项式为
+\[
+ \dett{\lambda&-6\\-1&\lambda+1}=\lambda^2+\lambda-6
+ =(\lambda-2)(\lambda+3).
+\]
+$A$ 有两个不同特征值 $2,-3$，故能相似对角化。
+
+\note $P$ 将未知矩阵化成可以直接计算的矩阵。它的两列构成一组基，但还不是对角化需要的特征向量组。
+
+\lesson{166}{BV1SE421A7Hm}{平方和等于零及其规范形}
+\question 2018 年数学一、二、三。设
+\[
+ f=(x_1-x_2+x_3)^2+(x_2+x_3)^2+(x_1+ax_3)^2.
+\]
+（1）求 $f=0$ 的所有实解。（2）按 $a$ 分类求规范形。
+
+\method{第一问}平方和为零当且仅当三个一次式同时为零。记它们依次为 $u,v,w$，则
+\[
+ \mat{u\\v\\w}=Cx,\quad C=\mat{1&-1&1\\0&1&1\\1&0&a},
+ \qquad |C|=a-2.
+\]
+若 $a\ne2$，只有 $x=0$。若 $a=2$，由 $v=0,w=0$ 得 $x_2=-x_3,x_1=-2x_3$，并且 $u=0$ 自动成立，故
+\[
+ x=t(-2,-1,1)\T,\quad t\in\R.
+\]
+
+\method{第二问}若 $a\ne2$，直接取 $y=Cx$，得到 $f=y_1^2+y_2^2+y_3^2$。也可由第一问知 $f\ge0$ 且只在原点为零，故正定。
+
+若 $a=2$，则 $w=u+v$。补全配方，
+\[
+ f=u^2+v^2+(u+v)^2
+ =2\left(u+\tfrac12v\right)^2+\tfrac32v^2.
+\]
+取 $y_1=\sqrt2(u+v/2),\ y_2=\sqrt{3/2}\,v,\ y_3=x_3$，得到 $f=y_1^2+y_2^2$。
+
+\note $a=2$ 时三项不独立，不能直接把它们当作三个新坐标。用 $x_3$ 补足第三个方向，才能保证换元可逆。
+
+\lesson{167}{BV16z421z75E}{正交标准形与二次型商的最小值}
+\question 2022 年数学二、三。已知
+\[
+ f=3x_1^2+4x_2^2+3x_3^2+2x_1x_3.
+\]
+（1）求正交变换 $x=Qy$ 化 $f$ 为标准形。（2）证明 $\min_{x\ne0} f/(x\T x)=2$。
+
+\method{第一问}二次型矩阵及一组单位正交特征向量组成的矩阵为
+\[
+ A=\mat{3&0&1\\0&4&0\\1&0&3},\quad
+ Q=\mat{0&1/\sqrt2&-1/\sqrt2\\1&0&0\\0&1/\sqrt2&1/\sqrt2}.
+\]
+三列的特征值依次为 $4,4,2$，所以 $Q\T AQ=\diag(4,4,2)$，即 $f=4y_1^2+4y_2^2+2y_3^2$。
+
+\method{第二问}正交变换保长度，$x\ne0$ 时有
+\[
+ \frac f{x\T x}=2+\frac{2y_1^2+2y_2^2}{y_1^2+y_2^2+y_3^2}\ge2.
+\]
+令 $y_1=y_2=0,\ y_3\ne0$ 取到等号。
+
+\method{直接配方}在原坐标中也可写成
+\[
+ \frac f{x\T x}=2+\frac{(x_1+x_3)^2+2x_2^2}{x_1^2+x_2^2+x_3^2}.
+\]
+故所有取等向量为 $x=t(1,0,-1)\T,\ t\ne0$，最小值为 $\boxed{2}$。
+
+\note 证明最小值需要同时给出下界与取等条件。这里任一非零的最小特征值对应向量都能取到该下界。
+
+\lesson{168}{BV1YS421X7ES}{重排原列并替换一列后的通解}
+\question 四阶矩阵 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$ 的方程 $Ax=\beta$ 有通解
+\[
+ (1,2,2,1)\T+c(1,-2,4,0)\T.
+\]
+令 $B=(\alpha_3,\alpha_2,\alpha_1,\beta-\alpha_4)$，求 $Bx=\alpha_1-\alpha_2$ 的通解。
+
+\sol 从特解、齐次方向分别读出
+\[
+ \beta-\alpha_4=\alpha_1+2\alpha_2+2\alpha_3,\qquad
+ \alpha_1-2\alpha_2+4\alpha_3=0.
+\]
+原方程只有一个自由参数，$r(A)=3$，前三列相关且加一列后秩为 $3$，故前三列秩恰为 $2$。$B$ 的第四列由前三列表示，所以 $r(B)=2$，需两个独立的齐次解。
+
+\method{按新列序写系数}$B$ 的第三列减第二列即右端，一个特解是 $(0,-1,1,0)\T$。将上面两式按 $B$ 的列次序移项，得到两个齐次解 $(4,-2,1,0)\T$ 和 $(2,2,1,-1)\T$，它们的末分量保证二者独立。故
+\[
+ \boxed{x=\mat{0\\-1\\1\\0}+s\mat{4\\-2\\1\\0}+t\mat{2\\2\\1\\-1}},
+ \quad s,t\in\R.
+\]
+\note 写系数前先标出新矩阵每列的含义。第一、三列已交换，直接沿用原齐次解会放错两个系数。
+
+\lesson{169}{BV1qU411U7EM}{由同一右端的三个解反求矩阵}
+\question 三元方程组 $\sum_{j=1}^3 a_{ij}x_j=1$（$i=1,2,3$）有三个解
+\[
+ \alpha_1=(1,0,0)\T,\quad \alpha_2=(-1,2,0)\T,\quad
+ \alpha_3=(-1,1,1)\T.
+\]
+求系数矩阵 $A$。
+
+\method{方法一\quad 直接代入}记 $A$ 的三列为 $u,v,w$。由三个解分别得到
+\[
+ u=\one,\quad -u+2v=\one,\quad -u+v+w=\one.
+\]
+逐个解出 $u=v=w=\one$，所以
+\[
+ \boxed{A=\mat{1&1&1\\1&1&1\\1&1&1}}.
+\]
+
+\method{方法二\quad 合并等式}令 $P=(\alpha_1,\alpha_2,\alpha_3)$，则 $AP=(\one,\one,\one)$。$P$ 是上三角阵，$|P|=2$，故 $A=(\one,\one,\one)P^{-1}$ 唯一确定。
+
+\method{讲义延伸}通解为 $x=(1-s-t,s,t)\T$。取单位正交基
+\[
+ \frac{\one}{\sqrt3},\quad \frac{(1,-1,0)\T}{\sqrt2},\quad
+ \frac{(1,1,-2)\T}{\sqrt6},
+\]
+可将 $A$ 化为 $\diag(3,0,0)$。又 $x\T Ax=(x_1+x_2+x_3)^2$，规范形为 $y_1^2$。
+
+\note 三个已知解线性无关，所以它们足以确定线性映射。方程组本身只有一条独立约束，仍有无穷多解。
+
+\lesson{170}{BV1N4421S7UV}{已知单根方向还原三元二次型}
+\question $A$ 实对称，$x\T Ax$ 经正交变换化为 $5y_1^2-y_2^2-y_3^2$，且 $A\alpha=5\alpha$，其中 $\alpha=(1,1,1)\T$。（1）求原二次型。（2）求上述正交变换。（3）若 $B=A^2+A-E$，求 $x\T Bx$ 的规范形。
+
+\method{第一问}重根 $-1$ 的特征空间与 $\alpha$ 正交，即 $x_1+x_2+x_3=0$。取其中两个独立向量 $(-1,1,0)\T,(-1,0,1)\T$，与 $\alpha$ 依次为列组成 $P$。于是
+\[
+ A=P\diag(5,-1,-1)P^{-1}=\mat{1&2&2\\2&1&2\\2&2&1}.
+\]
+所以 $x\T Ax=x_1^2+x_2^2+x_3^2+4(x_1x_2+x_1x_3+x_2x_3)$。
+
+\method{第二问}将重根空间的两个向量正交化并单位化，取
+\[
+ x=Qy,\quad Q=\mat{1/\sqrt3&-1/\sqrt2&1/\sqrt6\\
+ 1/\sqrt3&1/\sqrt2&1/\sqrt6\\1/\sqrt3&0&-2/\sqrt6}.
+\]
+此时 $Q\T Q=E$，$Q\T AQ=\diag(5,-1,-1)$。
+
+\method{第三问}将特征值代入 $t^2+t-1$，得 $B$ 的特征值为 $29,-1,-1$，所以规范形为 $\boxed{z_1^2-z_2^2-z_3^2}$。
+
+\note 第一问只要求 $P$ 可逆。第二问要求正交，需在重根的特征空间内额外检验内积和长度。
+
+\lesson{171}{BV1Yf421q7kL}{由一组基的像判断五项矩阵性质}
+\question $A$ 为三阶方阵，$C=(\alpha_1,\alpha_2,\alpha_3)$ 的列线性无关。已知
+\[
+ A\alpha_1=\alpha_1+\alpha_2+\alpha_3,\quad
+ A\alpha_2=2\alpha_2+\alpha_3,\quad A\alpha_3=2\alpha_2+3\alpha_3.
+\]
+（1）求 $B$ 使 $AC=CB$。（2）求 $A$ 的特征值。（3）求 $P$ 使 $P^{-1}BP$ 为对角阵。（4）求 $r(A+E)$。（5）$A+E$ 是否正定？
+
+\method{第一、二问}将每个像的坐标分别写成一列，
+\[
+ B=C^{-1}AC=\mat{1&0&0\\1&2&2\\1&1&3},\quad
+ |\lambda E-B|=(\lambda-1)^2(\lambda-4).
+\]
+所以 $A$ 的特征值是 $1,1,4$。
+
+\method{第三、四问}分别解 $(B-E)v=0$ 和 $(B-4E)v=0$，可取
+\[
+ P=\mat{-1&-2&0\\1&0&1\\0&1&1},\qquad
+ P^{-1}BP=\diag(1,1,4).
+\]
+$A+E$ 的特征值为 $2,2,5$，行列式为 $20$，故秩为 $3$。
+
+\method{第五问\quad 条件核验}课上据特征值全正判为正定，但题设未保证 $A$ 实对称，\textbf{不能据此断定}。取 $C=\diag(1,10,1)$，令 $A=CBC^{-1}$，仍满足全部关系。对 $x=(1,-1,0)\T$ 有
+\[
+ x\T(A+E)x=2-10+3=-5<0.
+\]
+\note 若另加 $A$ 实对称，则 $A+E$ 的三个正特征值足以证明正定。若取 $C=P^{-1}$，也确能得到正定的 $A+E$。
+
+\lesson{172}{BV1yb421E7YP}{由四个生成向量挑选基础解系}
+\question $A$ 为 $3\times4$ 矩阵，$r(A)=1$。以下四个列向量线性相关，并能表示 $Ax=0$ 的任一解，
+\[
+ \begin{aligned}
+ \alpha_1&=(1,2,0,2)\T,&\alpha_2&=(1,-1,a,5)\T,\\
+ \alpha_3&=(2,a,-3,-5)\T,&\alpha_4&=(-1,-1,1,a)\T.
+ \end{aligned}
+\]
+求 $Ax=0$ 的基础解系。
+
+\sol 设 $M=(\alpha_1,\ldots,\alpha_4)$。由线性相关，
+\[
+ |M|=\dett{1&1&2&-1\\2&-1&a&-1\\0&a&-3&1\\2&5&-5&a}
+ =-(a+3)(a-1)(a-4)=0.
+\]
+故 $a=-3,1,4$。已知 $\dim\ker A=4-1=3$，且 $\ker A\subseteq\im M$。又 $r(M)\le3$，所以 $\ker A=\im M$。
+
+\method{补算各组基}取前三列的前三个分量构成的子式，
+\[
+ \dett{1&1&2\\2&-1&a\\0&a&-3}=-a^2+4a+9.
+\]
+在三个参数值处依次为 $-12,12,9$，均不为零。故三种情况下均可代入相应 $a$，取 $\boxed{\alpha_1,\alpha_2,\alpha_3}$ 为一组基础解系。
+
+\note 已知这些向量能够表示所有解，只直接给出了空间包含关系。再用线性相关带来的维数上界，才能确认选出的三列本身也是解。
+
+\lesson{173}{BV17T42167sw}{用迹和惯性指数分别检验相似与合同}
+\question 2007 年数学一、二、三。已知
+\[
+ A=\mat{2&-1&-1\\-1&2&-1\\-1&-1&2},\qquad B=\diag(1,1,0).
+\]
+判断两者的关系。
+\opts{\text{合同且相似}}{\text{合同但不相似}}{\text{不合同但相似}}{\text{既不合同又不相似}}
+
+\method{先看相似}由主对角线直接相加，
+\[
+ \tr A=2+2+2=6,\qquad\tr B=1+1+0=2.
+\]
+迹不同，故不相似。
+
+\method{再看合同}写 $A=3E-\one\one\T$。在 $\one$ 方向上 $A\one=0$，在与 $\one$ 正交的二维平面内 $Ax=3x$。故
+\[
+ \begin{array}{c|c|ccc}
+ &\text{特征值}&\text{正}&\text{负}&\text{零}\\\hline
+ A&3,3,0&2&0&1\\
+ B&1,1,0&2&0&1
+ \end{array}
+\]
+两个实对称矩阵的惯性指数相同，故合同。正确答案为 \textbf{B}。
+
+\note 画面讲义把 $\tr A$ 印成 $8$，末行又标为 C。按矩阵实际数值及本讲口述，结论为合同但不相似。参见\see{130}第一题。
+
+\lesson{174}{BV1sE4m1R77r}{由规范形反推三个特征值的符号}
+\question 2009 年数学一、二、三。已知
+\[
+ f=ax_1^2+ax_2^2+(a-1)x_3^2+2x_1x_3-2x_2x_3.
+\]
+（1）求二次型矩阵的所有特征值。（2）若规范形为 $y_1^2+y_2^2$，求 $a$。
+
+\method{第一问}写出对称矩阵，令 $t=\lambda-a$，
+\[
+ A=\mat{a&0&1\\0&a&-1\\1&-1&a-1},\quad
+ |\lambda E-A|=\dett{t&0&-1\\0&t&1\\-1&1&t+1}.
+\]
+展开并因式分解，
+\[
+ t^2(t+1)-2t=t(t-1)(t+2).
+\]
+故三个特征值为 $\boxed{a-2,\ a,\ a+1}$，已按从小到大排列。
+
+\method{第二问}规范形给出两个正特征值和一个零特征值。于是最小的 $a-2$ 必为零，另外两项必须大于零。取 $a=2$ 时特征值为 $0,2,3$，符合要求，故 $\boxed{a=2}$。
+
+\note 若先由 $|A|=a(a+1)(a-2)=0$ 求候选，还需排除 $a=0,-1$。这两个值都会带来负特征值，和规范形矛盾。
+
+\lesson{175}{BV1aW4219776}{列相关且特征值互异时的通解}
+\question 2017 年数学一、二、三。三阶矩阵 $A=(\alpha_1,\alpha_2,\alpha_3)$ 有三个不同特征值，且 $\alpha_3=\alpha_1+2\alpha_2$。
+\par （1）证明 $r(A)=2$。（2）令 $\beta=\alpha_1+\alpha_2+\alpha_3$，求 $Ax=\beta$ 的通解。
+
+\method{第一问}由列关系知 $|A|=0$，所以 $0$ 是特征值。三个特征值互异，另外两个一定非零。$A$ 可相似对角化，故
+\[
+ r(A)=r\bigl(\diag(0,\lambda_2,\lambda_3)\bigr)=2.
+\]
+
+\method{第二问}由右端的表达式，
+\[
+ A(1,1,1)\T=\alpha_1+\alpha_2+\alpha_3=\beta.
+\]
+又由题设，
+\[
+ A(1,2,-1)\T=\alpha_1+2\alpha_2-\alpha_3=0.
+\]
+因 $\dim\ker A=1$，已经找齐独立方向，通解为
+\[
+ \boxed{x=(1,1,1)\T+c(1,2,-1)\T,\qquad c\in\R}.
+\]
+\note 仅凭列向量组线性相关可知 $r(A)\le2$。特征值互异排除了更低的秩，还保证零特征值对应的特征空间恰为一维。
+
+\lesson{176}{BV1Y4421Z7o9}{用同一对角阵连接两个相似矩阵}
+\question 2019 年数学一、二、三。设
+\[
+ A=\mat{-2&-2&1\\2&x&-2\\0&0&-2},\qquad
+ B=\mat{2&1&0\\0&-1&0\\0&0&y}
+\]
+相似。（1）求 $x,y$。（2）求可逆矩阵 $P$ 使 $P^{-1}AP=B$。
+
+\method{第一问}由迹和行列式相等，
+\[
+ x-4=y+1,\qquad4x-8=-2y,
+\]
+解得 $\boxed{x=3,\ y=-2}$。
+
+\method{第二问}按 $-2,2,-1$ 的同一顺序分别求两矩阵的特征向量，将它们按列排列为
+\[
+ P_1=\mat{-1&-1&-2\\2&2&1\\4&0&0},\qquad
+ P_2=\mat{0&1&-1\\0&0&3\\1&0&0}.
+\]
+两者满足 $P_1^{-1}AP_1=P_2^{-1}BP_2=\diag(-2,2,-1)$。所以
+\[
+ B=P_2P_1^{-1}AP_1P_2^{-1},\qquad
+ \boxed{P=P_1P_2^{-1}=\mat{-1&-1&-1\\2&1&2\\0&0&4}}.
+\]
+计算得 $|P|=4$，直接相乘也有 $AP=PB$。
+
+\note 两套特征向量若按不同的顺序排，所得对角阵便不相同。先统一特征值顺序，再合并相似变换。
+
+\groupname{分题复习\quad 行列式与矩阵运算}
+\lesson{177}{BV1bM4m117oB}{不除以参数的四阶行列式消元}
+\question 计算
+\[
+ D=\dett{a_1&-1&0&0\\a_2&x&-1&0\\
+ a_3&0&x&-1\\a_4&0&0&x}.
+\]
+
+\method{方法一\quad 逐行向下消元}按 $i=2,3,4$ 的顺序作 $R_i\gets R_i+xR_{i-1}$，每一步使用刚更新的上一行。第一列自上而下变成
+\[
+ a_1,\quad a_1x+a_2,\quad
+ a_1x^2+a_2x+a_3,\quad a_1x^3+a_2x^2+a_3x+a_4.
+\]
+末行只有第一项可能非零。按末行展开，其代数余子式为 $(-1)^{4+1}(-1)^3=1$，故
+\[
+ \boxed{D=a_1x^3+a_2x^2+a_3x+a_4}.
+\]
+
+\method{方法二\quad 分两对消元}先作 $R_2\gets R_2+xR_1$、$R_4\gets R_4+xR_3$，第四行成为 $(a_4+xa_3,0,x^2,0)$。再作 $R_4\gets R_4+x^2R_2$，即得到与上法相同的末行。
+
+\method{按第一行展开}还可直接写成
+\[
+ D=a_1x^3+\dett{a_2&-1&0\\a_3&x&-1\\a_4&0&x}
+ =a_1x^3+a_2x^2+a_3x+a_4.
+\]
+
+\note 课堂小例中，同列两项若为 $a,a+1$，先将第二行减去第一行得到 $1$，再用这个 $1$ 消去 $a$，就避免了在未知 $a$ 是否为零时除以 $a$。
+
+\lesson{178}{BV1Ub421E7M7}{两个逆矩阵之和的行列式}
+\question 已知 $A,B$ 均为三阶矩阵，$|A|=3$，$|B|=2$，$|A+B|=a$。求 $|A^{-1}+B^{-1}|$。
+
+\method{方法一\quad 插入单位阵}两个矩阵均可逆。分别在两项中插入 $B^{-1}B$ 和 $AA^{-1}$，
+\[
+ \begin{aligned}
+ A^{-1}+B^{-1}
+ &=(B^{-1}B)A^{-1}+B^{-1}(AA^{-1})\\
+ &=B^{-1}(B+A)A^{-1}.
+ \end{aligned}
+\]
+取行列式，
+\[
+ |A^{-1}+B^{-1}|=\frac{|B+A|}{|B||A|}=\boxed{\frac a6}.
+\]
+
+\method{方法二\quad 左右同乘}不妨先将所求行列式乘以已知的 $|A||B|$，并安排好因子的位置，
+\[
+ \begin{aligned}
+ |A|\cdot|A^{-1}+B^{-1}|\cdot|B|
+ &=|A(A^{-1}+B^{-1})B|\\
+ &=|B+A|=a.
+ \end{aligned}
+\]
+因 $|A||B|=6$，同样得到 $a/6$。
+
+\note 两种写法都只用结合律、分配律和行列式的乘法公式，无须 $AB=BA$。若 $a=0$，结论仍成立。
+
+\lesson{179}{BV1Tx4y147wp}{由三个基向量的像求伴随行列式}
+\question $A$ 为三阶矩阵，$\alpha_1,\alpha_2,\alpha_3$ 为三个线性无关的三维列向量，满足
+\[
+ \begin{aligned}
+ A\alpha_1&=\alpha_2+\alpha_3,\\
+ A\alpha_2&=\alpha_1+\alpha_3,\\
+ A\alpha_3&=\alpha_1+3\alpha_2+2\alpha_3.
+ \end{aligned}
+\]
+求 $|A^*|$。
+
+\method{方法一\quad 换基}记 $P=(\alpha_1,\alpha_2,\alpha_3)$，由 $|P|\ne0$ 得
+\[
+ AP=P\mat{0&1&1\\1&0&3\\1&1&2}
+ \quad\Rightarrow\quad |A|=\dett{0&1&1\\1&0&3\\1&1&2}=2.
+\]
+所以 $\boxed{|A^*|=|A|^2=4}$。
+
+\method{方法二\quad 对向量列作消元}在 $|AP|$ 中把第三列减去第二列和三倍第一列，得到 $-2\alpha_3$。提出 $-2$，再从前两列中各减去 $\alpha_3$，
+\[
+ |A||P|=-2|\alpha_2,\alpha_1,\alpha_3|=2|P|.
+\]
+因 $|P|\ne0$，可约去它得到相同结论。
+
+\note 写下坐标矩阵后，第三列必须是 $(1,3,2)\T$。向量的先后次序对应坐标的行次序，像的编号对应列次序。
+
+\lesson{180}{BV1UZ421T78p}{带分数的循环矩阵与余子式总和}
+\question 设
+\[
+ A=\mat{0&1&0&0\\0&0&1/2&0\\
+ 0&0&0&1/3\\1/4&0&0&0}.
+\]
+求 $|A|$ 所有元素的代数余子式之和。
+
+\sol 按第一列展开，唯一的非零项在第四行，
+\[
+ |A|=(-1)^{4+1}\cdot\frac14\cdot1\cdot\frac12\cdot\frac13
+ =-\frac1{24}.
+\]
+令 $Ax=y$，则 $x=(4y_4,y_1,2y_2,3y_3)\T$。由此读出
+\[
+ A^{-1}=\mat{0&0&0&4\\1&0&0&0\\0&2&0&0\\0&0&3&0}.
+\]
+所有代数余子式之和等于 $A^*$ 的所有元素之和。由 $A^*=|A|A^{-1}$ 得
+\[
+ \sum_{i,j=1}^4 A_{ij}=-\frac1{24}(1+2+3+4)=\boxed{-\frac5{12}}.
+\]
+\note 这类矩阵每行每列都恰有一个非零元，求逆时将各非零元取倒数并交换行列下标。也可将右上方三阶对角块和左下角一阶块分别求逆后互换位置。
+
+\lesson{181}{BV1kz421i7Jx}{列交换与倍乘对伴随矩阵的作用}
+\question 三阶矩阵 $A$ 可逆，将第二、三列交换得到 $B$，再把 $B$ 的第二列乘 $-2$ 得 $C$。求满足 $PA^*=C^*$ 的矩阵 $P$。
+
+\sol 两次列变换都通过右乘实现。令
+\[
+ P_1=\mat{1&0&0\\0&0&1\\0&1&0},\qquad
+ P_2=\diag(1,-2,1),
+\]
+则 $C=AP_1P_2$。乘积取伴随后因子次序反过来，
+\[
+ C^*=P_2^*P_1^*A^*.
+\]
+由 $A^*$ 可逆，所求矩阵唯一，且
+\[
+ \begin{aligned}
+ P&=|P_2||P_1|P_2^{-1}P_1^{-1}\\
+  &=2\mat{1&0&0\\0&-1/2&0\\0&0&1}
+       \mat{1&0&0\\0&0&1\\0&1&0}
+   =\boxed{\mat{2&0&0\\0&0&-1\\0&2&0}}.
+ \end{aligned}
+\]
+
+\note 对于可逆矩阵 $U,V$，由伴随矩阵与逆矩阵的关系得到
+\[
+ (UV)^*=|U||V|V^{-1}U^{-1}=V^*U^*.
+\]
+交换矩阵满足 $P_1^{-1}=P_1$，但 $|P_1|=-1$，不能漏掉符号。
+
+\lesson{182}{BV1ay411e7Yn}{先确定幂的周期再消去相似变换}
+\question 给定
+\[
+ A=\mat{0&-1&0\\1&0&0\\0&0&-1},\qquad B=P^{-1}AP,
+\]
+其中 $P$ 为三阶可逆矩阵。求 $B^{2004}-2A^2$。
+
+\sol 将 $A$ 按 $2+1$ 分块。左上角是平面内旋转直角的矩阵，平方为 $-E_2$，右下角的 $-1$ 平方为 $1$，所以
+\[
+ A^2=\diag(-1,-1,1),\qquad A^4=E.
+\]
+由相似关系的幂运算，
+\[
+ B^{2004}=P^{-1}A^{2004}P
+ =P^{-1}(A^4)^{501}P=E.
+\]
+因此
+\[
+ \boxed{B^{2004}-2A^2=E-2\diag(-1,-1,1)=\diag(3,3,-1)}.
+\]
+
+\note 对任意正整数 $k$，$(P^{-1}AP)^k=P^{-1}A^kP$。本题能直接消去 $P$，是因为 $A^{2004}$ 恰为单位矩阵。
+
+\lesson{183}{BV1mE421w77j}{副对角分块矩阵的伴随}
+\question $A,B$ 均为二阶矩阵，$|A|=2,\ |B|=3$。令
+\[
+ M=\mat{O&A\\B&O}.
+\]
+下列哪一个矩阵是 $M^*$？
+\opts{\sm{O&3B^*\\2A^*&O}}{\sm{O&2B^*\\3A^*&O}}{\sm{O&3A^*\\2B^*&O}}{\sm{O&2A^*\\3B^*&O}}
+
+\sol 把前两列整体移到后两列之后，共需 $2\cdot2=4$ 次相邻列交换。故 $|M|=(-1)^4|A||B|=6$。设候选矩阵为 $N=\sm{O&X\\Y&O}$，检验
+\[
+ MN=\mat{AY&O\\O&BX}=6E_4.
+\]
+由 $AA^*=2E_2$ 和 $BB^*=3E_2$，需要 $Y=3A^*$、$X=2B^*$。因此选 $\boxed{\mathrm B}$，即
+\[
+ M^*=6M^{-1}=6\mat{O&B^{-1}\\A^{-1}&O}
+ =\mat{O&2B^*\\3A^*&O}.
+\]
+
+\note 核对选项时，先看 $X,Y$ 的位置，再看系数。选项 A 乘回去的两个对角块分别为 $4E_2,9E_2$，不满足伴随恒等式。
+
+\lesson{184}{BV1Qf421q7sG}{一次消元求矩阵方程的全部解}
+\question 解 $AX=B$，其中
+\[
+ A=\mat{1&3&3\\2&6&9\\-1&-3&3},\qquad
+ B=\mat{2&-1&1\\7&4&-1\\4&13&-7}.
+\]
+
+\sol 把 $X$ 按列写成 $(x,y,z)$，三个方程组的系数矩阵都是 $A$。在右侧一次附加三列常数，得到
+\[
+ \left(\begin{array}{rrr|rrr}
+ 1&3&3&2&-1&1\\2&6&9&7&4&-1\\-1&-3&3&4&13&-7
+ \end{array}\right)
+ \longrightarrow
+ \left(\begin{array}{rrr|rrr}
+ 1&3&0&-1&-7&4\\0&0&1&1&2&-1\\0&0&0&0&0&0
+ \end{array}\right).
+\]
+每组方程的第二个未知量都是自由变量。令 $X$ 的第二行为 $(t,u,v)$，由第二个主元读出第三行，再将自由变量代入第一行，得
+\[
+ \boxed{X=\mat{-3t-1&-3u-7&-3v+4\\t&u&v\\1&2&-1}},
+ \qquad t,u,v\in\R.
+\]
+
+\note 每列的齐次解空间都是 $\Span\{(-3,1,0)\T\}$，但三列可以独立取系数。若三列共用同一个参数，会丢失解。
+
+\lesson{185}{BV1z2421Z7eQ}{提出可逆因子后求参数}
+\question 设
+\[
+ A=\mat{2&3&4\\6&t&2\\4&6&3},\qquad
+ B=\mat{1\\3\\0}(2,3,4).
+\]
+已知 $r(A+AB)=2$，求 $t$。
+
+\sol 从左侧提出 $A$，有 $A+AB=A(E+B)$。先算
+\[
+ E+B=\mat{3&3&4\\6&10&12\\0&0&1},\qquad
+ |E+B|=30-18=12.
+\]
+于是 $E+B$ 可逆，题意等价于 $r(A)=2$。对 $A$ 分别做 $R_2\gets R_2-3R_1$、$R_3\gets R_3-2R_1$，得
+\[
+ \mat{2&3&4\\0&t-9&-10\\0&0&-5}.
+\]
+第一行与第三行恒线性无关。第二行必须是第三行的倍数，故 $\boxed{t=9}$。
+
+\note 虽然 $B$ 本身的秩为 $1$，这里需要判断的是 $E+B$ 的可逆性。对可逆的 $P,Q$，有 $r(PAQ)=r(PA)=r(AQ)=r(A)$。仅由 $|A|=0$ 还须排除秩小于 $2$ 的情形。
+
+\lesson{186}{BV1Wi421a7Tb}{用已知伴随矩阵消去原矩阵}
+\question 已知四阶矩阵 $A$ 满足
+\[
+ A^*=\mat{1&0&0&0\\0&1&0&0\\1&0&1&0\\0&-3&0&8},\qquad
+ ABA^{-1}=BA^{-1}+3E.
+\]
+求 $B$。
+
+\sol 因 $|A|^3=|A^*|=8$，所以 $|A|=2$。等式两边先右乘 $A$，得到 $(A-E)B=3A$。再左乘 $A^*$，利用 $A^*A=2E$ 得
+\[
+ (2E-A^*)B=6E,\qquad
+ 2E-A^*=\mat{1&0&0&0\\0&1&0&0\\-1&0&1&0\\0&3&0&-6}.
+\]
+这个下三角矩阵的对角元都不为零。按行回代可得
+\[
+ B=6(2E-A^*)^{-1}=\boxed{\mat{6&0&0&0\\0&6&0&0\\6&0&6&0\\0&3&0&-1}}.
+\]
+
+\note 也可从 $(A-E)B=3A$ 左乘 $A^{-1}$，得 $(E-A^{-1})B=3E$，再代入 $A^{-1}=A^*/2$。右端的系数 $3$ 要保留到最后。
+
+\groupname{分题复习\quad 向量、秩与线性方程组}
+\lesson{187}{BV1yz421i79a}{两组向量只能单向表示的条件}
+\question 2005 年数学二。设 $A=(\alpha_1,\alpha_2,\alpha_3)$，$B=(\beta_1,\beta_2,\beta_3)$，其中
+\[
+ A=\mat{1&1&a\\1&a&1\\a&1&1},\qquad
+ B=\mat{1&-2&-2\\1&a&a\\a&4&a}.
+\]
+取何实数 $a$，使每个 $\alpha_i$ 都能用 $\beta$ 组线性表示，但 $\beta$ 组不能由 $\alpha$ 组线性表示？
+
+\sol 题意等价于 $r(A)<r(B)=r(A,B)$。对拼接矩阵同时消元，用第一行消去下两行首项，再将新的第二行加到第三行，得
+\[
+ \left(\begin{array}{rrr|rrr}
+ 1&1&a&1&-2&-2\\
+ 0&a-1&1-a&0&a+2&a+2\\
+ 0&0&2-a-a^2&0&3(a+2)&4a+2
+ \end{array}\right).
+\]
+因 $r(A)<3$，故 $|A|=-(a-1)^2(a+2)=0$。
+
+\method{当 $a=1$}左块秩为 $1$，右块的主元为 $1,3,9$，故 $r(B)=r(A,B)=3$，符合要求。
+
+\method{当 $a=-2$}左右两块的秩都为 $2$，拼接矩阵的秩却为 $3$，两组不能相互表示。
+
+\ans $\boxed{a=1}$。
+
+\note 一次行化简可以同时读取三种秩。对每一个子块都要单独检查非零行是否独立。
+
+\lesson{188}{BV1QW42197t2}{抽象向量组的极大无关组}
+\question $n$ 维向量 $\alpha_1,\alpha_2,\alpha_3$ 线性无关。记 $U=(\alpha_1,\alpha_2,\alpha_3)$，并设
+\[
+ V=(\beta_1,\beta_2,\beta_3)=UC,\qquad
+ C=\mat{a+1&3&5\\1&a+3&5\\1&3&a+5}.
+\]
+若 $\beta$ 组线性相关，求它的一个极大线性无关组，并用该组表示剩余向量。
+
+\sol 因为 $U$ 列满秩，$VC_0=0$ 与 $CC_0=0$ 对任一三维列向量 $C_0$ 等价。故可直接研究 $C$ 的列关系。从后两行各减第一行，得
+\[
+ C\longrightarrow\mat{a+1&3&5\\-a&a&0\\-a&0&a},
+ \qquad |C|=a^2(a+9)=0.
+\]
+
+\method{当 $a=0$}三列是同一个非零列的 $1,3,5$ 倍。取 $\boxed{\{\beta_1\}}$，则 $\beta_2=3\beta_1,\ \beta_3=5\beta_1$。
+
+\method{当 $a=-9$}后两行独立，且三列的和为零。前两列在后两行构成的子式为 $a^2\ne0$，可取 $\boxed{\{\beta_1,\beta_2\}}$，且 $\beta_3=-\beta_1-\beta_2$。
+
+\note 若行变换给出 $D=PC$，则 $V=(UP^{-1})D$。当 $D$ 仅第一行是 $(1,3,5)$ 时，三列均是 $UP^{-1}$ 的\textbf{第一列}的倍数。这里 $U$ 可能是长方形矩阵，只需它列满秩，无须写 $U^{-1}$。
+
+\lesson{189}{BV1ai421a7rW}{两个向量外积之和的秩}
+\question 2008 年数学一。设 $\alpha,\beta$ 为三维列向量，$A=\alpha\alpha\T+\beta\beta\T$。证明（1）$r(A)\le2$。（2）若 $\alpha,\beta$ 线性相关，则 $r(A)<2$。
+
+\method{第一问}设 $\alpha=(a_1,a_2,a_3)\T$。外积
+\[
+ \alpha\alpha\T=(a_1\alpha,a_2\alpha,a_3\alpha)
+\]
+的列都在 $\Span\{\alpha\}$ 中，因而秩至多为 $1$。同理 $r(\beta\beta\T)\le1$。由和的秩不等式，
+\[
+ r(A)\le r(\alpha\alpha\T)+r(\beta\beta\T)\le2.
+\]
+
+\method{第二问}若 $\alpha\ne0$，线性相关保证存在实数 $k$ 使 $\beta=k\alpha$。此时
+\[
+ A=(1+k^2)\alpha\alpha\T,\qquad r(A)=1.
+\]
+若 $\alpha=0$，则 $A=\beta\beta\T$ 的秩至多为 $1$。两向量全零时秩为 $0$。
+
+\note 不能从两向量相关直接断言 $\beta=k\alpha$，须先排除 $\alpha=0,\beta\ne0$。也可一次写出 $U=(\alpha,\beta)$，则 $A=UU\T$，立即有 $r(A)\le r(U)$，两问都得到证明。
+
+\lesson{190}{BV1ZZ421N75p}{用三个特解证明伴随矩阵为零}
+\question 四阶矩阵 $A$ 对应的方程组 $Ax=b$ 有三个解
+\[
+ \alpha_1=(1,9,9,9)\T,\quad
+ \alpha_2=(2,0,0,0)\T,\quad
+ \alpha_3=(2,0,0,1)\T.
+\]
+证明 $A^*=O$。
+
+\sol 两个特解相减得到齐次解。选取
+\[
+ u=\alpha_1-\alpha_2=(-1,9,9,9)\T,\qquad
+ v=\alpha_3-\alpha_2=(0,0,0,1)\T.
+\]
+它们均非零且不成比例，故 $\dim\ker A\ge2$。由秩与零空间维数的关系，
+\[
+ 4-r(A)\ge2,\qquad r(A)\le2.
+\]
+所有三阶子式都为零，因而所有代数余子式都为零，即 $\boxed{A^*=O}$。
+
+\note 对 $n$ 阶方阵（$n\ge2$），
+\[
+ r(A^*)=\begin{cases}
+ n,&r(A)=n,\\
+ 1,&r(A)=n-1,\\
+ 0,&r(A)\le n-2.
+ \end{cases}
+\]
+第三个差 $\alpha_1-\alpha_3=u-v$ 不能再增加维数。三个不同的解也未必给出两个独立的差向量，要用具体分量验证。
+
+\lesson{191}{BV1hE421w7Hm}{带参数的高阶齐次方程组}
+\question 2004 年数学一。设 $n\ge2$。方程组的第 $i$ 个方程中，第 $i$ 个系数为 $i+a$，其余系数均为 $i$，右端为零。求存在非零解的 $a$ 及相应通解。
+
+\sol 记 $S=\sum_{j=1}^n x_j$，$N=1+2+\cdots+n=n(n+1)/2$。原式即
+\[
+ iS+ax_i=0\quad (i=1,\ldots,n).
+\]
+将第 $i$ 行减去首行的 $i$ 倍，得到 $a(x_i-ix_1)=0$（$i\ge2$）。
+
+\method{当 $a=0$}各行只给出 $S=0$。令 $x_2,\ldots,x_n$ 自由取值，通解为
+\[
+ \boxed{x=\sum_{j=2}^n t_j(e_j-e_1)},\qquad t_j\in\R.
+\]
+
+\method{当 $a\ne0$}有 $x_i=ix_1$，故 $S=Nx_1$。首行变为 $(a+N)x_1=0$。仅当 $\boxed{a=-N}$ 时有非零解，通解为
+\[
+ \boxed{x=t(1,2,\ldots,n)\T},\qquad t\in\R.
+\]
+
+\method{另一种消元顺序}各行相加得 $(N+a)S=0$。若 $a\ne-N$，则 $S=0$，还需 $ax_i=0$。若 $a=-N$，则 $x_i=iS/N$，得到同样的两类解。
+
+\note 计算系数行列式时，可把各行之和置于首行，提出 $a+N$，再用全 $1$ 的首行消去下方首列，得到 $|A|=(a+N)a^{n-1}$。对方程组直接除以含参数的因子前，须先讨论因子为零的情况。
+
+\lesson{192}{BV18m4213739}{从已知特解到附加条件下的通解}
+\question 2004 年数学四。方程组
+\[
+ \begin{cases}
+ x_1+\lambda x_2+\mu x_3+x_4=0,\\
+ 2x_1+x_2+x_3+2x_4=0,\\
+ 3x_1+(2+\lambda)x_2+(4+\mu)x_3+4x_4=1
+ \end{cases}
+\]
+有解 $(1,-1,1,-1)\T$。（1）用特解和对应齐次组的基础解系表示全部解。（2）求其中满足 $x_2=x_3$ 的全部解。
+
+\sol 代入已知解得 $\lambda=\mu$。用第二式减去第一式的两倍，第三式减去第一、二式之和，原组等价于
+\[
+ \begin{cases}
+ x_1+\lambda(x_2+x_3)+x_4=0,\\
+ (1-2\lambda)(x_2+x_3)=0,\\
+ x_2+3x_3+x_4=1.
+ \end{cases}
+\]
+
+\method{当 $\lambda=\tfrac12$}令 $x_3=s,\ x_4=t$。第一问的通解是
+\[
+ x=\mat{-1/2\\1\\0\\0}+s\mat{1\\-3\\1\\0}
+ +t\mat{-1/2\\-1\\0\\1}.
+\]
+第二问要求 $1-3s-t=s$，即 $t=1-4s$。代回得
+\[
+ \boxed{x=(-1,0,0,1)\T+s(3,1,1,-4)\T}.
+\]
+
+\method{当 $\lambda\ne\tfrac12$}有 $x_2=-x_3$。令 $x_3=s$，则 $x_4=1-2s$，第一问的通解是
+\[
+ x=(-1,0,0,1)\T+s(2,-1,1,-2)\T.
+\]
+第二问迫使 $s=0$，只有 $\boxed{x=(-1,0,0,1)\T}$。
+
+\note 自由参数取遍实数。两种情形中，参数前的向量分别组成相应齐次组的基础解系。
+
+\lesson{193}{BV1Fx4y147wQ}{从两个特解的和构造齐次解}
+\question 四元方程组 $Ax=b$ 满足 $r(A)=3$，有三个解 $\alpha_1,\alpha_2,\alpha_3$。已知
+\[
+ \alpha_1=(1,1,1,1)\T,\qquad
+ \alpha_2+\alpha_3=(2,3,4,5)\T.
+\]
+求方程组的通解。
+
+\sol 齐次解空间的维数为 $4-3=1$。为利用已知的和，把两个齐次解相加，得
+\[
+ \begin{aligned}
+ (\alpha_2-\alpha_1)+(\alpha_3-\alpha_1)
+ &=\alpha_2+\alpha_3-2\alpha_1\\
+ &=(0,1,2,3)\T\ne0.
+ \end{aligned}
+\]
+该向量单独构成基础解系，所以
+\[
+ \boxed{x=(1,1,1,1)\T+t(0,1,2,3)\T},\qquad t\in\R.
+\]
+
+\method{课堂变式}若把条件改为 $\alpha_2+\tfrac12\alpha_3=(2,3,4,5)\T$，则相应地减去 $\tfrac32\alpha_1$，得到
+\[
+ \alpha_2+\tfrac12\alpha_3-\tfrac32\alpha_1
+ =\tfrac12(1,3,5,7)\T.
+\]
+故变式的通解为 $x=(1,1,1,1)\T+t(1,3,5,7)\T$。
+
+\note 当 $A\alpha_i=b$ 时，$A(\sum c_i\alpha_i)=(\sum c_i)b$。令系数之和为零即可构造齐次解，再检查所得向量非零。
+
+\lesson{194}{BV1jx4y147a2}{原方程无解时的正规方程}
+\question 2016 年数学二、三。设
+\[
+ A=\mat{1&1&1-a\\1&0&a\\a+1&1&a+1},\qquad
+ \beta=\mat{0\\1\\2a-2}.
+\]
+已知 $Ax=\beta$ 无解。（1）求 $a$。（2）求 $A\T Ax=A\T\beta$ 的通解。
+
+\method{第一问}先用第一行消去下两行的首项，再用新的第二行消去第三行的第二项。增广矩阵化为
+\[
+ \left(\begin{array}{ccc|c}
+ 1&1&1-a&0\\0&-1&2a-1&1\\0&0&a(2-a)&a-2
+ \end{array}\right).
+\]
+无解要求 $a(2-a)=0$ 且 $a-2\ne0$，故 $\boxed{a=0}$。若 $a=2$，最后一行全零，方程组反而有无穷多解。
+
+\method{第二问}取 $a=0$，实际计算两边，
+\[
+ A\T A=\mat{3&2&2\\2&2&2\\2&2&2},\qquad
+ A\T\beta=\mat{-1\\-2\\-2}.
+\]
+第一行减去第二行得 $x_1=1$，再得 $x_2+x_3=-2$。故
+\[
+ \boxed{x=(1,-2,0)\T+t(0,-1,1)\T},\qquad t\in\R.
+\]
+
+\note 左乘奇异的 $A\T$ 不保证同解。这里代回原式，残差 $Ax-\beta=(-1,0,1)\T$ 非零，却与 $A$ 的每一列正交，因此正规方程成立。
+
+\lesson{195}{BV16r421K7iy}{判定非齐次方程有解的充分条件}
+\question $A$ 为 $m\times n$ 矩阵。下列哪一项能充分保证非齐次方程组 $Ax=b$ 有解？
+\opts{\text{行向量组线性无关}}{\text{行向量组线性相关}}{\text{列向量组线性无关}}{\text{列向量组线性相关}}
+
+\sol 设 $A=(\alpha_1,\ldots,\alpha_n)$。方程组有解，就是存在一组数使
+\[
+ x_1\alpha_1+\cdots+x_n\alpha_n=b.
+\]
+要对任意 $b$ 保证这一点，列向量组须张成整个 $\R^m$，即列秩为 $m$。行秩与列秩相等，因此 $m$ 个行向量线性无关就够了。选 $\boxed{\mathrm A}$。
+
+\method{用增广矩阵验证}若行满秩，则
+\[
+ m=r(A)\le r(A,b)\le m,
+\]
+所以 $r(A)=r(A,b)$，方程组有解。
+
+\method{排除其余选项}取 $A=\sm{1\\0}$，$b=(0,1)\T$，行相关且列无关，但无解，排除 B、C。再取 $A=\sm{1&1\\0&0}$，仍用同一个 $b$，列相关也无解，排除 D。
+
+\note 行满秩保证存在解。列满秩保证有解时解唯一。若题目已经指定 $b$，行满秩只是充分条件。
+
+\groupname{分题复习\quad 特征值与相似对角化}
+\lesson{196}{BV11w4m1k7dG}{把四阶矩阵拆成秩一矩阵与数量矩阵}
+\question 设 $a\ne0$，求下列矩阵的特征值和全部特征向量。
+\[
+ A=\mat{1&a&a&a\\a&1&a&a\\a&a&1&a\\a&a&a&1}.
+\]
+
+\method{方法一\quad 行和与消元}在 $|\lambda E-A|$ 中，把其余三列都加到第一列，提出公因子 $\lambda-1-3a$，再将后面三行分别减去首行，得
+\[
+ |\lambda E-A|=(\lambda-1-3a)(\lambda-1+a)^3.
+\]
+解相应的齐次方程组，得到两类特征向量。
+\[
+ \begin{array}{c|l}
+ \lambda&\text{特征向量}\\ \hline
+ 1+3a&t(1,1,1,1)\T,\quad t\ne0\\
+ 1-a&(-u-v-w,u,v,w)\T,\quad(u,v,w)\ne(0,0,0)
+ \end{array}
+\]
+
+\method{方法二\quad 分离参数}写成 $A=B+(1-a)E$，其中 $B=a\one\one\T$。因 $B$ 秩为 $1$，其零空间是三维子空间 $\one\T x=0$。又有 $B\one=4a\one$。将 $B$ 的特征值 $0,4a$ 各加上 $1-a$，对应的特征向量保持不变。
+
+\note 若 $Bv=\lambda v$，则 $(B+kE)v=(\lambda+k)v$。拆成数量矩阵与秩一矩阵正是为了利用这个性质。一般矩阵之和的特征值不能任意配对相加。
+
+\lesson{197}{BV1hx4y147rN}{从非齐次通解读出全部特征值}
+\question $A$ 为三阶矩阵，非齐次方程组 $Ax=b$ 的通解是
+\[
+ x=5b+k_1\eta_1+k_2\eta_2,
+\]
+其中 $\eta_1,\eta_2$ 是 $Ax=0$ 的一个基础解系。求 $A$ 的特征值和特征向量。
+
+\sol 令 $k_1=k_2=0$，得到特解 $5b$。于是
+\[
+ A(5b)=b,\qquad Ab=\tfrac15 b.
+\]
+因为 $b\ne0$，这给出特征值 $\tfrac15$ 和一个特征向量 $b$。另一方面，
+\[
+ A\eta_1=A\eta_2=0,
+\]
+所以 $0$ 的特征空间恰为 $\Span\{\eta_1,\eta_2\}$。不同特征值对应的特征子空间只有零向量相交，故 $b,\eta_1,\eta_2$ 构成一组基。
+
+\ans 三个特征值为 $\boxed{\tfrac15,0,0}$。对应的全部特征向量为
+\[
+ \begin{aligned}
+ \lambda=\tfrac15&:\quad tb,\qquad t\ne0,\\
+ \lambda=0&:\quad u\eta_1+v\eta_2,\qquad (u,v)\ne(0,0).
+ \end{aligned}
+\]
+
+\note 从 $3-r(A)=2$ 可知 $r(A)=1$。确定零特征值的代数重数时，还用到了已找到一个非零特征值且矩阵只有三阶。
+
+\lesson{198}{BV1w4421S7Ho}{由两条向量等式构造特征向量}
+\question $A$ 为二阶矩阵，$\alpha_1,\alpha_2$ 是两个线性无关的二维列向量。已知
+\[
+ A\alpha_1=0,\qquad A\alpha_2=2\alpha_1+\alpha_2.
+\]
+求 $A$ 的特征值和特征向量。
+
+\method{方法一\quad 按定义凑等式}第一式给出特征值 $0$。第二式的右边再作用一次 $A$，有
+\[
+ A(2\alpha_1+\alpha_2)=2A\alpha_1+A\alpha_2=2\alpha_1+\alpha_2.
+\]
+由于 $\alpha_1,\alpha_2$ 线性无关，括号内的向量非零，故另一特征值为 $1$。全部特征向量为
+\[
+ \boxed{\lambda=0:\ t\alpha_1,\qquad
+ \lambda=1:\ t(2\alpha_1+\alpha_2)},\qquad t\ne0.
+\]
+
+\method{方法二\quad 在给定基下计算}令 $P=(\alpha_1,\alpha_2)$，则
+\[
+ AP=P\mat{0&2\\0&1}=PB.
+\]
+于是 $B=P^{-1}AP$。由 $|\lambda E-B|=\lambda(\lambda-1)$ 得到两个特征值，$B$ 对应的特征向量分别可取 $(1,0)\T,(2,1)\T$。
+
+\note 坐标向量 $y$ 满足 $By=\lambda y$ 时，$A(Py)=PBy=\lambda Py$。所以最后必须左乘 $P$，把坐标还原成原题中的向量。
+
+\lesson{199}{BV1gS421Q7fH}{找出不能相似对角化的三阶矩阵}
+\question 下列哪个矩阵不能相似对角化？
+\[
+ \begin{array}{ll}
+ \textsf{A.}\quad\mat{1&2&1\\0&3&0\\0&0&0}&
+ \qquad\textsf{B.}\quad\mat{1&2&1\\0&1&0\\0&0&3}\\[5pt]
+ \textsf{C.}\quad\mat{1&1&1\\2&2&2\\3&3&3}&
+ \qquad\textsf{D.}\quad\mat{1&2&3\\2&4&5\\3&5&6}
+ \end{array}
+\]
+
+\sol A 是上三角矩阵，三个特征值 $1,3,0$ 互异。D 是实对称矩阵。这两项都可以对角化。
+
+\method{检查 B}记该矩阵为 $M$。特征值 $1$ 是二重根，但
+\[
+ E-M=\mat{0&-2&-1\\0&0&0\\0&0&-2},\qquad r(E-M)=2.
+\]
+因此特征值 $1$ 只有一个线性无关的特征向量，加上特征值 $3$ 对应的一个，仍不足三个。选 $\boxed{\mathrm B}$。
+
+\method{检查 C}三个列向量相同且非零，所以秩为 $1$。零空间维数为 $2$，由迹知另一个特征值为 $6$，故能找到三个独立的特征向量。
+
+\note 对三阶矩阵，若二重特征值为 $\lambda$，可对角化要求 $r(\lambda E-M)=1$。若三个特征值都等于 $\lambda$，可对角化当且仅当 $M=\lambda E$。
+
+\lesson{200}{BV1rS42197Dg}{在给定基下求谱、对角化与秩}
+\question 三维列向量 $\alpha_1,\alpha_2,\alpha_3$ 线性无关。三阶矩阵 $A$ 满足
+\[
+ \begin{aligned}
+ A\alpha_1&=\alpha_1-\alpha_2+2\alpha_3,\\
+ A\alpha_2&=\alpha_1+3\alpha_2-6\alpha_3,\qquad A\alpha_3=0.
+ \end{aligned}
+\]
+（1）求特征值和特征向量。（2）判断能否相似对角化。（3）求 $r(A+E)$。
+
+\method{第一问}令 $P=(\alpha_1,\alpha_2,\alpha_3)$。从三式按列取出系数，有
+\[
+ B=P^{-1}AP=\mat{1&1&0\\-1&3&0\\2&-6&0},\quad
+ |\lambda E-B|=\lambda(\lambda-2)^2.
+\]
+对 $\lambda=0$，$By=0$ 给出 $y_1=y_2=0$。对 $\lambda=2$，$By=2y$ 给出 $y_2=y_1,\ y_3=-2y_1$。还原 $x=Py$，得
+\[
+ \begin{aligned}
+ \lambda=0&:\quad x=t\alpha_3,\\
+ \lambda=2&:\quad x=t(\alpha_1+\alpha_2-2\alpha_3),\qquad t\ne0.
+ \end{aligned}
+\]
+两式均须取非零倍数。
+
+\method{第二问}二重根 $2$ 的特征空间仅一维，故 $A$ 不能相似对角化。
+
+\method{第三问}$A+E$ 与 $B+E$ 相似，特征值为 $1,3,3$。所以 $|A+E|=9\ne0$，从而 $\boxed{r(A+E)=3}$。
+
+\note $AP=PB$ 同时包含了三条已知等式。计算 $B$ 的特征向量后，可以用原式直接验证所求线性组合。
+
+\lesson{201}{BV1nZ421K7No}{从两个对角化矩阵构造相似变换}
+\question 已知
+\[
+ A=\mat{1&4\\2&3},\qquad B=\mat{6&a\\-1&b}
+\]
+相似。求 $a,b$，再求一个可逆矩阵 $P$，使 $P^{-1}AP=B$。
+
+\sol 相似矩阵的迹与行列式分别相等，故
+\[
+ 4=6+b,\qquad -5=6b+a
+ \quad\Longrightarrow\quad \boxed{a=7,\quad b=-2}.
+\]
+两个矩阵的特征多项式均为 $(\lambda-5)(\lambda+1)$。按特征值 $5,-1$ 的顺序把各自的特征向量排列为列，得
+\[
+ P_1=\mat{1&-2\\1&1},\qquad P_2=\mat{-7&-1\\1&1}.
+\]
+于是 $P_1^{-1}AP_1=P_2^{-1}BP_2=\diag(5,-1)$。从等式中解出 $B$，有
+\[
+ B=(P_1P_2^{-1})^{-1}A(P_1P_2^{-1}).
+\]
+可取 $P_1P_2^{-1}=\sm{-1/2&-5/2\\0&1}$，或乘以非零常数 $-2$ 得到整数矩阵
+\[
+ \boxed{P=\mat{1&5\\0&-2}},\qquad AP=PB=\mat{1&-3\\2&4}.
+\]
+
+\note 先约定特征值的次序，再按相同次序取两个矩阵的特征向量。通过检验 $AP=PB$，可以避免再求一次逆。
+
+\lesson{202}{BV1D1421t7Tm}{特征多项式出现重根的两种途径}
+\question 已知
+\[
+ A=\mat{1&a&-3\\-1&4&-3\\1&-2&5}
+\]
+的特征值有重根。求出相应参数，并判断 $A$ 能否相似对角化，说明理由。
+
+\sol 在 $|\lambda E-A|$ 中，把第二行加到第三行，再把第三列从第二列中减去，按末行展开，得
+\[
+ |\lambda E-A|=(\lambda-2)(\lambda^2-8\lambda+10+a).
+\]
+重根既可能来自两个因式的公共零点，也可能来自二次因式自身。
+
+\method{情形一\quad 二次因式也有根 $2$}代入得 $4-16+10+a=0$，所以 $a=2$。特征值为 $2,2,6$，且
+\[
+ 2E-A=\mat{1&-2&3\\1&-2&3\\-1&2&-3},\qquad r(2E-A)=1.
+\]
+特征值 $2$ 的特征空间为二维，故 $\boxed{a=2\text{ 时能对角化}}$。
+
+\method{情形二\quad 二次因式有重根}令 $64-4(10+a)=0$，得 $a=6$，特征值为 $2,4,4$。此时
+\[
+ 4E-A=\mat{3&-6&3\\1&0&3\\-1&2&-1},\qquad r(4E-A)=2.
+\]
+特征值 $4$ 的特征空间仅为一维，故 $\boxed{a=6\text{ 时不能对角化}}$。
+
+\note 只对二次因式计算判别式会漏掉第一种情形。判断二重根时要看特征空间维数是否达到 $2$。
+
+\lesson{203}{BV1vf421i7nH}{已知零特征值求参数与高次幂}
+\question 已知 $0$ 是矩阵
+\[
+ A=\mat{1&1&2\\0&a&2\\1&-1&0}
+\]
+的特征值，求 $a$ 和 $A^n$（$n$ 为正整数）。
+
+\sol 因 $|A|=4-2a=0$，得 $\boxed{a=2}$。代回算得
+\[
+ |\lambda E-A|=\lambda(\lambda-1)(\lambda-2).
+\]
+依次解出特征值 $1,2,0$ 的特征向量，按列组成 $P$，并用 $(P\mid E)$ 求逆，得到
+\[
+ P=\mat{-1&1&-1\\-2&1&-1\\1&0&1},\quad
+ P^{-1}=\mat{1&-1&0\\1&0&1\\-1&1&1}.
+\]
+由 $A=P\diag(1,2,0)P^{-1}$，连乘时中间的 $P^{-1}P$ 都等于单位矩阵。故
+\[
+ \begin{aligned}
+ A^n&=P\diag(1,2^n,0)P^{-1}\\
+ &=\boxed{\mat{2^n-1&1&2^n\\2^n-2&2&2^n\\1&-1&0}}.
+ \end{aligned}
+\]
+
+\note 也可先取幂得到 $(P^{-1}AP)^n=P^{-1}A^nP$，再解出 $A^n$。另外两种常用思路是计算前几次幂后归纳证明，或者在秩为 $1$ 时写成 $A=\alpha\beta\T$，使用 $A^n=(\beta\T\alpha)^{n-1}A$（$n\ge2$）。
+
+\lesson{204}{BV1ib42177Ni}{先由方程筛选参数再反求矩阵}
+\question 三阶矩阵 $A$ 的特征值 $1,-1,0$ 依次对应特征向量
+\[
+ \alpha_1=\mat{1\\2a\\-1},\qquad
+ \alpha_2=\mat{a\\a+3\\a+2},\qquad
+ \alpha_3=\mat{a-2\\-1\\a+1}.
+\]
+已知下列方程组有无穷多解，求（1）$a$。（2）$A$ 和 $r(A^2-E)$。
+\[
+ \begin{cases}
+ x_1+2x_2-x_3=3,\\
+ 2x_1+(a+4)x_2+5x_3=6,\\
+ x_1+2x_2+ax_3=3.
+ \end{cases}
+\]
+
+\method{第一问}用第一行消去下面的首项，末两式变为 $ax_2+7x_3=0$、$(a+1)x_3=0$。要有自由变量，必须 $a=0$ 或 $-1$，这两种情形均相容。但 $a=-1$ 时 $\alpha_1=-\alpha_2$，与不同特征值的特征向量线性无关矛盾。故 $\boxed{a=0}$。
+
+\method{第二问}令 $\Lambda=\diag(1,-1,0)$，$P=(\alpha_1,\alpha_2,\alpha_3)$。由 $AP=P\Lambda$ 得
+\[
+ P=\mat{1&0&-2\\0&3&-1\\-1&2&1},\qquad
+ A=P\Lambda P^{-1}=\boxed{\mat{-5&4&-6\\3&-3&3\\7&-6&8}}.
+\]
+因 $A^2-E=P\diag(0,0,-1)P^{-1}$，得 $\boxed{r(A^2-E)=1}$。
+
+\note 板书结果第一行第三列漏了负号。检验 $A\alpha_1=\alpha_1$，第一分量应为 $-5-(-6)=1$。另两列满足 $A\alpha_2=-\alpha_2$、$A\alpha_3=0$。
+
+\lesson{205}{BV1Ef421e7dJ}{由幂等性和秩确定特征值}
+\question 三阶实对称矩阵 $A$ 满足 $A^2=A$ 且 $r(A)=2$。求 $A$ 的全部特征值。
+
+\sol 取非零特征向量 $v$，设 $Av=\lambda v$。由 $A^2=A$ 得
+\[
+ \lambda^2v=A^2v=Av=\lambda v,
+ \qquad \lambda(\lambda-1)=0.
+\]
+所以每个特征值只能是 $0$ 或 $1$。又因 $A$ 实对称，存在正交矩阵 $Q$ 满足
+\[
+ Q\T AQ=\diag(\lambda_1,\lambda_2,\lambda_3).
+\]
+对角矩阵的秩就是非零对角元的个数。由 $r(A)=2$，确定特征值为 $\boxed{1,1,0}$。
+
+\method{课堂举例}单独使用 $A^2=A$，既不能断言 $0,1$ 都出现，也无法确定重数。$E_3$、$\diag(1,0,0)$、$O$ 都幂等，非零特征值的个数却分别是 $3,1,0$。
+
+\note 若换成 $A^2-2A=-E$，同样得到 $(\lambda-1)^2=0$。若仍要求实对称，则对角化后所有对角元都为 $1$，必有 $A=E$，不能同时满足三阶且秩为 $2$。
+
+\groupname{分题复习\quad 二次型与正定性}
+\lesson{206}{BV1kz421e7SB}{用必要条件和顺序主子式判正定}
+\question 下列哪个矩阵正定？
+\[
+ \begin{array}{ll}
+ \textsf{A.}\quad\mat{1&2&1\\2&5&0\\1&0&-3}&
+ \qquad\textsf{B.}\quad\mat{1&3&4\\3&9&2\\4&2&6}\\[5pt]
+ \textsf{C.}\quad\mat{1&2&3\\2&5&7\\3&7&10}&
+ \qquad\textsf{D.}\quad\mat{2&-2&0\\-2&5&-1\\0&-1&2}
+ \end{array}
+\]
+
+\sol A 的第三个对角元为 $-3$，取 $x=e_3$ 即有 $x\T Ax<0$。
+
+B 的二阶顺序主子式为 $1\cdot9-3^2=0$，不能正定。
+
+C 的第三列等于前两列之和，故行列式为零，也不能正定。
+
+\method{检验 D}三个顺序主子式依次为
+\[
+ \begin{aligned}
+ \Delta_1&=2,\\
+ \Delta_2&=2\cdot5-(-2)^2=6,\\
+ \Delta_3&=2\cdot5\cdot2-(-2)^2\cdot2-2\cdot(-1)^2=10.
+ \end{aligned}
+\]
+三者都严格为正，故选 $\boxed{\mathrm D}$。
+
+\note 按本课的实对称矩阵约定，先查对称性，再检查对角元和行列式这两个必要条件。要确认正定，可检验所有顺序主子式。
+
+\lesson{207}{BV18y411v73w}{只有交叉项时如何配方}
+\question 用配方法把 $f=2x_1x_2+4x_1x_3$ 化为标准形，写出所用的可逆线性替换。再试用正交变换求标准形。
+
+\method{配方法}先令 $x_1=y_1+y_2,\ x_2=y_1-y_2,\ x_3=y_3$，使交叉项 $2x_1x_2$ 产生两个平方项。继续配方，
+\[
+ \begin{aligned}
+ f&=2y_1^2-2y_2^2+4y_1y_3+4y_2y_3\\
+ &=2(y_1+y_3)^2-2(y_2-y_3)^2.
+ \end{aligned}
+\]
+取 $z_1=y_1+y_3,\ z_2=y_2-y_3,\ z_3=y_3$。合并两步替换，即
+\[
+ x=\mat{1&1&0\\1&-1&-2\\0&0&1}z,\qquad
+ \boxed{f=2z_1^2-2z_2^2}.
+\]
+变换矩阵的行列式为 $-2$，故可逆。
+
+\method{正交变换}二次型矩阵和特征多项式为
+\[
+ A=\mat{0&1&2\\1&0&0\\2&0&0},\qquad
+ |\lambda E-A|=\lambda(\lambda^2-5).
+\]
+补出按 $\sqrt5,-\sqrt5,0$ 排列的单位特征向量，组成
+\[
+ Q=\left(\frac1{\sqrt{10}}\mat{\sqrt5\\1\\2},\
+ \frac1{\sqrt{10}}\mat{-\sqrt5\\1\\2},\
+ \frac1{\sqrt5}\mat{0\\-2\\1}\right).
+\]
+取 $x=Qu$，得 $\boxed{f=\sqrt5\,u_1^2-\sqrt5\,u_2^2}$。
+
+\note 一般可逆替换保持正、负惯性指数。正交替换还使标准形的平方项系数恰为原矩阵的特征值。
+
+\lesson{208}{BV1Hf421i7NB}{由正交变换前后的迹与行列式求参}
+\question 二次型
+\[
+ f=2x_1^2+ax_3^2+2x_2x_3
+\]
+经正交变换 $x=Py$ 化为 $y_1^2+by_2^2-y_3^2$，求 $a$。
+
+\sol 原二次型与变换后的矩阵分别为
+\[
+ A=\mat{2&0&0\\0&0&1\\0&1&a},\qquad
+ D=\diag(1,b,-1).
+\]
+因 $P$ 正交，所以 $D=P\T AP=P^{-1}AP$。比较行列式，
+\[
+ |A|=2\dett{0&1\\1&a}=-2,\qquad |D|=-b,
+\]
+得到 $b=2$。比较迹，
+\[
+ 2+a=1+b-1=b,\qquad \boxed{a=0}.
+\]
+
+\method{验算}代入 $a=0$，右下角二阶矩阵互换两个分量。其特征值为 $1,-1$，加上第一项的 $2$，恰为 $D$ 的三个对角元。
+
+\note 题目中的“正交”使合同变换同时成为相似变换。若只知道存在可逆线性替换，两个矩阵的迹未必相等，行列式也未必相等。
+
+\lesson{209}{BV1fr421K7wD}{从零空间反求二次型与参数范围}
+\question 二次型 $f=x\T Ax$ 的实对称矩阵满足 $A^2-2A=O$，且 $\alpha_1=(0,1,1)\T$ 单独构成 $Ax=0$ 的基础解系。（1）写出 $f$。（2）若 $x\T(A+kE)x$ 的规范形为 $y_1^2+y_2^2-y_3^2$，求 $k$。
+
+\method{第一问}每个特征值都满足 $\lambda(\lambda-2)=0$。因零空间维数为 $1$，又因 $A$ 实对称可对角化，故三个特征值为 $0,2,2$。
+
+特征值 $2$ 的特征空间正好是 $\alpha_1$ 的正交补，即 $x_2+x_3=0$。取其中两个无关向量 $(1,0,0)\T,(0,-1,1)\T$，得到
+\[
+ P=\mat{0&1&0\\1&0&-1\\1&0&1},\qquad
+ A=P\diag(0,2,2)P^{-1}
+ =\mat{2&0&0\\0&1&-1\\0&-1&1}.
+\]
+故 $\boxed{f=2x_1^2+(x_2-x_3)^2}$。
+
+\method{第二问}矩阵 $A+kE$ 的特征值是 $k,k+2,k+2$。规范形要求两个正特征值、一个负特征值，故
+\[
+ k+2>0,\qquad k<0,\qquad \boxed{-2<k<0}.
+\]
+两个端点都使矩阵降秩，必须排除。
+
+\note $P$ 的列已正交，但尚未单位化，不能直接用 $P\T$ 代替 $P^{-1}$。规范形中的 $1,1,-1$ 表明符号和个数，无须令特征值逐个等于它们。
+
+\lesson{210}{BV1hU411m75P}{用三阶顺序主子式确定正定区间}
+\question 求实数 $t$ 的取值范围，使二次型
+\[
+ f=x_1^2+4x_2^2+4x_3^2+2tx_1x_2-2x_1x_3+4x_2x_3
+\]
+正定。
+
+\sol 交叉项的系数平分到对称位置，得到
+\[
+ A=\mat{1&t&-1\\t&4&2\\-1&2&4}.
+\]
+一阶顺序主子式为 $1>0$。二阶条件给出
+\[
+ \Delta_2=4-t^2>0\quad\Longleftrightarrow\quad -2<t<2.
+\]
+计算三阶行列式。将第一列的 $2$ 倍加到第二列，第一列的 $4$ 倍加到第三列，再按末行展开，
+\[
+ \begin{aligned}
+ \Delta_3
+ &=\dett{1&t+2&3\\ t&4+2t&2+4t\\-1&0&0}
+ =-\dett{t+2&3\\4+2t&2+4t}\\
+ &=-4t^2-4t+8=-4(t+2)(t-1).
+ \end{aligned}
+\]
+要求 $\Delta_3>0$，即 $-2<t<1$。两个区间取交集，得
+\[
+ \boxed{-2<t<1}.
+\]
+
+\note 正定要求严格大于零。代入 $t=-2$ 时取 $x=(2,1,0)\T$，代入 $t=1$ 时取 $x=(2,-1,1)\T$，两次均有 $x\ne0$ 且 $f(x)=0$，可直接验证端点不能取到。
+\closelesson
+\ifdefined\IPADEDITION\addtocontents{toc}{\protect\closeipadtoc}\fi
+\end{document}
